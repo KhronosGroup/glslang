@@ -1966,6 +1966,13 @@ TGlslangToSpvTraverser::TGlslangToSpvTraverser(unsigned int spvVersion,
             builder.addExtension(spv::E_SPV_AMD_shader_early_and_late_fragment_tests);
         }
 
+        if (glslangIntermediate->getEarlyAndLateFragmentTestsEXT())
+        {
+            builder.addCapability(spv::Capability::ShaderEarlyAndLateFragmentTestsEXT);
+            builder.addExecutionMode(shaderEntry, spv::ExecutionMode::EarlyAndLateFragmentTestsEXT);
+            builder.addExtension(spv::E_SPV_EXT_shader_early_and_late_fragment_tests);
+        }
+
         if (glslangIntermediate->getPostDepthCoverage()) {
             builder.addCapability(spv::Capability::SampleMaskPostDepthCoverage);
             builder.addExecutionMode(shaderEntry, spv::ExecutionMode::PostDepthCoverage);

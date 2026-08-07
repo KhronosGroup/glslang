@@ -480,6 +480,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.discard-dce.frag",
         "spv.doWhileLoop.frag",
         "spv.derivative.float16.frag",
+        "spv.earlyAndLateFragmentTestsEXT.frag",
         "spv.earlyReturnDiscard.frag",
         "spv.expect_assume.assumeEXT.comp",
         "spv.expect_assume.expectEXT.comp",

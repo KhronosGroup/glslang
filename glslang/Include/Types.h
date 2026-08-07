@@ -1382,6 +1382,7 @@ struct TShaderQualifiers {
     bool earlyFragmentTests;  // fragment input
     bool postDepthCoverage;   // fragment input
     bool earlyAndLateFragmentTestsAMD; //fragment input
+    bool earlyAndLateFragmentTestsEXT; //fragment input
     bool nonCoherentColorAttachmentReadEXT;    // fragment input
     bool nonCoherentDepthAttachmentReadEXT;    // fragment input
     bool nonCoherentStencilAttachmentReadEXT;  // fragment input
@@ -1423,6 +1424,7 @@ struct TShaderQualifiers {
         localSizeSpecId[2] = TQualifier::layoutNotSet;
         earlyFragmentTests = false;
         earlyAndLateFragmentTestsAMD = false;
+        earlyAndLateFragmentTestsEXT = false;
         postDepthCoverage = false;
         nonCoherentColorAttachmentReadEXT = false;
         nonCoherentDepthAttachmentReadEXT = false;
@@ -1484,6 +1486,8 @@ struct TShaderQualifiers {
             earlyFragmentTests = true;
         if (src.earlyAndLateFragmentTestsAMD)
             earlyAndLateFragmentTestsAMD = true;
+        if (src.earlyAndLateFragmentTestsEXT)
+            earlyAndLateFragmentTestsEXT = true;
         if (src.postDepthCoverage)
             postDepthCoverage = true;
         if (src.nonCoherentColorAttachmentReadEXT)

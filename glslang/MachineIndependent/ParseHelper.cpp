@@ -7952,6 +7952,12 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
             publicType.shaderQualifiers.earlyAndLateFragmentTestsAMD = true;
             return;
         }
+        if (id == "early_and_late_fragment_tests_ext") {
+            profileRequires(loc, ENoProfile | ECoreProfile | ECompatibilityProfile, 420, E_GL_EXT_shader_early_and_late_fragment_tests, "early_and_late_fragment_tests_ext");
+            profileRequires(loc, EEsProfile, 310, nullptr, "early_and_late_fragment_tests_ext");
+            publicType.shaderQualifiers.earlyAndLateFragmentTestsEXT = true;
+            return;
+        }
         if (id == "post_depth_coverage") {
             requireExtensions(loc, Num_post_depth_coverageEXTs, post_depth_coverageEXTs, "post depth coverage");
             if (extensionTurnedOn(E_GL_ARB_post_depth_coverage)) {
@@ -12866,6 +12872,12 @@ void TParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, con
             intermediate.setEarlyAndLateFragmentTestsAMD();
         else
             error(loc, "can only apply to 'in'", "early_and_late_fragment_tests_amd", "");
+    }
+    if (publicType.shaderQualifiers.earlyAndLateFragmentTestsEXT) {
+        if (publicType.qualifier.storage == EvqVaryingIn)
+            intermediate.setEarlyAndLateFragmentTestsEXT();
+        else
+            error(loc, "can only apply to 'in'", "early_and_late_fragment_tests_ext", "");
     }
     if (publicType.shaderQualifiers.postDepthCoverage) {
         if (publicType.qualifier.storage == EvqVaryingIn)

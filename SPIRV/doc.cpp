@@ -199,6 +199,7 @@ const char* ExecutionModeString(int mode)
     case (int)ExecutionMode::TileShadingRateQCOM:               return "TileShadingRateQCOM";
 
     case (int)ExecutionMode::EarlyAndLateFragmentTestsAMD:  return "EarlyAndLateFragmentTestsAMD";
+    case (int)ExecutionMode::EarlyAndLateFragmentTestsEXT:  return "EarlyAndLateFragmentTestsEXT";
     case (int)ExecutionMode::StencilRefUnchangedFrontAMD:   return "StencilRefUnchangedFrontAMD";
     case (int)ExecutionMode::StencilRefLessFrontAMD:        return "StencilRefLessFrontAMD";
     case (int)ExecutionMode::StencilRefGreaterBackAMD:      return "StencilRefGreaterBackAMD";
@@ -1096,6 +1097,7 @@ const char* CapabilityString(int info)
     case (int)Capability::CooperativeMatrixTensorAddressingNV:     return "CooperativeMatrixTensorAddressingNV";
     case (int)Capability::CooperativeMatrixBlockLoadsNV:           return "CooperativeMatrixBlockLoadsNV";
     case (int)Capability::CooperativeMatrixDecodeVectorNV:         return "CooperativeMatrixDecodeVectorNV";
+    case (int)Capability::ShaderEarlyAndLateFragmentTestsEXT:      return "ShaderEarlyAndLateFragmentTestsEXT";
     case (int)Capability::TensorAddressingNV:                      return "TensorAddressingNV";
     case (int)Capability::CooperativeMatrixConversionsEXT:         return "CooperativeMatrixConversionsEXT";
     case (int)Capability::CooperativeMatrixGetCoordinateEXT:       return "CooperativeMatrixGetCoordinateEXT";

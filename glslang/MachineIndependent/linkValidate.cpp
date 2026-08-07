@@ -621,6 +621,7 @@ void TIntermediate::mergeModes(TInfoSink& infoSink, TIntermediate& unit)
     }
 
     MERGE_TRUE(earlyFragmentTests);
+    MERGE_TRUE(earlyAndLateFragmentTestsEXT);
     MERGE_TRUE(postDepthCoverage);
     MERGE_TRUE(nonCoherentColorAttachmentReadEXT);
     MERGE_TRUE(nonCoherentDepthAttachmentReadEXT);
