@@ -16,4 +16,8 @@ void main()
     // full reordering swizzle, stored through a load and shuffle
     ssbo[1].w.wzyx = vec4(5.0);
     bufferHeap.dataBuffer.v.wzyx = vec4(6.0);
+
+    // swizzled loads, for coverage of the same access chains read back
+    ssbo[2].w = vec4(ssbo[0].v.zy, bufferHeap.dataBuffer.v.yx);
+    ssbo[3].w = ssbo[1].w.wzyx;
 }
