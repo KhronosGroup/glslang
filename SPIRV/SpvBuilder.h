@@ -492,7 +492,9 @@ public:
     Id makeCooperativeMatrixTypeWithSameShape(Id component, Id otherType);
     Id makeCooperativeVectorTypeNV(Id componentType, Id components);
     Id makeTensorTypeARM(Id elementType, Id rank);
-    Id makeGenericType(spv::Op opcode, std::vector<spv::IdImmediate>& operands);
+    Id makeTensorLayoutNVType(Id dim, Id clampMode);
+    Id makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>& permutation);
+    Id makeGenericType(spv::Op opcode, const std::vector<spv::IdImmediate>& operands);
 
     // SPIR-V NonSemantic Shader DebugInfo Instructions
     Id makeDebugInfoNone();

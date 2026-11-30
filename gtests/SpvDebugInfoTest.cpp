@@ -861,6 +861,43 @@ void main() {
         << "Expected DebugTypeVectorIdEXT with spec-constant count.\nSPIR-V:\n" << spirv;
 }
 
+TEST_F(SpvDebugInfoTest, CooperativeMatrix2TensorAddressingEmitsDebugTypes)
+{
+    const std::string source = R"(
+#version 450 core
+#extension GL_KHR_memory_scope_semantics : require
+#extension GL_KHR_cooperative_matrix : require
+#extension GL_NV_cooperative_matrix2 : require
+layout(local_size_x = 32) in;
+layout(set = 0, binding = 0) buffer B { float data[]; } buf;
+layout(constant_id = 0) const uint Clamp = gl_CooperativeMatrixClampModeConstantNV;
+
+tensorViewNV<2, true, 1, 0> setDimensions(tensorViewNV<2, true, 1, 0> view)
+{
+    return setTensorViewDimensionsNV(view, 16, 16);
+}
+
+void main()
+{
+    tensorLayoutNV<2, Clamp> layoutInfo = createTensorLayoutNV(2, Clamp);
+    layoutInfo = setTensorLayoutDimensionNV(layoutInfo, 16, 16);
+    tensorViewNV<2, true, 1, 0> view = setDimensions(createTensorViewNV(2, true, 1, 0));
+    coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseAccumulator> m;
+    coopMatLoadTensorNV(m, buf.data, 0, layoutInfo, view);
+    coopMatStoreTensorNV(m, buf.data, 0, layoutInfo, view);
+}
+)";
+    vulkanVersion = glslang::EShTargetVulkan_1_3;
+    spirvVersion = glslang::EShTargetSpv_1_6;
+    std::vector<uint32_t> spirv;
+    std::string error;
+    ASSERT_TRUE(compileToSpirvWithDebugInfo(source, spirv, error)) << error;
+
+    auto counts = countDebugTypes(spirv, NonSemanticShaderDebugInfoDebugTypeComposite);
+    EXPECT_EQ(counts["tensorLayoutNV"], 1u);
+    EXPECT_EQ(counts["tensorViewNV"], 1u);
+}
+
 // DebugTypeCooperativeMatrixKHR (opcode 110) must replace the former
 // opaque-composite workaround for OpTypeCooperativeMatrixKHR.
 TEST_F(SpvDebugInfoTest, CooperativeMatrixKHREmitsDebugTypeCooperativeMatrixKHR)

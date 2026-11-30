@@ -6369,11 +6369,10 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToSpvType(const glslang::TType& ty
         builder.addCapability(spv::Capability::TensorAddressingNV);
         builder.addExtension(spv::E_SPV_NV_tensor_addressing);
 
-        std::vector<spv::IdImmediate> operands;
-        for (uint32_t i = 0; i < 2; ++i) {
-            operands.push_back({true, makeArraySizeId(*type.getTypeParameters()->arraySizes, i, true)});
-        }
-        spvType = builder.makeGenericType(spv::Op::OpTypeTensorLayoutNV, operands);
+        const auto& parameters = *type.getTypeParameters()->arraySizes;
+        const spv::Id dim = makeArraySizeId(parameters, 0, true);
+        const spv::Id clampMode = makeArraySizeId(parameters, 1, true);
+        spvType = builder.makeTensorLayoutNVType(dim, clampMode);
         break;
     }
     case glslang::EbtTensorViewNV:
@@ -6381,13 +6380,17 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToSpvType(const glslang::TType& ty
         builder.addCapability(spv::Capability::TensorAddressingNV);
         builder.addExtension(spv::E_SPV_NV_tensor_addressing);
 
-        uint32_t dim = type.getTypeParameters()->arraySizes->getDimSize(0);
-        assert(dim >= 1 && dim <= 5);
-        std::vector<spv::IdImmediate> operands;
-        for (uint32_t i = 0; i < dim + 2; ++i) {
-            operands.push_back({true, makeArraySizeId(*type.getTypeParameters()->arraySizes, i, true, i==1)});
+        const auto& parameters = *type.getTypeParameters()->arraySizes;
+        const uint32_t rank = parameters.getDimSize(0);
+        assert(rank >= 1 && rank <= 5);
+        const spv::Id dim = makeArraySizeId(parameters, 0, true);
+        const spv::Id hasDimensions = makeArraySizeId(parameters, 1, true, true);
+        std::vector<spv::Id> permutation;
+        permutation.reserve(rank);
+        for (uint32_t i = 0; i < rank; ++i) {
+            permutation.push_back(makeArraySizeId(parameters, i + 2, true));
         }
-        spvType = builder.makeGenericType(spv::Op::OpTypeTensorViewNV, operands);
+        spvType = builder.makeTensorViewNVType(dim, hasDimensions, permutation);
         break;
     }
     default:
