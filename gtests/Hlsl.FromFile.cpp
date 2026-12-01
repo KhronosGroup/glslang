@@ -339,6 +339,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.matNx1.frag", "main"},
         {"hlsl.matpack-1.frag", "main"},
         {"hlsl.matrixSwizzle.vert", "ShaderFunction"},
+        {"hlsl.matrix-componentwise-mul.frag", "main"},
         {"hlsl.memberFunCall.frag", "main"},
         {"hlsl.mintypes.frag", "main"},
         {"hlsl.mul-truncate.frag", "main"},

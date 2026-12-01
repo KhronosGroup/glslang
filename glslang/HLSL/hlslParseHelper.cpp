@@ -4961,6 +4961,9 @@ void HlslParseContext::decomposeIntrinsic(const TSourceLoc& loc, TIntermTyped*& 
 
             if (arg0->isVector() && arg1->isVector()) {  // vec * vec
                 node->getAsAggregate()->setOperator(EOpDot);
+            } else if (arg0->isMatrix() && arg1->isMatrix()) {
+                // '*' on two matrices is component-wise in HLSL, so ask for the matrix product.
+                node = handleBinaryMath(loc, "mul", EOpMatrixTimesMatrix, arg0, arg1);
             } else {
                 node = handleBinaryMath(loc, "mul", EOpMul, arg0, arg1);
             }

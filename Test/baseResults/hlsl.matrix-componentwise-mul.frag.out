@@ -1,0 +1,438 @@
+hlsl.matrix-componentwise-mul.frag
+Shader version: 500
+gl_FragCoord origin is upper left
+0:? Sequence
+0:14  Function Definition: @main( ( temp 4-component vector of float)
+0:14    Function Parameters: 
+0:?     Sequence
+0:15      Sequence
+0:15        move second child to first child ( temp 3X3 matrix of float)
+0:15          'r0' ( temp 3X3 matrix of float)
+0:15          component-wise multiply ( temp 3X3 matrix of float)
+0:15            m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:15              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:15              Constant:
+0:15                0 (const uint)
+0:15            m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:15              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:15              Constant:
+0:15                1 (const uint)
+0:16      Sequence
+0:16        move second child to first child ( temp 2X3 matrix of float)
+0:16          'r1' ( temp 2X3 matrix of float)
+0:16          component-wise multiply ( temp 2X3 matrix of float)
+0:16            m23a: direct index for structure (layout( row_major std140) uniform 2X3 matrix of float)
+0:16              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:16              Constant:
+0:16                2 (const uint)
+0:16            m23b: direct index for structure (layout( row_major std140) uniform 2X3 matrix of float)
+0:16              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:16              Constant:
+0:16                3 (const uint)
+0:17      Sequence
+0:17        move second child to first child ( temp 3X3 matrix of float)
+0:17          'r2' ( temp 3X3 matrix of float)
+0:17          matrix-multiply ( temp 3X3 matrix of float)
+0:17            m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:17              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:17              Constant:
+0:17                1 (const uint)
+0:17            m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:17              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:17              Constant:
+0:17                0 (const uint)
+0:18      Sequence
+0:18        move second child to first child ( temp 3X3 matrix of float)
+0:18          'r3' ( temp 3X3 matrix of float)
+0:18          m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:18            'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:18            Constant:
+0:18              0 (const uint)
+0:19      multiply second child into first child ( temp 3X3 matrix of float)
+0:19        'r3' ( temp 3X3 matrix of float)
+0:19        m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:19          'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:19          Constant:
+0:19            1 (const uint)
+0:20      Sequence
+0:20        move second child to first child ( temp 2X2 matrix of float)
+0:20          'r4' ( temp 2X2 matrix of float)
+0:20          matrix-scale ( temp 2X2 matrix of float)
+0:20            m22: direct index for structure (layout( row_major std140) uniform 2X2 matrix of float)
+0:20              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:20              Constant:
+0:20                4 (const uint)
+0:20            Constant:
+0:20              2.000000
+0:21      Sequence
+0:21        move second child to first child ( temp 2X2 matrix of float)
+0:21          'r5' ( temp 2X2 matrix of float)
+0:21          component-wise multiply ( temp 2X2 matrix of float)
+0:21            Construct mat2 (layout( row_major std140) uniform 2X2 matrix of float)
+0:21              m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:21                'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:21                Constant:
+0:21                  0 (const uint)
+0:21            m22: direct index for structure (layout( row_major std140) uniform 2X2 matrix of float)
+0:21              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:21              Constant:
+0:21                4 (const uint)
+0:23      Branch: Return with expression
+0:23        Construct vec4 ( temp 4-component vector of float)
+0:23          add ( temp 3-component vector of float)
+0:23            add ( temp 3-component vector of float)
+0:23              add ( temp 3-component vector of float)
+0:23                direct index ( temp 3-component vector of float)
+0:23                  'r0' ( temp 3X3 matrix of float)
+0:23                  Constant:
+0:23                    0 (const int)
+0:23                direct index ( temp 3-component vector of float)
+0:23                  'r1' ( temp 2X3 matrix of float)
+0:23                  Constant:
+0:23                    0 (const int)
+0:23              direct index ( temp 3-component vector of float)
+0:23                'r2' ( temp 3X3 matrix of float)
+0:23                Constant:
+0:23                  0 (const int)
+0:23            direct index ( temp 3-component vector of float)
+0:23              'r3' ( temp 3X3 matrix of float)
+0:23              Constant:
+0:23                0 (const int)
+0:23          add ( temp float)
+0:23            direct index ( temp float)
+0:23              direct index ( temp 2-component vector of float)
+0:23                'r4' ( temp 2X2 matrix of float)
+0:23                Constant:
+0:23                  0 (const int)
+0:23              Constant:
+0:23                0 (const int)
+0:23            direct index ( temp float)
+0:23              direct index ( temp 2-component vector of float)
+0:23                'r5' ( temp 2X2 matrix of float)
+0:23                Constant:
+0:23                  1 (const int)
+0:23              Constant:
+0:23                1 (const int)
+0:14  Function Definition: main( ( temp void)
+0:14    Function Parameters: 
+0:?     Sequence
+0:14      move second child to first child ( temp 4-component vector of float)
+0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:14        Function Call: @main( ( temp 4-component vector of float)
+0:?   Linker Objects
+0:?     'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:?     '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+
+
+Linked fragment stage:
+
+
+Shader version: 500
+gl_FragCoord origin is upper left
+0:? Sequence
+0:14  Function Definition: @main( ( temp 4-component vector of float)
+0:14    Function Parameters: 
+0:?     Sequence
+0:15      Sequence
+0:15        move second child to first child ( temp 3X3 matrix of float)
+0:15          'r0' ( temp 3X3 matrix of float)
+0:15          component-wise multiply ( temp 3X3 matrix of float)
+0:15            m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:15              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:15              Constant:
+0:15                0 (const uint)
+0:15            m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:15              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:15              Constant:
+0:15                1 (const uint)
+0:16      Sequence
+0:16        move second child to first child ( temp 2X3 matrix of float)
+0:16          'r1' ( temp 2X3 matrix of float)
+0:16          component-wise multiply ( temp 2X3 matrix of float)
+0:16            m23a: direct index for structure (layout( row_major std140) uniform 2X3 matrix of float)
+0:16              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:16              Constant:
+0:16                2 (const uint)
+0:16            m23b: direct index for structure (layout( row_major std140) uniform 2X3 matrix of float)
+0:16              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:16              Constant:
+0:16                3 (const uint)
+0:17      Sequence
+0:17        move second child to first child ( temp 3X3 matrix of float)
+0:17          'r2' ( temp 3X3 matrix of float)
+0:17          matrix-multiply ( temp 3X3 matrix of float)
+0:17            m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:17              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:17              Constant:
+0:17                1 (const uint)
+0:17            m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:17              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:17              Constant:
+0:17                0 (const uint)
+0:18      Sequence
+0:18        move second child to first child ( temp 3X3 matrix of float)
+0:18          'r3' ( temp 3X3 matrix of float)
+0:18          m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:18            'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:18            Constant:
+0:18              0 (const uint)
+0:19      multiply second child into first child ( temp 3X3 matrix of float)
+0:19        'r3' ( temp 3X3 matrix of float)
+0:19        m33b: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:19          'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:19          Constant:
+0:19            1 (const uint)
+0:20      Sequence
+0:20        move second child to first child ( temp 2X2 matrix of float)
+0:20          'r4' ( temp 2X2 matrix of float)
+0:20          matrix-scale ( temp 2X2 matrix of float)
+0:20            m22: direct index for structure (layout( row_major std140) uniform 2X2 matrix of float)
+0:20              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:20              Constant:
+0:20                4 (const uint)
+0:20            Constant:
+0:20              2.000000
+0:21      Sequence
+0:21        move second child to first child ( temp 2X2 matrix of float)
+0:21          'r5' ( temp 2X2 matrix of float)
+0:21          component-wise multiply ( temp 2X2 matrix of float)
+0:21            Construct mat2 (layout( row_major std140) uniform 2X2 matrix of float)
+0:21              m33a: direct index for structure (layout( row_major std140) uniform 3X3 matrix of float)
+0:21                'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:21                Constant:
+0:21                  0 (const uint)
+0:21            m22: direct index for structure (layout( row_major std140) uniform 2X2 matrix of float)
+0:21              'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:21              Constant:
+0:21                4 (const uint)
+0:23      Branch: Return with expression
+0:23        Construct vec4 ( temp 4-component vector of float)
+0:23          add ( temp 3-component vector of float)
+0:23            add ( temp 3-component vector of float)
+0:23              add ( temp 3-component vector of float)
+0:23                direct index ( temp 3-component vector of float)
+0:23                  'r0' ( temp 3X3 matrix of float)
+0:23                  Constant:
+0:23                    0 (const int)
+0:23                direct index ( temp 3-component vector of float)
+0:23                  'r1' ( temp 2X3 matrix of float)
+0:23                  Constant:
+0:23                    0 (const int)
+0:23              direct index ( temp 3-component vector of float)
+0:23                'r2' ( temp 3X3 matrix of float)
+0:23                Constant:
+0:23                  0 (const int)
+0:23            direct index ( temp 3-component vector of float)
+0:23              'r3' ( temp 3X3 matrix of float)
+0:23              Constant:
+0:23                0 (const int)
+0:23          add ( temp float)
+0:23            direct index ( temp float)
+0:23              direct index ( temp 2-component vector of float)
+0:23                'r4' ( temp 2X2 matrix of float)
+0:23                Constant:
+0:23                  0 (const int)
+0:23              Constant:
+0:23                0 (const int)
+0:23            direct index ( temp float)
+0:23              direct index ( temp 2-component vector of float)
+0:23                'r5' ( temp 2X2 matrix of float)
+0:23                Constant:
+0:23                  1 (const int)
+0:23              Constant:
+0:23                1 (const int)
+0:14  Function Definition: main( ( temp void)
+0:14    Function Parameters: 
+0:?     Sequence
+0:14      move second child to first child ( temp 4-component vector of float)
+0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:14        Function Call: @main( ( temp 4-component vector of float)
+0:?   Linker Objects
+0:?     'anon@0' (layout( row_major std140) uniform block{layout( row_major std140) uniform 3X3 matrix of float m33a, layout( row_major std140) uniform 3X3 matrix of float m33b, layout( row_major std140) uniform 2X3 matrix of float m23a, layout( row_major std140) uniform 2X3 matrix of float m23b, layout( row_major std140) uniform 2X2 matrix of float m22})
+0:?     '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+
+// Module Version 10000
+// Generated by (magic number): 8000b
+// Id's are bound by 132
+
+                              Capability Shader
+               1:             ExtInstImport  "GLSL.std.450"
+                              MemoryModel Logical GLSL450
+                              EntryPoint Fragment 4  "main" 130
+                              ExecutionMode 4 OriginUpperLeft
+                              Source HLSL 500
+                              Name 4  "main"
+                              Name 9  "@main("
+                              Name 14  "r0"
+                              Name 18  "Matrices"
+                              MemberName 18(Matrices) 0  "m33a"
+                              MemberName 18(Matrices) 1  "m33b"
+                              MemberName 18(Matrices) 2  "m23a"
+                              MemberName 18(Matrices) 3  "m23b"
+                              MemberName 18(Matrices) 4  "m22"
+                              Name 20  ""
+                              Name 40  "r1"
+                              Name 55  "r2"
+                              Name 61  "r3"
+                              Name 78  "r4"
+                              Name 85  "r5"
+                              Name 130  "@entryPointOutput"
+                              Decorate 18(Matrices) Block
+                              MemberDecorate 18(Matrices) 0 RowMajor
+                              MemberDecorate 18(Matrices) 0 MatrixStride 16
+                              MemberDecorate 18(Matrices) 0 Offset 0
+                              MemberDecorate 18(Matrices) 1 RowMajor
+                              MemberDecorate 18(Matrices) 1 MatrixStride 16
+                              MemberDecorate 18(Matrices) 1 Offset 48
+                              MemberDecorate 18(Matrices) 2 RowMajor
+                              MemberDecorate 18(Matrices) 2 MatrixStride 16
+                              MemberDecorate 18(Matrices) 2 Offset 96
+                              MemberDecorate 18(Matrices) 3 RowMajor
+                              MemberDecorate 18(Matrices) 3 MatrixStride 16
+                              MemberDecorate 18(Matrices) 3 Offset 144
+                              MemberDecorate 18(Matrices) 4 RowMajor
+                              MemberDecorate 18(Matrices) 4 MatrixStride 16
+                              MemberDecorate 18(Matrices) 4 Offset 192
+                              Decorate 20 Binding 0
+                              Decorate 20 DescriptorSet 0
+                              Decorate 130(@entryPointOutput) Location 0
+               2:             TypeVoid
+               3:             TypeFunction 2
+               6:             TypeFloat 32
+               7:             TypeVector 6(float) 4
+               8:             TypeFunction 7(fvec4)
+              11:             TypeVector 6(float) 3
+              12:             TypeMatrix 11(fvec3) 3
+              13:             TypePointer Function 12
+              15:             TypeMatrix 11(fvec3) 2
+              16:             TypeVector 6(float) 2
+              17:             TypeMatrix 16(fvec2) 2
+    18(Matrices):             TypeStruct 12 12 15 15 17
+              19:             TypePointer Uniform 18(Matrices)
+              20:     19(ptr) Variable Uniform
+              21:             TypeInt 32 1
+              22:     21(int) Constant 0
+              23:             TypePointer Uniform 12
+              26:     21(int) Constant 1
+              39:             TypePointer Function 15
+              41:     21(int) Constant 2
+              42:             TypePointer Uniform 15
+              45:     21(int) Constant 3
+              77:             TypePointer Function 17
+              79:     21(int) Constant 4
+              80:             TypePointer Uniform 17
+              83:    6(float) Constant 1073741824
+             102:             TypePointer Function 11(fvec3)
+             114:             TypeInt 32 0
+             115:    114(int) Constant 0
+             116:             TypePointer Function 6(float)
+             119:    114(int) Constant 1
+             129:             TypePointer Output 7(fvec4)
+130(@entryPointOutput):    129(ptr) Variable Output
+         4(main):           2 Function None 3
+               5:             Label
+             131:    7(fvec4) FunctionCall 9(@main()
+                              Store 130(@entryPointOutput) 131
+                              Return
+                              FunctionEnd
+       9(@main():    7(fvec4) Function None 8
+              10:             Label
+          14(r0):     13(ptr) Variable Function
+          40(r1):     39(ptr) Variable Function
+          55(r2):     13(ptr) Variable Function
+          61(r3):     13(ptr) Variable Function
+          78(r4):     77(ptr) Variable Function
+          85(r5):     77(ptr) Variable Function
+              24:     23(ptr) AccessChain 20 22
+              25:          12 Load 24
+              27:     23(ptr) AccessChain 20 26
+              28:          12 Load 27
+              29:   11(fvec3) CompositeExtract 25 0
+              30:   11(fvec3) CompositeExtract 28 0
+              31:   11(fvec3) FMul 29 30
+              32:   11(fvec3) CompositeExtract 25 1
+              33:   11(fvec3) CompositeExtract 28 1
+              34:   11(fvec3) FMul 32 33
+              35:   11(fvec3) CompositeExtract 25 2
+              36:   11(fvec3) CompositeExtract 28 2
+              37:   11(fvec3) FMul 35 36
+              38:          12 CompositeConstruct 31 34 37
+                              Store 14(r0) 38
+              43:     42(ptr) AccessChain 20 41
+              44:          15 Load 43
+              46:     42(ptr) AccessChain 20 45
+              47:          15 Load 46
+              48:   11(fvec3) CompositeExtract 44 0
+              49:   11(fvec3) CompositeExtract 47 0
+              50:   11(fvec3) FMul 48 49
+              51:   11(fvec3) CompositeExtract 44 1
+              52:   11(fvec3) CompositeExtract 47 1
+              53:   11(fvec3) FMul 51 52
+              54:          15 CompositeConstruct 50 53
+                              Store 40(r1) 54
+              56:     23(ptr) AccessChain 20 26
+              57:          12 Load 56
+              58:     23(ptr) AccessChain 20 22
+              59:          12 Load 58
+              60:          12 MatrixTimesMatrix 57 59
+                              Store 55(r2) 60
+              62:     23(ptr) AccessChain 20 22
+              63:          12 Load 62
+                              Store 61(r3) 63
+              64:     23(ptr) AccessChain 20 26
+              65:          12 Load 64
+              66:          12 Load 61(r3)
+              67:   11(fvec3) CompositeExtract 66 0
+              68:   11(fvec3) CompositeExtract 65 0
+              69:   11(fvec3) FMul 67 68
+              70:   11(fvec3) CompositeExtract 66 1
+              71:   11(fvec3) CompositeExtract 65 1
+              72:   11(fvec3) FMul 70 71
+              73:   11(fvec3) CompositeExtract 66 2
+              74:   11(fvec3) CompositeExtract 65 2
+              75:   11(fvec3) FMul 73 74
+              76:          12 CompositeConstruct 69 72 75
+                              Store 61(r3) 76
+              81:     80(ptr) AccessChain 20 79
+              82:          17 Load 81
+              84:          17 MatrixTimesScalar 82 83
+                              Store 78(r4) 84
+              86:     23(ptr) AccessChain 20 22
+              87:          12 Load 86
+              88:   11(fvec3) CompositeExtract 87 0
+              89:   16(fvec2) VectorShuffle 88 88 0 1
+              90:   11(fvec3) CompositeExtract 87 1
+              91:   16(fvec2) VectorShuffle 90 90 0 1
+              92:          17 CompositeConstruct 89 91
+              93:     80(ptr) AccessChain 20 79
+              94:          17 Load 93
+              95:   16(fvec2) CompositeExtract 92 0
+              96:   16(fvec2) CompositeExtract 94 0
+              97:   16(fvec2) FMul 95 96
+              98:   16(fvec2) CompositeExtract 92 1
+              99:   16(fvec2) CompositeExtract 94 1
+             100:   16(fvec2) FMul 98 99
+             101:          17 CompositeConstruct 97 100
+                              Store 85(r5) 101
+             103:    102(ptr) AccessChain 14(r0) 22
+             104:   11(fvec3) Load 103
+             105:    102(ptr) AccessChain 40(r1) 22
+             106:   11(fvec3) Load 105
+             107:   11(fvec3) FAdd 104 106
+             108:    102(ptr) AccessChain 55(r2) 22
+             109:   11(fvec3) Load 108
+             110:   11(fvec3) FAdd 107 109
+             111:    102(ptr) AccessChain 61(r3) 22
+             112:   11(fvec3) Load 111
+             113:   11(fvec3) FAdd 110 112
+             117:    116(ptr) AccessChain 78(r4) 22 115
+             118:    6(float) Load 117
+             120:    116(ptr) AccessChain 85(r5) 26 119
+             121:    6(float) Load 120
+             122:    6(float) FAdd 118 121
+             123:    6(float) CompositeExtract 113 0
+             124:    6(float) CompositeExtract 113 1
+             125:    6(float) CompositeExtract 113 2
+             126:    7(fvec4) CompositeConstruct 123 124 125 122
+                              ReturnValue 126
+                              FunctionEnd
