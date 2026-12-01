@@ -84,6 +84,7 @@ typedef enum {
 
 struct StructMemberDebugInfo {
     std::string name {};
+    std::string file {};
     int line {0};
     int column {0};
     // Set if the caller knows a better debug type than what is associated with the functional SPIR-V type.
@@ -365,9 +366,7 @@ public:
                 // TODO: This is special handling of some AST nodes having (untracked) line 0.
                 //       But they should have a valid line number.
                 currentLine = line;
-                if (filename) {
-                    currentFileId = getStringId(filename);
-                }
+                currentFileId = filename ? getStringId(filename) : mainFileId;
             }
         }
     }
@@ -528,7 +527,7 @@ public:
     Id makeDebugFunction(Function* function, Id nameId, Id funcTypeId);
     Id makeDebugEntryPoint(Function* function, const char* compilerSignature, const char* commandLineArguments,
                            const char* currentWorkingDirectory = nullptr);
-    Id makeDebugLexicalBlock(uint32_t line, uint32_t column);
+    Id makeDebugLexicalBlock(const char* filename, uint32_t line, uint32_t column);
     std::string unmangleFunctionName(std::string const& name) const;
 
     // Initialize non-semantic debug information for a function, including those of:
@@ -774,7 +773,7 @@ public:
     void makeReturn(bool implicit, Id retVal = 0);
 
     // Initialize state and generate instructions for new lexical scope
-    void enterLexicalBlock(uint32_t line, uint32_t column);
+    void enterLexicalBlock(const char* filename, uint32_t line, uint32_t column);
 
     // Set state and generate instructions to exit current lexical scope
     void leaveLexicalBlock();
