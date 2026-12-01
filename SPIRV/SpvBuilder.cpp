@@ -1343,7 +1343,8 @@ Id Builder::makeMemberDebugType(Id const memberDebugType, StructMemberDebugInfo 
     type->addIdOperand(getStringId(debugTypeLoc.name)); // name id
     type->addIdOperand(debugTypeLoc.debugTypeOverride != 0 ? debugTypeLoc.debugTypeOverride
                                                            : memberDebugType); // type id
-    type->addIdOperand(makeDebugSource(currentFileId));                            // source id
+    type->addIdOperand(makeDebugSource(debugTypeLoc.file.empty() ? mainFileId
+                                                                 : getStringId(debugTypeLoc.file))); // source id
     type->addIdOperand(makeUintConstant(debugTypeLoc.line));   // line id TODO: currentLine is always zero
     type->addIdOperand(makeUintConstant(debugTypeLoc.column)); // TODO: column id
     type->addIdOperand(makeUintConstant(0));                   // TODO: offset id
@@ -2994,7 +2995,7 @@ Id Builder::makeDebugEntryPoint(Function* function, const char* compilerSignatur
     return entryPointId;
 }
 
-Id Builder::makeDebugLexicalBlock(uint32_t line, uint32_t column) {
+Id Builder::makeDebugLexicalBlock(const char* filename, uint32_t line, uint32_t column) {
     assert(!currentDebugScopeId.empty());
 
     Id lexId = getUniqueId();
@@ -3002,7 +3003,7 @@ Id Builder::makeDebugLexicalBlock(uint32_t line, uint32_t column) {
     lex->reserveOperands(6);
     lex->addIdOperand(nonSemanticShaderDebugInfo);
     lex->addImmediateOperand(NonSemanticShaderDebugInfoDebugLexicalBlock);
-    lex->addIdOperand(makeDebugSource(currentFileId));
+    lex->addIdOperand(makeDebugSource(filename ? getStringId(filename) : currentFileId));
     lex->addIdOperand(makeUintConstant(line));
     lex->addIdOperand(makeUintConstant(column)); // column
     lex->addIdOperand(currentDebugScopeId.top()); // scope
@@ -3037,14 +3038,14 @@ void Builder::makeReturn(bool implicit, Id retVal)
 }
 
 // Comments in header
-void Builder::enterLexicalBlock(uint32_t line, uint32_t column)
+void Builder::enterLexicalBlock(const char* filename, uint32_t line, uint32_t column)
 {
     if (!emitNonSemanticShaderDebugInfo) {
         return;
     }
 
     // Generate new lexical scope debug instruction
-    Id lexId = makeDebugLexicalBlock(line, column);
+    Id lexId = makeDebugLexicalBlock(filename, line, column);
     currentDebugScopeId.push(lexId);
     dirtyScopeTracker = true;
 }

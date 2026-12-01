@@ -3672,7 +3672,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
             } else {
                 if (node->getOp() == glslang::EOpScope) {
                     auto loc = node->getLoc();
-                    builder.enterLexicalBlock(loc.line, loc.column);
+                    builder.enterLexicalBlock(loc.getFilename(), loc.line, loc.column);
                 }
             }
         } else {
@@ -5963,6 +5963,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToDebugType(const glslang::TType& 
             memberTypes.push_back(convertGlslangToDebugType(*member.type, member.type->isReference()));
             spv::StructMemberDebugInfo info{};
             info.name = member.type->getFieldName();
+            info.file = member.loc.getFilenameStr();
             info.line = member.loc.line;
             info.column = member.loc.column;
             memberDebugInfo.push_back(info);
@@ -6768,6 +6769,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangStructToSpvType(const glslang::TTy
             if(options.emitNonSemanticShaderDebugInfo) {
                 spv::StructMemberDebugInfo debugInfo{};
                 debugInfo.name = glslangMember.type->getFieldName();
+                debugInfo.file = glslangMember.loc.getFilenameStr();
                 debugInfo.line = glslangMember.loc.line;
                 debugInfo.column = glslangMember.loc.column;
 
