@@ -3727,6 +3727,8 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
     case EOpRayQueryGetIntersectionLSSHitValueNV:
     case EOpRayQueryGetIntersectionLSSPositionsNV:
     case EOpRayQueryGetIntersectionLSSRadiiNV:
+    case EOpRayQueryIsSphereHitNV:
+    case EOpRayQueryIsLSSHitNV:
         if (!(*argp)[1]->getAsConstantUnion())
             error(loc, "argument must be compile-time constant", "committed", "");
         break;

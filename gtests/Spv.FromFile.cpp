@@ -1018,6 +1018,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.nv.lss-allops.frag",
         "spv.nv.lss-spheregeomcap.rgen",
         "spv.nv.lss-lssgeomcap.rgen",
+        "spv.nv.lss-committed.Error.rgen",
 
         // SPV_EXT_descriptor_heap
 
