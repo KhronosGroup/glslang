@@ -1543,7 +1543,12 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                         // "...but only restrict can be taken away from a calling argument, by a formal parameter that
                         // lacks the restrict qualifier..."
                     }
-                    if (!builtIn && argQualifier.getFormat() != formalQualifier.getFormat()) {
+                    // A spirv_instruction call passes the argument straight to the instruction with
+                    // the argument's own type, so a parameter without a format accepts any format.
+                    const bool spirvIntrinsicAnyFormat =
+                        fnCandidate->getSpirvInstruction().id != -1 && formalQualifier.getFormat() == ElfNone;
+                    if (!builtIn && !spirvIntrinsicAnyFormat &&
+                        argQualifier.getFormat() != formalQualifier.getFormat()) {
                         // we have mismatched formats, which should only be allowed if writeonly
                         // and at least one format is unknown
                         if (!formalQualifier.isWriteOnly() || (formalQualifier.getFormat() != ElfNone &&
