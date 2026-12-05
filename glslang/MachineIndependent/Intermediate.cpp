@@ -764,6 +764,7 @@ TIntermediate::addPairConversion(TOperator op, TIntermTyped* node0, TIntermTyped
     case EOpVectorTimesMatrix:
     case EOpMatrixTimesVector:
     case EOpMatrixTimesScalar:
+    case EOpMatrixTimesMatrix:
 
     case EOpAnd:
     case EOpInclusiveOr:
@@ -1154,10 +1155,8 @@ void TIntermediate::addBiShapeConversion(TOperator op, TIntermTyped*& lhsNode, T
         return;
 
     case EOpMul:
-        // matrix multiply does not change shapes
-        if (lhsNode->isMatrix() && rhsNode->isMatrix())
-            return;
-        [[fallthrough]];
+        // HLSL '*' on two matrices is component-wise, so it reconciles shapes like '+'.
+        // mul() is the matrix product and uses EOpMatrixTimesMatrix, which keeps its shapes.
     case EOpAdd:
     case EOpSub:
     case EOpDiv:
@@ -3430,6 +3429,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
         case EOpSub:
         case EOpDiv:
         case EOpMul:
+        case EOpMatrixTimesMatrix:
             if (left->getBasicType() == EbtBool)
                 left  = createConversion(EbtInt, left);
             if (right->getBasicType() == EbtBool)
@@ -3536,6 +3536,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
     case EOpSub:
     case EOpDiv:
     case EOpMul:
+    case EOpMatrixTimesMatrix:
     case EOpAddAssign:
     case EOpSubAssign:
     case EOpMulAssign:
@@ -3591,6 +3592,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
 
     case EOpMul:
     case EOpMulAssign:
+    case EOpMatrixTimesMatrix:
         // At least the basic type has to match
         if (left->getBasicType() != right->getBasicType())
             return false;
@@ -3728,10 +3730,16 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
                 node.setOp(op = EOpMatrixTimesScalar);
             }
         } else if (left->isMatrix() && right->isMatrix()) {
-            if (left->getMatrixCols() != right->getMatrixRows())
-                return false;
-            node.setOp(op = EOpMatrixTimesMatrix);
-            node.setType(TType(basicType, EvqTemporary, 0, right->getMatrixCols(), left->getMatrixRows()));
+            if (getSource() == EShSourceHlsl) {
+                // HLSL '*' is a component-wise product; keep the type of the left operand.
+                if (left->getMatrixCols() != right->getMatrixCols() || left->getMatrixRows() != right->getMatrixRows())
+                    return false;
+            } else {
+                if (left->getMatrixCols() != right->getMatrixRows())
+                    return false;
+                node.setOp(op = EOpMatrixTimesMatrix);
+                node.setType(TType(basicType, EvqTemporary, 0, right->getMatrixCols(), left->getMatrixRows()));
+            }
         } else if (! left->isMatrix() && ! right->isMatrix()) {
             if ((left->isVector() && right->isVector()) || vectorAndLongVectorMatch) {
                 ; // leave as component product
@@ -3743,6 +3751,12 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
         } else {
             return false;
         }
+        break;
+    case EOpMatrixTimesMatrix:
+        // Created directly only by HLSL mul(); '*' on two matrices is component-wise there.
+        if (! left->isMatrix() || ! right->isMatrix() || left->getMatrixCols() != right->getMatrixRows())
+            return false;
+        node.setType(TType(basicType, EvqTemporary, 0, right->getMatrixCols(), left->getMatrixRows()));
         break;
     case EOpMulAssign:
         if (! left->isMatrix() && right->isMatrix()) {
@@ -3760,9 +3774,15 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
                 node.setOp(op = EOpMatrixTimesScalarAssign);
             }
         } else if (left->isMatrix() && right->isMatrix()) {
-            if (left->getMatrixCols() != right->getMatrixCols() || left->getMatrixCols() != right->getMatrixRows())
-                return false;
-            node.setOp(op = EOpMatrixTimesMatrixAssign);
+            if (getSource() == EShSourceHlsl) {
+                // HLSL '*=' is a component-wise product.
+                if (left->getMatrixCols() != right->getMatrixCols() || left->getMatrixRows() != right->getMatrixRows())
+                    return false;
+            } else {
+                if (left->getMatrixCols() != right->getMatrixCols() || left->getMatrixCols() != right->getMatrixRows())
+                    return false;
+                node.setOp(op = EOpMatrixTimesMatrixAssign);
+            }
         } else if (!left->isMatrix() && !right->isMatrix()) {
             if ((left->isVector() && right->isVector()) || vectorAndLongVectorMatch) {
                 // leave as component product
