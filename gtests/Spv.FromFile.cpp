@@ -753,6 +753,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.float16NoRelaxed.vert",
         "spv.float32.frag",
         "spv.float64.frag",
+        "spv.float64_Error.frag",
         "spv.bufferReference.memoryModel.block.comp",
         "spv.bufferReference.memoryModel.unqualified.comp",
         "spv.bufferReference.memoryModel.volatile.comp",
@@ -1249,6 +1250,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.khrComputeShaderDerivativesNoLayout.comp",
         "spv.khrComputeShaderDerivativesBoth.comp",
         "spv.khrComputeShaderDerivativesBadSize.comp",
+        "spv.khrComputeShaderDerivativesDouble.comp",
         "spv.viewportArray2.perVertex.vulkan.tesc",
     })),
     FileNameAsCustomTestSuffix
