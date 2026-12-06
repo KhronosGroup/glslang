@@ -1765,6 +1765,11 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
         for (uint32_t i = 0; i < sequence.size(); ++i) {
             auto param = sequence[i];
             if (param->getAsTyped()->getBasicType() == EbtFunction) {
+                if (param->getAsSymbolNode() == nullptr) {
+                    error(loc, "function argument must be a function name", fnCandidate->getName().c_str(), "");
+                    return;
+                }
+
                 // Add the function to the callgraph
                 intermediate.addToCallGraph(infoSink, currentCaller, param->getAsSymbolNode()->getMangledName());
 
