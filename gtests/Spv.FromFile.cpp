@@ -444,7 +444,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.bufferhandle22.frag",
         "spv.bufferhandle23.frag",
         "spv.bufferhandle24.frag",
-        "spv.bufferhandle25.frag",
+        "spv.bufferhandle25_Errors.frag",
         "spv.bufferhandle26.frag",
         "spv.bufferhandle27.frag",
         "spv.bufferhandle28_Errors.frag",
