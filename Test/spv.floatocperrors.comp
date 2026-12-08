@@ -50,7 +50,7 @@ void main()
 #extension GL_NV_explicit_typecast : require
 shared float inputValue;
 layout(constant_id = 0) const float specValue = 1.0;
-void badOperations(floatue8m0_t value)
+void badOperations(floatue8m0_t value, floate2m1_t e2m1)
 {
     value = +value;
     int i = int(value);
@@ -58,4 +58,8 @@ void badOperations(floatue8m0_t value)
     value = (floatue8m0_t) inputValue;
     value = (floatue8m0_t) specValue;
     fue8m0vec2 v = fue8m0vec2(value, inputValue);
+    value += value;
+    inputValue += value;
+    inputValue += e2m1;
+    inputValue = inputValue + e2m1;
 }
