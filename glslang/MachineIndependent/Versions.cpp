@@ -686,11 +686,6 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_float_e4m3 1\n"
             "#define GL_EXT_uniform_buffer_unsized_array 1\n"
             "#define GL_EXT_shader_64bit_indexing 1\n"
-            "#define GL_EXT_float_e2m1 1\n"
-            "#define GL_EXT_float_e3m2 1\n"
-            "#define GL_EXT_float_e2m3 1\n"
-            "#define GL_EXT_float_ue8m0 1\n"
-            "#define GL_EXT_float_mxint8 1\n"
 
             "#define GL_EXT_shader_invocation_reorder 1\n"
             "#define GL_EXT_descriptor_heap 1\n"
@@ -725,6 +720,15 @@ void TParseVersions::getPreamble(std::string& preamble)
                 "#define GL_ARM_tensors_float_e4m3 1\n"
                 ;
         }
+    }
+
+    if ((!isEsProfile() && version >= 450) || (isEsProfile() && version >= 320)) {
+        preamble +=
+            "#define GL_EXT_float_e2m1 1\n"
+            "#define GL_EXT_float_e3m2 1\n"
+            "#define GL_EXT_float_e2m3 1\n"
+            "#define GL_EXT_float_ue8m0 1\n"
+            "#define GL_EXT_float_mxint8 1\n";
     }
 
     if ((!isEsProfile() && version >= 460) ||
@@ -1421,6 +1425,8 @@ void TParseVersions::floate4m3ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate2m1ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e2m1,
                                          };
@@ -1431,6 +1437,8 @@ void TParseVersions::floate2m1ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate3m2ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e3m2,
                                          };
@@ -1441,6 +1449,8 @@ void TParseVersions::floate3m2ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate2m3ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e2m3,
                                          };
@@ -1451,6 +1461,8 @@ void TParseVersions::floate2m3ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floatue8m0ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_ue8m0,
                                          };
@@ -1461,6 +1473,8 @@ void TParseVersions::floatue8m0ScalarVectorCheck(const TSourceLoc& loc, const ch
 void TParseVersions::floatmxint8ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_mxint8,
                                          };
