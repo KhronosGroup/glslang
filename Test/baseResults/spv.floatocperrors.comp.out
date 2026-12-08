@@ -21,14 +21,20 @@ ERROR: 0:46: '=' :  cannot convert from ' const float' to ' temp floatue8m0_t'
 ERROR: 0:47: 'constructor' : constructor argument must be a non-spec constant 
 ERROR: 0:47: '=' :  cannot convert from ' const float' to ' temp floatmxint8_t'
 ERROR: 0:55: 'constructor' : can't convert 
-ERROR: 0:55: 'typecast' : cannot construct with this argument 
-ERROR: 0:55: 'assign' :  cannot convert from ' shared highp float' to ' in floatue8m0_t'
+ERROR: 0:55: ' temp int' : cannot construct with these arguments 
+ERROR: 0:55: '=' :  cannot convert from ' const float' to ' temp highp int'
 ERROR: 0:56: 'constructor' : can't convert 
-ERROR: 0:56: 'typecast' : cannot construct with this argument 
-ERROR: 0:56: 'assign' :  cannot convert from ' specialization-constant const highp float' to ' in floatue8m0_t'
-ERROR: 0:57: 'constructor' : constructor argument must be a non-spec constant 
-ERROR: 0:57: '=' :  cannot convert from ' const float' to ' temp 2-component vector of floatue8m0_t'
-ERROR: 29 compilation errors.  No code generated.
+ERROR: 0:56: ' const int' : cannot construct with these arguments 
+ERROR: 0:56: 'assign' :  cannot convert from ' const float' to ' temp highp int'
+ERROR: 0:57: 'constructor' : can't convert 
+ERROR: 0:57: 'typecast' : cannot construct with this argument 
+ERROR: 0:57: 'assign' :  cannot convert from ' shared highp float' to ' in floatue8m0_t'
+ERROR: 0:58: 'constructor' : can't convert 
+ERROR: 0:58: 'typecast' : cannot construct with this argument 
+ERROR: 0:58: 'assign' :  cannot convert from ' specialization-constant const highp float' to ' in floatue8m0_t'
+ERROR: 0:59: 'constructor' : constructor argument must be a non-spec constant 
+ERROR: 0:59: '=' :  cannot convert from ' const float' to ' temp 2-component vector of floatue8m0_t'
+ERROR: 35 compilation errors.  No code generated.
 
 
 SPIR-V is not generated for failed compile or link

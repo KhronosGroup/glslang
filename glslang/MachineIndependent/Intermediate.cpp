@@ -599,13 +599,13 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
 bool TIntermediate::buildConvertOp(TBasicType dst, TBasicType src, TOperator& newOp) const
 {
     // (bfloat16_t,fp8) <-> bool not supported
-    if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3 || isTypeOcpMicroscalingFloat(src)) && dst == EbtBool) ||
-        ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3 || isTypeOcpMicroscalingFloat(dst)) && src == EbtBool)) {
+    if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3) && dst == EbtBool) ||
+        ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3) && src == EbtBool)) {
         return false;
     }
 
-    // no type conversions to microscaling types
-    if (isTypeOcpMicroscalingFloat(dst) && src != dst) {
+    // Microscaling values can only be converted to other floating-point types at run time.
+    if ((isTypeOcpMicroscalingFloat(dst) && src != dst) || (isTypeOcpMicroscalingFloat(src) && !isTypeFloat(dst))) {
         return false;
     }
 
@@ -901,9 +901,18 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     // Explicit conversions (unary operations)
     //
     case EOpConstructBool:
-    case EOpConstructFloat:
     case EOpConstructInt:
     case EOpConstructUint:
+    case EOpConstructInt8:
+    case EOpConstructUint8:
+    case EOpConstructInt16:
+    case EOpConstructUint16:
+    case EOpConstructInt64:
+    case EOpConstructUint64:
+        if (isTypeOcpMicroscalingFloat(node->getBasicType()))
+            return nullptr;
+        break;
+    case EOpConstructFloat:
     case EOpConstructDouble:
     case EOpConstructFloat16:
     case EOpConstructBFloat16:
@@ -914,12 +923,6 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     case EOpConstructFloatE2M3:
     case EOpConstructFloatUE8M0:
     case EOpConstructFloatMXINT8:
-    case EOpConstructInt8:
-    case EOpConstructUint8:
-    case EOpConstructInt16:
-    case EOpConstructUint16:
-    case EOpConstructInt64:
-    case EOpConstructUint64:
     case EOpConstructSaturated:
         break;
 
