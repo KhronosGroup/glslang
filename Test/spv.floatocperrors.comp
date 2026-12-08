@@ -46,3 +46,12 @@ void main()
     floatue8m0_t fue8m0 = floatue8m0_t(f);
     floatmxint8_t fmxint8 = floatmxint8_t(f);
 }
+
+#extension GL_NV_explicit_typecast : require
+shared float inputValue;
+layout(constant_id = 0) const float specValue = 1.0;
+void badOperations(floatue8m0_t value)
+{
+    value = (floatue8m0_t) inputValue;
+    value = (floatue8m0_t) specValue;
+}
