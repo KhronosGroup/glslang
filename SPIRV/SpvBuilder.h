@@ -490,6 +490,7 @@ public:
     Id makeCooperativeMatrixTypeNV(Id component, Id scope, Id rows, Id cols);
     Id makeCooperativeMatrixTypeWithSameShape(Id component, Id otherType);
     Id makeCooperativeVectorTypeNV(Id componentType, Id components);
+    Id makeCooperativeVectorMatrixTypeEXT(Id componentType, Id rows, Id cols, Id use);
     Id makeTensorTypeARM(Id elementType, Id rank);
     Id makeTensorLayoutNVType(Id dim, Id clampMode);
     Id makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>& permutation);
@@ -604,9 +605,10 @@ public:
     }
     bool isTensorViewType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeTensorViewNV; }
     bool isCooperativeVectorType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeCooperativeVectorNV; }
+    bool isCooperativeVectorMatrixTypeEXT(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeCooperativeVectorMatrixEXT; }
     bool isTensorTypeARM(Id typeId)    const { return getTypeClass(typeId) == Op::OpTypeTensorARM; }
     bool isAggregateType(Id typeId)    const
-        { return isArrayType(typeId) || isStructType(typeId) || isCooperativeMatrixType(typeId); }
+        { return isArrayType(typeId) || isStructType(typeId) || isCooperativeMatrixType(typeId) || isCooperativeVectorMatrixTypeEXT(typeId); }
     bool isImageType(Id typeId)        const { return getTypeClass(typeId) == Op::OpTypeImage; }
     bool isSamplerType(Id typeId)      const { return getTypeClass(typeId) == Op::OpTypeSampler; }
     bool isSampledImageType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeSampledImage; }
@@ -1479,6 +1481,9 @@ protected:
 
     // maps from OpTypeXXX id to DebugTypeXXX id
     std::unordered_map<spv::Id, spv::Id> debugTypeIdLookup;
+
+    // maps signed specialization-constant ids to equivalent unsigned ids used by debug types
+    std::unordered_map<spv::Id, spv::Id> signedToUnsignedSpecConstantIds;
 
     // maps from OpFunction id to DebugFunction id
     std::unordered_map<spv::Id, spv::Id> debugFuncIdLookup;

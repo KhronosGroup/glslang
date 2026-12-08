@@ -1315,6 +1315,8 @@ enum class Capability : unsigned {
     CooperativeMatrixGetCoordinateEXT = 5438,
     TensorAddressingNV = 5439,
     CooperativeMatrixDecodeVectorNV = 5447,
+    CooperativeVectorEXT = 5454,
+    CooperativeVectorTrainingEXT = 5455,
     SubgroupShuffleINTEL = 5568,
     SubgroupBufferBlockIOINTEL = 5569,
     SubgroupImageBlockIOINTEL = 5570,
@@ -1732,28 +1734,47 @@ enum class FPEncoding : unsigned {
 };
 
 enum class CooperativeVectorMatrixLayout : unsigned {
+    RowMajorEXT = 0,
     RowMajorNV = 0,
+    ColumnMajorEXT = 1,
     ColumnMajorNV = 1,
+    InferencingOptimalEXT = 2,
     InferencingOptimalNV = 2,
+    TrainingOptimalEXT = 3,
     TrainingOptimalNV = 3,
     Max = 0x7fffffff,
 };
 
 enum class ComponentType : unsigned {
+    Float16EXT = 0,
     Float16NV = 0,
+    Float32EXT = 1,
     Float32NV = 1,
+    Float64EXT = 2,
     Float64NV = 2,
+    SignedInt8EXT = 3,
     SignedInt8NV = 3,
+    SignedInt16EXT = 4,
     SignedInt16NV = 4,
+    SignedInt32EXT = 5,
     SignedInt32NV = 5,
+    SignedInt64EXT = 6,
     SignedInt64NV = 6,
+    UnsignedInt8EXT = 7,
     UnsignedInt8NV = 7,
+    UnsignedInt16EXT = 8,
     UnsignedInt16NV = 8,
+    UnsignedInt32EXT = 9,
     UnsignedInt32NV = 9,
+    UnsignedInt64EXT = 10,
     UnsignedInt64NV = 10,
+    SignedInt8PackedEXT = 1000491000,
     SignedInt8PackedNV = 1000491000,
+    UnsignedInt8PackedEXT = 1000491001,
     UnsignedInt8PackedNV = 1000491001,
+    FloatE4M3EXT = 1000491002,
     FloatE4M3NV = 1000491002,
+    FloatE5M2EXT = 1000491003,
     FloatE5M2NV = 1000491003,
     Max = 0x7fffffff,
 };
@@ -2360,6 +2381,7 @@ enum class Op : unsigned {
     OpIsHelperInvocationEXT = 5381,
     OpTensorViewSetClipNV = 5382,
     OpTensorLayoutSetBlockSizeNV = 5384,
+    OpTypeCooperativeVectorMatrixEXT = 5387,
     OpCooperativeMatrixTransposeNV = 5390,
     OpConvertUToImageNV = 5391,
     OpConvertUToSamplerNV = 5392,
@@ -2382,6 +2404,11 @@ enum class Op : unsigned {
     OpHitObjectIsLSSHitNV = 5437,
     OpRayQueryIsSphereHitNV = 5438,
     OpRayQueryIsLSSHitNV = 5439,
+    OpCooperativeVectorMatrixLoadEXT = 5450,
+    OpCooperativeVectorMatrixMulEXT = 5451,
+    OpCooperativeVectorMatrixMulAddEXT = 5452,
+    OpCooperativeVectorOuterProductEXT = 5453,
+    OpCooperativeVectorMatrixAccumulateEXT = 5454,
     OpSubgroupShuffleINTEL = 5571,
     OpSubgroupShuffleDownINTEL = 5572,
     OpSubgroupShuffleUpINTEL = 5573,
@@ -3299,6 +3326,7 @@ inline void HasResultAndType(Op opcode, bool *hasResult, bool *hasResultType) {
     case Op::OpIsHelperInvocationEXT: *hasResult = true; *hasResultType = true; break;
     case Op::OpTensorViewSetClipNV: *hasResult = true; *hasResultType = true; break;
     case Op::OpTensorLayoutSetBlockSizeNV: *hasResult = true; *hasResultType = true; break;
+    case Op::OpTypeCooperativeVectorMatrixEXT: *hasResult = true; *hasResultType = false; break;
     case Op::OpCooperativeMatrixTransposeNV: *hasResult = true; *hasResultType = true; break;
     case Op::OpConvertUToImageNV: *hasResult = true; *hasResultType = true; break;
     case Op::OpConvertUToSamplerNV: *hasResult = true; *hasResultType = true; break;
@@ -3321,6 +3349,11 @@ inline void HasResultAndType(Op opcode, bool *hasResult, bool *hasResultType) {
     case Op::OpHitObjectIsLSSHitNV: *hasResult = true; *hasResultType = true; break;
     case Op::OpRayQueryIsSphereHitNV: *hasResult = true; *hasResultType = true; break;
     case Op::OpRayQueryIsLSSHitNV: *hasResult = true; *hasResultType = true; break;
+    case Op::OpCooperativeVectorMatrixLoadEXT: *hasResult = true; *hasResultType = true; break;
+    case Op::OpCooperativeVectorMatrixMulEXT: *hasResult = true; *hasResultType = true; break;
+    case Op::OpCooperativeVectorMatrixMulAddEXT: *hasResult = true; *hasResultType = true; break;
+    case Op::OpCooperativeVectorOuterProductEXT: *hasResult = true; *hasResultType = true; break;
+    case Op::OpCooperativeVectorMatrixAccumulateEXT: *hasResult = false; *hasResultType = false; break;
     case Op::OpSubgroupShuffleINTEL: *hasResult = true; *hasResultType = true; break;
     case Op::OpSubgroupShuffleDownINTEL: *hasResult = true; *hasResultType = true; break;
     case Op::OpSubgroupShuffleUpINTEL: *hasResult = true; *hasResultType = true; break;
@@ -4538,6 +4571,8 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::CooperativeMatrixGetCoordinateEXT: return "CooperativeMatrixGetCoordinateEXT";
     case Capability::TensorAddressingNV: return "TensorAddressingNV";
     case Capability::CooperativeMatrixDecodeVectorNV: return "CooperativeMatrixDecodeVectorNV";
+    case Capability::CooperativeVectorEXT: return "CooperativeVectorEXT";
+    case Capability::CooperativeVectorTrainingEXT: return "CooperativeVectorTrainingEXT";
     case Capability::SubgroupShuffleINTEL: return "SubgroupShuffleINTEL";
     case Capability::SubgroupBufferBlockIOINTEL: return "SubgroupBufferBlockIOINTEL";
     case Capability::SubgroupImageBlockIOINTEL: return "SubgroupImageBlockIOINTEL";
@@ -4799,31 +4834,31 @@ inline const char* FPEncodingToString(FPEncoding value) {
 
 inline const char* CooperativeVectorMatrixLayoutToString(CooperativeVectorMatrixLayout value) {
     switch (value) {
-    case CooperativeVectorMatrixLayout::RowMajorNV: return "RowMajorNV";
-    case CooperativeVectorMatrixLayout::ColumnMajorNV: return "ColumnMajorNV";
-    case CooperativeVectorMatrixLayout::InferencingOptimalNV: return "InferencingOptimalNV";
-    case CooperativeVectorMatrixLayout::TrainingOptimalNV: return "TrainingOptimalNV";
+    case CooperativeVectorMatrixLayout::RowMajorEXT: return "RowMajorEXT";
+    case CooperativeVectorMatrixLayout::ColumnMajorEXT: return "ColumnMajorEXT";
+    case CooperativeVectorMatrixLayout::InferencingOptimalEXT: return "InferencingOptimalEXT";
+    case CooperativeVectorMatrixLayout::TrainingOptimalEXT: return "TrainingOptimalEXT";
     default: return "Unknown";
     }
 }
 
 inline const char* ComponentTypeToString(ComponentType value) {
     switch (value) {
-    case ComponentType::Float16NV: return "Float16NV";
-    case ComponentType::Float32NV: return "Float32NV";
-    case ComponentType::Float64NV: return "Float64NV";
-    case ComponentType::SignedInt8NV: return "SignedInt8NV";
-    case ComponentType::SignedInt16NV: return "SignedInt16NV";
-    case ComponentType::SignedInt32NV: return "SignedInt32NV";
-    case ComponentType::SignedInt64NV: return "SignedInt64NV";
-    case ComponentType::UnsignedInt8NV: return "UnsignedInt8NV";
-    case ComponentType::UnsignedInt16NV: return "UnsignedInt16NV";
-    case ComponentType::UnsignedInt32NV: return "UnsignedInt32NV";
-    case ComponentType::UnsignedInt64NV: return "UnsignedInt64NV";
-    case ComponentType::SignedInt8PackedNV: return "SignedInt8PackedNV";
-    case ComponentType::UnsignedInt8PackedNV: return "UnsignedInt8PackedNV";
-    case ComponentType::FloatE4M3NV: return "FloatE4M3NV";
-    case ComponentType::FloatE5M2NV: return "FloatE5M2NV";
+    case ComponentType::Float16EXT: return "Float16EXT";
+    case ComponentType::Float32EXT: return "Float32EXT";
+    case ComponentType::Float64EXT: return "Float64EXT";
+    case ComponentType::SignedInt8EXT: return "SignedInt8EXT";
+    case ComponentType::SignedInt16EXT: return "SignedInt16EXT";
+    case ComponentType::SignedInt32EXT: return "SignedInt32EXT";
+    case ComponentType::SignedInt64EXT: return "SignedInt64EXT";
+    case ComponentType::UnsignedInt8EXT: return "UnsignedInt8EXT";
+    case ComponentType::UnsignedInt16EXT: return "UnsignedInt16EXT";
+    case ComponentType::UnsignedInt32EXT: return "UnsignedInt32EXT";
+    case ComponentType::UnsignedInt64EXT: return "UnsignedInt64EXT";
+    case ComponentType::SignedInt8PackedEXT: return "SignedInt8PackedEXT";
+    case ComponentType::UnsignedInt8PackedEXT: return "UnsignedInt8PackedEXT";
+    case ComponentType::FloatE4M3EXT: return "FloatE4M3EXT";
+    case ComponentType::FloatE5M2EXT: return "FloatE5M2EXT";
     default: return "Unknown";
     }
 }
@@ -5418,6 +5453,7 @@ inline const char* OpToString(Op value) {
     case Op::OpIsHelperInvocationEXT: return "OpIsHelperInvocationEXT";
     case Op::OpTensorViewSetClipNV: return "OpTensorViewSetClipNV";
     case Op::OpTensorLayoutSetBlockSizeNV: return "OpTensorLayoutSetBlockSizeNV";
+    case Op::OpTypeCooperativeVectorMatrixEXT: return "OpTypeCooperativeVectorMatrixEXT";
     case Op::OpCooperativeMatrixTransposeNV: return "OpCooperativeMatrixTransposeNV";
     case Op::OpConvertUToImageNV: return "OpConvertUToImageNV";
     case Op::OpConvertUToSamplerNV: return "OpConvertUToSamplerNV";
@@ -5440,6 +5476,11 @@ inline const char* OpToString(Op value) {
     case Op::OpHitObjectIsLSSHitNV: return "OpHitObjectIsLSSHitNV";
     case Op::OpRayQueryIsSphereHitNV: return "OpRayQueryIsSphereHitNV";
     case Op::OpRayQueryIsLSSHitNV: return "OpRayQueryIsLSSHitNV";
+    case Op::OpCooperativeVectorMatrixLoadEXT: return "OpCooperativeVectorMatrixLoadEXT";
+    case Op::OpCooperativeVectorMatrixMulEXT: return "OpCooperativeVectorMatrixMulEXT";
+    case Op::OpCooperativeVectorMatrixMulAddEXT: return "OpCooperativeVectorMatrixMulAddEXT";
+    case Op::OpCooperativeVectorOuterProductEXT: return "OpCooperativeVectorOuterProductEXT";
+    case Op::OpCooperativeVectorMatrixAccumulateEXT: return "OpCooperativeVectorMatrixAccumulateEXT";
     case Op::OpSubgroupShuffleINTEL: return "OpSubgroupShuffleINTEL";
     case Op::OpSubgroupShuffleDownINTEL: return "OpSubgroupShuffleDownINTEL";
     case Op::OpSubgroupShuffleUpINTEL: return "OpSubgroupShuffleUpINTEL";

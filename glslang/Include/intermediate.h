@@ -504,6 +504,11 @@ enum TOperator {
     EOpCooperativeVectorStoreNV,
     EOpCooperativeVectorOuterProductAccumulateNV,
     EOpCooperativeVectorReduceSumAccumulateNV,
+    EOpCooperativeVectorMatrixLoadEXT,
+    EOpCooperativeVectorMatrixMulEXT,
+    EOpCooperativeVectorMatrixMulAddEXT,
+    EOpCooperativeVectorOuterProductEXT,
+    EOpCooperativeVectorMatrixAccumulateEXT,
 
     EOpTensorReadARM,
     EOpTensorWriteARM,

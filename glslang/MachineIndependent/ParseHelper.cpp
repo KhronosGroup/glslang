@@ -1618,7 +1618,15 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                     userFunctionCallCheck(loc, *call);
             }
 
-            if (hasLongVectorArg && fnCandidate->getBuiltInOp() != EOpNull) {
+            // The GL_EXT_cooperative_vector built-ins return void and check their long vector
+            // operands, including long vector buffer array elements, in builtInOpCheck.
+            const TOperator builtInOp = fnCandidate->getBuiltInOp();
+            if (hasLongVectorArg && builtInOp != EOpNull &&
+                builtInOp != EOpCooperativeVectorMatrixLoadEXT &&
+                builtInOp != EOpCooperativeVectorMatrixMulEXT &&
+                builtInOp != EOpCooperativeVectorMatrixMulAddEXT &&
+                builtInOp != EOpCooperativeVectorOuterProductEXT &&
+                builtInOp != EOpCooperativeVectorMatrixAccumulateEXT) {
                 TType longVectorResultType(EbtVoid);
                 handleLongVectorBuiltin(loc, fnCandidate, &longVectorResultType, arguments);
                 result->setType(longVectorResultType);
@@ -2774,6 +2782,31 @@ TIntermTyped* TParseContext::handleLengthMethod(const TSourceLoc& loc, TFunction
 //
 // Add any needed implicit conversions for function-call arguments to input parameters.
 //
+static bool cooperativeVectorBuiltinParameterOK(TOperator op, int parameter, const TType& actual,
+                                                const TType& formal)
+{
+    const bool genericVector =
+        (formal.isLongVector() && formal.getTypeParameters() == nullptr &&
+         (actual.isVector() || actual.isLongVector())) ||
+        (actual.isLongVector() && actual.getTypeParameters() == nullptr &&
+         (formal.isVector() || formal.isLongVector()));
+    if (genericVector && !actual.isArray() && !formal.isArray() &&
+        (((op == EOpCooperativeVectorMatrixMulEXT || op == EOpCooperativeVectorMatrixMulAddEXT) &&
+          (parameter == 0 || parameter == 2 ||
+           (op == EOpCooperativeVectorMatrixMulAddEXT && parameter == 4))) ||
+         (op == EOpCooperativeVectorOuterProductEXT && (parameter == 1 || parameter == 2))))
+        return true;
+
+    if (!actual.isArray() || actual.isArrayOfArrays() || !formal.isUnsizedArray())
+        return false;
+
+    TType actualElement(actual, 0);
+    if ((op == EOpCooperativeVectorMatrixLoadEXT || op == EOpCooperativeVectorMatrixAccumulateEXT) &&
+        parameter == 1)
+        return actualElement.isScalar() || actualElement.isVector() || actualElement.isLongVector();
+    return false;
+}
+
 void TParseContext::addInputArgumentConversions(const TFunction& function, TIntermNode*& arguments) const
 {
     TIntermAggregate* aggregate = arguments->getAsAggregate();
@@ -2784,9 +2817,12 @@ void TParseContext::addInputArgumentConversions(const TFunction& function, TInte
         // is the single argument itself or its children are the arguments.  Only one argument
         // means take 'arguments' itself as the one argument.
         TIntermTyped* arg = function.getParamCount() == 1 ? arguments->getAsTyped() : (aggregate ? aggregate->getSequence()[i]->getAsTyped() : arguments->getAsTyped());
+        const bool genericCoopVecMatParameter =
+            arg->getType().coopVecMatParameterOK(*function[i].type) ||
+            cooperativeVectorBuiltinParameterOK(function.getBuiltInOp(), i, arg->getType(), *function[i].type);
         if (*function[i].type != arg->getType()) {
             if (function[i].type->getQualifier().isParamInput() &&
-               !function[i].type->isCoopMat() && !function[i].type->isTensorARM() &&
+               !function[i].type->isCoopMat() && !function[i].type->isTensorARM() && !genericCoopVecMatParameter &&
                // tensor layout/view type declarations don't do conversions, so we can't convert these parameters either
                (function.getName() != "createTensorLayoutNV") &&
                (function.getName() != "createTensorViewNV")) {
@@ -2822,8 +2858,18 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
     // Will there be any output conversions?
     bool outputConversions = false;
     for (int i = 0; i < function.getParamCount(); ++i) {
-        if (*function[i].type != arguments[i]->getAsTyped()->getType() && function[i].type->getQualifier().isParamOutput() &&
-            !function[i].type->isCoopMat()) {
+        const TType& argumentType = arguments[i]->getAsTyped()->getType();
+        const TType& parameterType = *function[i].type;
+        // Cooperative-vector matrix multiply functions use an unparameterized
+        // "out vector" formal that can match either an ordinary vector or a
+        // long vector. This is a generic placeholder match, not an implicit
+        // conversion. Treat it like the generic cooperative-matrix types below;
+        // otherwise this code tries to create an unresolved vector temporary.
+        const TOperator op = function.getBuiltInOp();
+        const bool genericVectorOutput =
+            i == 0 && (op == EOpCooperativeVectorMatrixMulEXT || op == EOpCooperativeVectorMatrixMulAddEXT);
+        if (parameterType != argumentType && parameterType.getQualifier().isParamOutput() &&
+            !parameterType.isCoopMat() && !parameterType.isCoopVecMatEXT() && !genericVectorOutput) {
             outputConversions = true;
             break;
         }
@@ -4062,6 +4108,201 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
         if (!(*argp)[6]->getAsTyped()->getType().getQualifier().isConstant())
             error(loc, "argument must be compile-time constant", "matrixInterpretation", "");
         break;
+
+    case EOpCooperativeVectorMatrixLoadEXT:
+    case EOpCooperativeVectorMatrixMulEXT:
+    case EOpCooperativeVectorMatrixMulAddEXT:
+    case EOpCooperativeVectorOuterProductEXT:
+    case EOpCooperativeVectorMatrixAccumulateEXT: {
+        constexpr int MatrixUseA = 0;
+        constexpr int MatrixUseAccumulator = 2;
+        constexpr int LayoutRowMajor = 0;
+        constexpr int LayoutColumnMajor = 1;
+        constexpr int ComponentSignedInt8Packed = 1000491000;
+        constexpr int ComponentUnsignedInt8Packed = 1000491001;
+
+        const auto isVectorType = [](const TType& type) { return type.isVector() || type.isLongVector(); };
+        const auto isNumericalVectorType = [&](const TType& type) {
+            return isVectorType(type) && (type.isIntegerDomain() || type.isFloatingDomain());
+        };
+        const auto parameters = [](const TType& type) -> const TArraySizes* {
+            const TTypeParameters* typeParameters = type.getTypeParameters();
+            return typeParameters == nullptr ? nullptr : typeParameters->arraySizes;
+        };
+        const auto constantInt = [](const TIntermTyped* argument, int& value) {
+            const TIntermConstantUnion* constant = argument->getAsConstantUnion();
+            if (constant == nullptr)
+                return false;
+            value = constant->getConstArray()[0].getIConst();
+            return true;
+        };
+        const auto constantBool = [](const TIntermTyped* argument, bool& value) {
+            const TIntermConstantUnion* constant = argument->getAsConstantUnion();
+            if (constant == nullptr)
+                return false;
+            value = constant->getConstArray()[0].getBConst();
+            return true;
+        };
+        const auto validComponentType = [](int value) {
+            return (value >= 0 && value <= 10) || (value >= 1000491000 && value <= 1000491003);
+        };
+        const auto validNonPackedComponentType = [&](int value) {
+            return validComponentType(value) && value != ComponentSignedInt8Packed &&
+                   value != ComponentUnsignedInt8Packed;
+        };
+        const auto requireConstantArgument = [&](int index, const char* name) {
+            if (!(*argp)[index]->getAsTyped()->getType().getQualifier().isConstant())
+                error(loc, "argument must be a constant expression or specialization constant expression", name, "");
+        };
+        const auto checkComponentArgument = [&](int index, const char* name, bool allowPacked) {
+            requireConstantArgument(index, name);
+            int value = 0;
+            if (constantInt((*argp)[index]->getAsTyped(), value) &&
+                !(allowPacked ? validComponentType(value) : validNonPackedComponentType(value)))
+                error(loc, "argument must be a valid cooperative vector component type", name, "");
+        };
+        const auto checkLayoutArgument = [&](int index) {
+            requireConstantArgument(index, "matrixLayout");
+            int value = 0;
+            if (constantInt((*argp)[index]->getAsTyped(), value) && (value < 0 || value > 3))
+                error(loc, "argument must be a valid cooperative vector matrix layout", "matrixLayout", "");
+        };
+        const auto checkUse = [&](const TType& type, int expected, const char* operand) {
+            const TArraySizes* sizes = parameters(type);
+            if (sizes == nullptr || sizes->getNumDims() != 4)
+                return;
+            if (sizes->getDimNode(3) == nullptr && sizes->getDimSize(3) != expected)
+                error(loc,
+                      expected == MatrixUseA ? "type must have gl_MatrixUseA"
+                                             : "type must have gl_MatrixUseAccumulator",
+                      operand, "");
+        };
+        const auto knownVectorComponents = [&](const TType& type, int& components) {
+            if (type.isLongVector()) {
+                const TArraySizes* sizes = parameters(type);
+                if (sizes == nullptr || sizes->getNumDims() != 1 || sizes->getDimNode(0) != nullptr)
+                    return false;
+                components = sizes->getDimSize(0);
+                return true;
+            }
+            if (type.isVector()) {
+                components = type.getVectorSize();
+                return true;
+            }
+            return false;
+        };
+        const auto checkDimension = [&](const TType& matrixType, int matrixDimension, const TType& vectorType,
+                                        const char* message) {
+            const TArraySizes* sizes = parameters(matrixType);
+            if (sizes == nullptr || sizes->getNumDims() != 4 || sizes->getDimNode(matrixDimension) != nullptr)
+                return;
+            int components = 0;
+            if (knownVectorComponents(vectorType, components) && sizes->getDimSize(matrixDimension) != components)
+                error(loc, message, "", "");
+        };
+        enum class BufferAccess { Read, Write };
+        const auto checkBufferArgument = [&](int index, BufferAccess access) {
+            const TIntermTyped* argument = (*argp)[index]->getAsTyped();
+            const TQualifier* qualifier = nullptr;
+            const auto findBlockMember = [&](const TIntermNode& node) {
+                const TIntermBinary* field = node.getAsBinaryNode();
+                if (!field || field->getOp() != EOpIndexDirectStruct)
+                    return true;
+                const TType& object = field->getLeft()->getType();
+                const TType& block = object.isReference() ? *object.getReferentType() : object;
+                if (block.getBasicType() != EbtBlock)
+                    return true;
+                // The declared member inherits block qualifiers, but not those of the buffer holding a reference.
+                const int member = field->getRight()->getAsConstantUnion()->getConstArray()[0].getIConst();
+                qualifier = &(*block.getStruct())[member].type->getQualifier();
+                return false;
+            };
+            const TIntermTyped* base = TIntermediate::traverseLValueBase(argument, true, true, findBlockMember);
+            if (!qualifier && base)
+                qualifier = &base->getQualifier();
+            if (!qualifier || qualifier->storage != EvqBuffer)
+                error(loc, "array argument must be in buffer storage", fnCandidate.getName().c_str(), "");
+            else if (access == BufferAccess::Read && qualifier->isWriteOnly())
+                error(loc, "cannot read from a writeonly buffer", fnCandidate.getName().c_str(), "");
+            else if (access == BufferAccess::Write && qualifier->isReadOnly())
+                error(loc, "cannot write to a readonly buffer", fnCandidate.getName().c_str(), "");
+        };
+        const auto check64BitIndex = [&](int index) {
+            if ((*argp)[index]->getAsTyped()->getBasicType() == EbtUint64)
+                requireExtensions(loc, 1, &E_GL_EXT_shader_64bit_indexing, fnCandidate.getName().c_str());
+        };
+
+        if (callNode.getOp() == EOpCooperativeVectorMatrixLoadEXT) {
+            const TType& matrixType = (*argp)[0]->getAsTyped()->getType();
+            checkUse(matrixType, MatrixUseA, "matrix");
+            checkBufferArgument(1, BufferAccess::Read);
+            check64BitIndex(2);
+            checkLayoutArgument(4);
+            requireConstantArgument(5, "transpose");
+
+            int layout = 0;
+            bool transpose = false;
+            if (constantInt((*argp)[4]->getAsTyped(), layout) && constantBool((*argp)[5]->getAsTyped(), transpose) &&
+                transpose && (layout == LayoutRowMajor || layout == LayoutColumnMajor))
+                error(loc, "transpose must be false for row-major or column-major layout", "transpose", "");
+        } else if (callNode.getOp() == EOpCooperativeVectorMatrixMulEXT ||
+                   callNode.getOp() == EOpCooperativeVectorMatrixMulAddEXT) {
+            const TType& resultType = (*argp)[0]->getAsTyped()->getType();
+            const TType& matrixType = (*argp)[1]->getAsTyped()->getType();
+            const TType& inputType = (*argp)[2]->getAsTyped()->getType();
+            if (!isNumericalVectorType(resultType))
+                error(loc, "result must be a vector with a numerical component type", "result", "");
+            if (!isNumericalVectorType(inputType))
+                error(loc, "input must be a vector with a numerical component type", "input", "");
+            checkUse(matrixType, MatrixUseA, "matrix");
+            checkDimension(matrixType, 1, resultType, "result component count must match matrix rows");
+            checkComponentArgument(3, "inputInterpretation", true);
+
+            int interpretation = 0;
+            const bool knownInterpretation = constantInt((*argp)[3]->getAsTyped(), interpretation);
+            const bool packed = knownInterpretation && (interpretation == ComponentSignedInt8Packed ||
+                                                        interpretation == ComponentUnsignedInt8Packed);
+            if (packed) {
+                if (inputType.getBasicType() != EbtUint)
+                    error(loc, "packed input interpretation requires uint32_t input components", "input", "");
+                const TArraySizes* matrixSizes = parameters(matrixType);
+                int inputComponents = 0;
+                if (matrixSizes != nullptr && matrixSizes->getNumDims() == 4 && matrixSizes->getDimNode(2) == nullptr &&
+                    knownVectorComponents(inputType, inputComponents) &&
+                    static_cast<int64_t>(inputComponents) * 4 < matrixSizes->getDimSize(2))
+                    error(loc, "input vector does not contain enough packed components for matrix columns", "input",
+                          "");
+            } else if (knownInterpretation) {
+                checkDimension(matrixType, 2, inputType,
+                               "input component count must match matrix columns for a non-packed interpretation");
+            }
+
+            if (callNode.getOp() == EOpCooperativeVectorMatrixMulAddEXT) {
+                const TType& biasType = (*argp)[4]->getAsTyped()->getType();
+                if (!isNumericalVectorType(biasType))
+                    error(loc, "bias must be a vector with a numerical component type", "bias", "");
+                checkDimension(matrixType, 1, biasType, "bias component count must match matrix rows");
+            }
+        } else if (callNode.getOp() == EOpCooperativeVectorOuterProductEXT) {
+            const TType& matrixType = (*argp)[0]->getAsTyped()->getType();
+            const TType& aType = (*argp)[1]->getAsTyped()->getType();
+            const TType& bType = (*argp)[2]->getAsTyped()->getType();
+            checkUse(matrixType, MatrixUseAccumulator, "accumulator");
+            if (!isNumericalVectorType(aType) || !isNumericalVectorType(bType))
+                error(loc, "outer product operands must be vectors with numerical component types", "", "");
+            if (aType.getBasicType() != bType.getBasicType())
+                error(loc, "outer product operands must have the same component type", "", "");
+            checkDimension(matrixType, 1, aType, "first operand component count must match accumulator rows");
+            checkDimension(matrixType, 2, bType, "second operand component count must match accumulator columns");
+        } else {
+            const TType& matrixType = (*argp)[0]->getAsTyped()->getType();
+            checkUse(matrixType, MatrixUseAccumulator, "accumulator");
+            checkBufferArgument(1, BufferAccess::Write);
+            check64BitIndex(2);
+            checkLayoutArgument(4);
+        }
+        break;
+    }
 
     case EOpCooperativeMatrixLoad:
     case EOpCooperativeMatrixLoadNV:
@@ -9309,13 +9550,17 @@ const TFunction* TParseContext::findFunction400(const TSourceLoc& loc, const TFu
             return true;
         if (from.coopMatParameterOK(to))
             return true;
+        if (from.coopVecMatParameterOK(to))
+            return true;
         if (from.tensorParameterOK(to))
             return true;
         if (from.getBasicType() == EbtFunction && to.getBasicType() == EbtFunction)
             return true;
         if (from.coopVecParameterOK(to))
             return true;
-        // Allow a sized array to be passed through an unsized array parameter, for coopMatLoad/Store functions
+        if (builtIn && cooperativeVectorBuiltinParameterOK(op, param, from, to))
+            return true;
+        // Allow a sized array to be passed through an unsized array parameter.
         if (builtIn && from.isArray() && to.isUnsizedArray()) {
             TType fromElementType(from, 0);
             TType toElementType(to, 0);
@@ -9429,13 +9674,17 @@ const TFunction* TParseContext::findFunctionExplicitTypes(const TSourceLoc& loc,
             return true;
         if (from.coopMatParameterOK(to))
             return true;
+        if (from.coopVecMatParameterOK(to))
+            return true;
         if (from.tensorParameterOK(to))
             return true;
         if (from.getBasicType() == EbtFunction && to.getBasicType() == EbtFunction)
             return true;
         if (from.coopVecParameterOK(to))
             return true;
-        // Allow a sized array to be passed through an unsized array parameter, for coopMatLoad/Store functions
+        if (builtIn && cooperativeVectorBuiltinParameterOK(op, param, from, to))
+            return true;
+        // Allow a sized array to be passed through an unsized array parameter.
         if (builtIn && from.isArray() && to.isUnsizedArray()) {
             TType fromElementType(from, 0);
             TType toElementType(to, 0);
@@ -9642,6 +9891,33 @@ void TParseContext::typeParametersCheck(const TSourceLoc& loc, const TPublicType
         if (use < 0 || use > 2) {
             error(loc, "coopmat invalid matrix Use", "", "");
             return;
+        }
+    }
+    if (publicType.isCoopvecmatEXT()) {
+        if (publicType.typeParameters == nullptr || publicType.typeParameters->arraySizes == nullptr) {
+            error(loc, "coopvecmatEXT missing type parameters", "", "");
+            return;
+        }
+        const TArraySizes& parameters = *publicType.typeParameters->arraySizes;
+        if (parameters.getNumDims() != 4) {
+            error(loc, "coopvecmatEXT incorrect number of type parameters", "", "");
+            return;
+        }
+
+        if (parameters.getDimNode(0) == nullptr) {
+            const int componentType = parameters.getDimSize(0);
+            if (!((componentType >= 0 && componentType <= 10) ||
+                  (componentType >= 1000491000 && componentType <= 1000491003)))
+                error(loc, "coopvecmatEXT invalid component type", "", "");
+        }
+        if (parameters.getDimNode(1) == nullptr && parameters.getDimSize(1) == 0)
+            error(loc, "coopvecmatEXT rows must be greater than zero", "", "");
+        if (parameters.getDimNode(2) == nullptr && parameters.getDimSize(2) == 0)
+            error(loc, "coopvecmatEXT columns must be greater than zero", "", "");
+        if (parameters.getDimNode(3) == nullptr) {
+            const int use = parameters.getDimSize(3);
+            if (use != 0 && use != 2)
+                error(loc, "coopvecmatEXT use must be gl_MatrixUseA or gl_MatrixUseAccumulator", "", "");
         }
     }
     if (publicType.isTensorLayoutNV()) {
@@ -10104,6 +10380,10 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
             }
         }
     }
+    else if (type.isCoopVecMatEXT()) {
+        intermediate.setUseVulkanMemoryModel();
+        intermediate.setUseStorageBuffer();
+    }
     else if (type.isCoopMatNV()) {
         intermediate.setUseVulkanMemoryModel();
         intermediate.setUseStorageBuffer();
@@ -10207,6 +10487,15 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
     accStructCheck(loc, type, identifier);
     hitObjectNVCheck(loc, type, identifier);
     hitObjectEXTCheck(loc, type, identifier);
+    if (type.containsCoopVecMatEXT() && type.getQualifier().storage != EvqTemporary &&
+        type.getQualifier().storage != EvqGlobal && type.getQualifier().storage != EvqConst &&
+        type.getQualifier().storage != EvqConstReadOnly && type.getQualifier().storage != EvqIn &&
+        type.getQualifier().storage != EvqOut && type.getQualifier().storage != EvqInOut) {
+        error(loc,
+              "cooperative-vector matrix types can only be declared as global variables, local variables, or "
+              "function parameters",
+              "coopvecmatEXT", "%s", identifier.c_str());
+    }
     checkAndResizeMeshViewDim(loc, type, /*isBlockMember*/ false);
     if (type.getQualifier().storage == EvqConst && type.containsReference()) {
         error(loc, "variables with reference type can't have qualifier 'const'", "qualifier", "");
@@ -11485,6 +11774,10 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
 
         if (memberType.containsCoopVec())
             error(memberLoc, "member of block cannot be or contain a cooperative vector type", typeList[member].type->getFieldName().c_str(), "");
+
+        if (memberType.containsCoopVecMatEXT())
+            error(memberLoc, "member of block cannot be or contain a cooperative-vector matrix type",
+                  typeList[member].type->getFieldName().c_str(), "");
 
         if (memberType.containsOcpMicroscalingNonByteFloat())
             error(memberLoc, "member of block cannot be or contain a sub-byte type", typeList[member].type->getFieldName().c_str(), "");

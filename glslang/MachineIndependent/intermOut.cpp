@@ -1050,6 +1050,11 @@ bool TOutputTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* node
     case EOpCooperativeVectorStoreNV:  out.debug << "Store cooperative vector NV"; break;
     case EOpCooperativeVectorOuterProductAccumulateNV: out.debug << "Cooperative vector outer product accumulate NV"; break;
     case EOpCooperativeVectorReduceSumAccumulateNV: out.debug << "Cooperative vector reduce sum accumulate NV"; break;
+    case EOpCooperativeVectorMatrixLoadEXT: out.debug << "Load cooperative-vector matrix EXT"; break;
+    case EOpCooperativeVectorMatrixMulEXT: out.debug << "Cooperative vector matrix multiply EXT"; break;
+    case EOpCooperativeVectorMatrixMulAddEXT: out.debug << "Cooperative vector matrix multiply add EXT"; break;
+    case EOpCooperativeVectorOuterProductEXT: out.debug << "Cooperative vector outer product EXT"; break;
+    case EOpCooperativeVectorMatrixAccumulateEXT: out.debug << "Accumulate cooperative-vector matrix EXT"; break;
 
     case EOpTensorReadARM:   out.debug << "Read from tensor";  break;
     case EOpTensorWriteARM:  out.debug << "Write to tensor";  break;
