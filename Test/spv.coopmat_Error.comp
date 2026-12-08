@@ -9,7 +9,7 @@ float<16> ftemplate16;
 
 fcoopmatNV fnoparams;
 
-fcoopmatNV<8, gl_ScopeSubgroup, 8, 8> fbadbits;
+fcoopmatNV<4, gl_ScopeSubgroup, 8, 8> fbadbits;
 
 fcoopmatNV<16, gl_ScopeSubgroup, 8> fbadnumparams;
 
