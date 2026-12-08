@@ -1223,78 +1223,78 @@ static const yytype_int16 yyrline[] =
      401,   405,   409,   413,   417,   421,   425,   431,   435,   439,
      443,   447,   451,   458,   461,   464,   467,   470,   475,   483,
      490,   497,   503,   507,   514,   517,   523,   541,   566,   574,
-     579,   606,   614,   620,   624,   628,   644,   651,   652,   653,
-     654,   660,   661,   666,   671,   680,   681,   686,   694,   695,
-     701,   710,   711,   716,   721,   726,   734,   735,   744,   756,
-     757,   766,   767,   776,   777,   786,   787,   795,   796,   804,
-     805,   813,   814,   814,   832,   833,   849,   853,   857,   861,
-     866,   870,   874,   878,   882,   886,   890,   897,   900,   911,
-     918,   923,   930,   935,   940,   947,   950,   953,   956,   961,
-     969,   969,   981,   985,   992,   997,  1005,  1013,  1025,  1028,
-    1035,  1048,  1068,  1075,  1098,  1113,  1132,  1143,  1154,  1164,
-    1174,  1184,  1193,  1196,  1201,  1206,  1211,  1219,  1224,  1230,
-    1235,  1240,  1249,  1259,  1286,  1295,  1302,  1309,  1316,  1323,
-    1331,  1339,  1349,  1359,  1366,  1376,  1382,  1385,  1393,  1397,
-    1401,  1409,  1418,  1421,  1432,  1435,  1438,  1442,  1446,  1450,
-    1454,  1457,  1462,  1466,  1471,  1479,  1483,  1488,  1494,  1500,
-    1507,  1512,  1517,  1525,  1530,  1542,  1556,  1562,  1567,  1572,
-    1577,  1585,  1593,  1601,  1609,  1617,  1625,  1633,  1641,  1649,
-    1657,  1664,  1671,  1675,  1680,  1685,  1690,  1695,  1700,  1705,
-    1709,  1713,  1717,  1721,  1725,  1731,  1737,  1747,  1754,  1757,
-    1765,  1772,  1783,  1788,  1796,  1800,  1810,  1813,  1819,  1825,
-    1831,  1839,  1849,  1853,  1857,  1861,  1866,  1870,  1875,  1880,
-    1885,  1890,  1895,  1900,  1905,  1910,  1915,  1921,  1927,  1933,
-    1938,  1943,  1948,  1953,  1958,  1963,  1968,  1973,  1978,  1983,
-    1988,  1993,  2000,  2005,  2010,  2015,  2020,  2025,  2030,  2035,
-    2040,  2045,  2050,  2055,  2060,  2065,  2070,  2075,  2080,  2085,
-    2090,  2095,  2103,  2111,  2119,  2125,  2131,  2137,  2143,  2149,
-    2155,  2161,  2167,  2173,  2179,  2185,  2191,  2197,  2203,  2209,
-    2215,  2221,  2227,  2233,  2239,  2245,  2251,  2257,  2263,  2269,
-    2275,  2281,  2287,  2293,  2299,  2305,  2311,  2317,  2323,  2329,
-    2335,  2341,  2347,  2353,  2359,  2365,  2371,  2377,  2383,  2389,
-    2395,  2401,  2407,  2413,  2419,  2425,  2431,  2437,  2443,  2449,
-    2455,  2461,  2469,  2477,  2485,  2493,  2501,  2509,  2517,  2525,
-    2533,  2541,  2549,  2557,  2563,  2569,  2575,  2581,  2587,  2593,
-    2599,  2605,  2611,  2617,  2623,  2629,  2635,  2641,  2647,  2653,
-    2659,  2665,  2671,  2677,  2683,  2689,  2695,  2701,  2707,  2713,
-    2719,  2725,  2731,  2737,  2743,  2749,  2755,  2761,  2767,  2773,
-    2777,  2781,  2785,  2790,  2795,  2800,  2805,  2810,  2815,  2820,
-    2825,  2830,  2835,  2840,  2845,  2850,  2855,  2861,  2867,  2873,
-    2879,  2885,  2891,  2897,  2903,  2909,  2915,  2921,  2927,  2933,
-    2938,  2943,  2948,  2953,  2958,  2963,  2968,  2973,  2978,  2983,
-    2988,  2993,  2998,  3003,  3008,  3013,  3018,  3023,  3028,  3033,
-    3038,  3043,  3048,  3053,  3058,  3063,  3068,  3073,  3078,  3083,
-    3088,  3093,  3098,  3104,  3110,  3115,  3120,  3125,  3131,  3136,
-    3141,  3146,  3152,  3157,  3162,  3167,  3173,  3178,  3183,  3188,
-    3194,  3200,  3206,  3212,  3217,  3223,  3229,  3235,  3240,  3245,
-    3250,  3255,  3260,  3266,  3271,  3276,  3281,  3287,  3292,  3297,
-    3302,  3308,  3313,  3318,  3323,  3329,  3334,  3339,  3344,  3350,
-    3355,  3360,  3365,  3371,  3376,  3381,  3386,  3392,  3397,  3402,
-    3407,  3413,  3418,  3423,  3428,  3434,  3439,  3444,  3449,  3455,
-    3460,  3465,  3470,  3476,  3481,  3486,  3491,  3497,  3502,  3507,
-    3512,  3518,  3523,  3528,  3533,  3539,  3544,  3549,  3554,  3560,
-    3565,  3570,  3575,  3580,  3585,  3590,  3595,  3600,  3605,  3610,
-    3615,  3620,  3625,  3630,  3635,  3640,  3645,  3650,  3655,  3660,
-    3665,  3670,  3675,  3680,  3686,  3692,  3698,  3704,  3710,  3716,
-    3722,  3729,  3736,  3742,  3748,  3754,  3760,  3767,  3774,  3781,
-    3788,  3793,  3798,  3802,  3808,  3814,  3820,  3824,  3828,  3832,
-    3837,  3855,  3860,  3865,  3873,  3873,  3889,  3889,  3899,  3902,
-    3915,  3918,  3935,  3935,  3951,  3954,  3967,  3989,  4016,  4020,
-    4026,  4031,  4042,  4045,  4051,  4057,  4066,  4069,  4075,  4079,
-    4080,  4086,  4087,  4088,  4089,  4090,  4091,  4092,  4093,  4097,
-    4105,  4106,  4110,  4106,  4124,  4125,  4129,  4129,  4136,  4136,
-    4150,  4153,  4163,  4171,  4182,  4183,  4187,  4190,  4197,  4204,
-    4208,  4216,  4220,  4229,  4232,  4239,  4239,  4259,  4262,  4268,
-    4280,  4292,  4295,  4303,  4303,  4322,  4322,  4344,  4344,  4365,
-    4368,  4374,  4377,  4383,  4387,  4394,  4399,  4404,  4411,  4414,
-    4418,  4422,  4426,  4435,  4439,  4448,  4451,  4454,  4462,  4462,
-    4505,  4510,  4513,  4518,  4521,  4524,  4527,  4532,  4535,  4540,
-    4543,  4548,  4551,  4556,  4559,  4564,  4568,  4573,  4577,  4582,
-    4586,  4593,  4596,  4601,  4604,  4607,  4610,  4613,  4618,  4627,
-    4638,  4643,  4651,  4655,  4660,  4664,  4669,  4673,  4678,  4682,
-    4689,  4692,  4697,  4700,  4703,  4706,  4711,  4714,  4719,  4725,
-    4728,  4731,  4734,  4739,  4743,  4748,  4752,  4757,  4761,  4768,
-    4771,  4776,  4779,  4784,  4787,  4793,  4796,  4801,  4804
+     579,   606,   614,   620,   624,   628,   639,   646,   647,   648,
+     649,   655,   656,   661,   666,   675,   676,   681,   689,   690,
+     696,   705,   706,   711,   716,   721,   729,   730,   739,   751,
+     752,   761,   762,   771,   772,   781,   782,   790,   791,   799,
+     800,   808,   809,   809,   827,   828,   844,   848,   852,   856,
+     861,   865,   869,   873,   877,   881,   885,   892,   895,   906,
+     913,   918,   925,   930,   935,   942,   945,   948,   951,   956,
+     964,   964,   976,   980,   987,   992,  1000,  1008,  1020,  1023,
+    1030,  1043,  1063,  1070,  1093,  1108,  1127,  1138,  1149,  1159,
+    1169,  1179,  1188,  1191,  1196,  1201,  1206,  1214,  1219,  1225,
+    1230,  1235,  1244,  1254,  1281,  1290,  1297,  1304,  1311,  1318,
+    1326,  1334,  1344,  1354,  1361,  1371,  1377,  1380,  1388,  1392,
+    1396,  1404,  1413,  1416,  1427,  1430,  1433,  1437,  1441,  1445,
+    1449,  1452,  1457,  1461,  1466,  1474,  1478,  1483,  1489,  1495,
+    1502,  1507,  1512,  1520,  1525,  1537,  1551,  1557,  1562,  1567,
+    1572,  1580,  1588,  1596,  1604,  1612,  1620,  1628,  1636,  1644,
+    1652,  1659,  1666,  1670,  1675,  1680,  1685,  1690,  1695,  1700,
+    1704,  1708,  1712,  1716,  1720,  1726,  1732,  1742,  1749,  1752,
+    1760,  1767,  1778,  1783,  1791,  1795,  1805,  1808,  1814,  1820,
+    1826,  1834,  1844,  1848,  1852,  1856,  1861,  1865,  1870,  1875,
+    1880,  1885,  1890,  1895,  1900,  1905,  1910,  1916,  1922,  1928,
+    1933,  1938,  1943,  1948,  1953,  1958,  1963,  1968,  1973,  1978,
+    1983,  1988,  1995,  2000,  2005,  2010,  2015,  2020,  2025,  2030,
+    2035,  2040,  2045,  2050,  2055,  2060,  2065,  2070,  2075,  2080,
+    2085,  2090,  2098,  2106,  2114,  2120,  2126,  2132,  2138,  2144,
+    2150,  2156,  2162,  2168,  2174,  2180,  2186,  2192,  2198,  2204,
+    2210,  2216,  2222,  2228,  2234,  2240,  2246,  2252,  2258,  2264,
+    2270,  2276,  2282,  2288,  2294,  2300,  2306,  2312,  2318,  2324,
+    2330,  2336,  2342,  2348,  2354,  2360,  2366,  2372,  2378,  2384,
+    2390,  2396,  2402,  2408,  2414,  2420,  2426,  2432,  2438,  2444,
+    2450,  2456,  2464,  2472,  2480,  2488,  2496,  2504,  2512,  2520,
+    2528,  2536,  2544,  2552,  2558,  2564,  2570,  2576,  2582,  2588,
+    2594,  2600,  2606,  2612,  2618,  2624,  2630,  2636,  2642,  2648,
+    2654,  2660,  2666,  2672,  2678,  2684,  2690,  2696,  2702,  2708,
+    2714,  2720,  2726,  2732,  2738,  2744,  2750,  2756,  2762,  2768,
+    2772,  2776,  2780,  2785,  2790,  2795,  2800,  2805,  2810,  2815,
+    2820,  2825,  2830,  2835,  2840,  2845,  2850,  2856,  2862,  2868,
+    2874,  2880,  2886,  2892,  2898,  2904,  2910,  2916,  2922,  2928,
+    2933,  2938,  2943,  2948,  2953,  2958,  2963,  2968,  2973,  2978,
+    2983,  2988,  2993,  2998,  3003,  3008,  3013,  3018,  3023,  3028,
+    3033,  3038,  3043,  3048,  3053,  3058,  3063,  3068,  3073,  3078,
+    3083,  3088,  3093,  3099,  3105,  3110,  3115,  3120,  3126,  3131,
+    3136,  3141,  3147,  3152,  3157,  3162,  3168,  3173,  3178,  3183,
+    3189,  3195,  3201,  3207,  3212,  3218,  3224,  3230,  3235,  3240,
+    3245,  3250,  3255,  3261,  3266,  3271,  3276,  3282,  3287,  3292,
+    3297,  3303,  3308,  3313,  3318,  3324,  3329,  3334,  3339,  3345,
+    3350,  3355,  3360,  3366,  3371,  3376,  3381,  3387,  3392,  3397,
+    3402,  3408,  3413,  3418,  3423,  3429,  3434,  3439,  3444,  3450,
+    3455,  3460,  3465,  3471,  3476,  3481,  3486,  3492,  3497,  3502,
+    3507,  3513,  3518,  3523,  3528,  3534,  3539,  3544,  3549,  3555,
+    3560,  3565,  3570,  3575,  3580,  3585,  3590,  3595,  3600,  3605,
+    3610,  3615,  3620,  3625,  3630,  3635,  3640,  3645,  3650,  3655,
+    3660,  3665,  3670,  3675,  3681,  3687,  3693,  3699,  3705,  3711,
+    3717,  3724,  3731,  3737,  3743,  3749,  3755,  3762,  3769,  3776,
+    3783,  3788,  3793,  3797,  3803,  3809,  3815,  3819,  3823,  3827,
+    3832,  3850,  3855,  3860,  3868,  3868,  3884,  3884,  3894,  3897,
+    3910,  3913,  3930,  3930,  3946,  3949,  3962,  3984,  4011,  4015,
+    4021,  4026,  4037,  4040,  4046,  4052,  4061,  4064,  4070,  4074,
+    4075,  4081,  4082,  4083,  4084,  4085,  4086,  4087,  4088,  4092,
+    4100,  4101,  4105,  4101,  4119,  4120,  4124,  4124,  4131,  4131,
+    4145,  4148,  4158,  4166,  4177,  4178,  4182,  4185,  4192,  4199,
+    4203,  4211,  4215,  4224,  4227,  4234,  4234,  4254,  4257,  4263,
+    4275,  4287,  4290,  4298,  4298,  4317,  4317,  4339,  4339,  4360,
+    4363,  4369,  4372,  4378,  4382,  4389,  4394,  4399,  4406,  4409,
+    4413,  4417,  4421,  4430,  4434,  4443,  4446,  4449,  4457,  4457,
+    4500,  4505,  4508,  4513,  4516,  4519,  4522,  4527,  4530,  4535,
+    4538,  4543,  4546,  4551,  4554,  4559,  4563,  4568,  4572,  4577,
+    4581,  4588,  4591,  4596,  4599,  4602,  4605,  4608,  4613,  4622,
+    4633,  4638,  4646,  4650,  4655,  4659,  4664,  4668,  4673,  4677,
+    4684,  4687,  4692,  4695,  4698,  4701,  4706,  4709,  4714,  4720,
+    4723,  4726,  4729,  4734,  4738,  4743,  4747,  4752,  4756,  4763,
+    4766,  4771,  4774,  4779,  4782,  4788,  4791,  4796,  4799
 };
 #endif
 
@@ -6330,202 +6330,197 @@ yyreduce:
   case 45: /* unary_expression: unary_operator unary_expression  */
 #line 628 "MachineIndependent/glslang.y"
                                       {
-        if ((yyvsp[-1].interm).op != EOpNull) {
-            char errorOp[2] = {0, 0};
-            switch((yyvsp[-1].interm).op) {
-            case EOpNegative:   errorOp[0] = '-'; break;
-            case EOpLogicalNot: errorOp[0] = '!'; break;
-            case EOpBitwiseNot: errorOp[0] = '~'; break;
-            default: break; // some compilers want this
-            }
-            (yyval.interm.intermTypedNode) = parseContext.handleUnaryMath((yyvsp[-1].interm).loc, errorOp, (yyvsp[-1].interm).op, (yyvsp[0].interm.intermTypedNode));
-        } else {
-            (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
-            if ((yyval.interm.intermTypedNode)->getAsConstantUnion())
-                (yyval.interm.intermTypedNode)->getAsConstantUnion()->setExpression();
+        char errorOp[2] = {0, 0};
+        switch ((yyvsp[-1].interm).op) {
+        case EOpNull:       errorOp[0] = '+'; break;
+        case EOpNegative:   errorOp[0] = '-'; break;
+        case EOpLogicalNot: errorOp[0] = '!'; break;
+        case EOpBitwiseNot: errorOp[0] = '~'; break;
+        default: break; // some compilers want this
         }
+        (yyval.interm.intermTypedNode) = parseContext.handleUnaryMath((yyvsp[-1].interm).loc, errorOp, (yyvsp[-1].interm).op, (yyvsp[0].interm.intermTypedNode));
     }
-#line 6349 "MachineIndependent/glslang_tab.cpp"
+#line 6344 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 46: /* unary_expression: LEFT_PAREN type_specifier_nonarray RIGHT_PAREN unary_expression  */
-#line 644 "MachineIndependent/glslang.y"
+#line 639 "MachineIndependent/glslang.y"
                                                                       {
         (yyval.interm.intermTypedNode) = parseContext.handleTypeCast((yyvsp[-3].lex).loc, new TType((yyvsp[-2].interm.type)), (yyvsp[0].interm.intermTypedNode));
     }
-#line 6357 "MachineIndependent/glslang_tab.cpp"
+#line 6352 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 47: /* unary_operator: PLUS  */
-#line 651 "MachineIndependent/glslang.y"
+#line 646 "MachineIndependent/glslang.y"
             { (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpNull; }
-#line 6363 "MachineIndependent/glslang_tab.cpp"
+#line 6358 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 48: /* unary_operator: DASH  */
-#line 652 "MachineIndependent/glslang.y"
+#line 647 "MachineIndependent/glslang.y"
             { (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpNegative; }
-#line 6369 "MachineIndependent/glslang_tab.cpp"
+#line 6364 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 49: /* unary_operator: BANG  */
-#line 653 "MachineIndependent/glslang.y"
+#line 648 "MachineIndependent/glslang.y"
             { (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpLogicalNot; }
-#line 6375 "MachineIndependent/glslang_tab.cpp"
+#line 6370 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 50: /* unary_operator: TILDE  */
-#line 654 "MachineIndependent/glslang.y"
+#line 649 "MachineIndependent/glslang.y"
             { (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpBitwiseNot;
               parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bitwise not"); }
-#line 6382 "MachineIndependent/glslang_tab.cpp"
+#line 6377 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 51: /* multiplicative_expression: unary_expression  */
-#line 660 "MachineIndependent/glslang.y"
+#line 655 "MachineIndependent/glslang.y"
                        { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6388 "MachineIndependent/glslang_tab.cpp"
+#line 6383 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 52: /* multiplicative_expression: multiplicative_expression STAR unary_expression  */
-#line 661 "MachineIndependent/glslang.y"
+#line 656 "MachineIndependent/glslang.y"
                                                       {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "*", EOpMul, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6398 "MachineIndependent/glslang_tab.cpp"
+#line 6393 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 53: /* multiplicative_expression: multiplicative_expression SLASH unary_expression  */
-#line 666 "MachineIndependent/glslang.y"
+#line 661 "MachineIndependent/glslang.y"
                                                        {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "/", EOpDiv, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6408 "MachineIndependent/glslang_tab.cpp"
+#line 6403 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 54: /* multiplicative_expression: multiplicative_expression PERCENT unary_expression  */
-#line 671 "MachineIndependent/glslang.y"
+#line 666 "MachineIndependent/glslang.y"
                                                          {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "%");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "%", EOpMod, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6419 "MachineIndependent/glslang_tab.cpp"
+#line 6414 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 55: /* additive_expression: multiplicative_expression  */
-#line 680 "MachineIndependent/glslang.y"
+#line 675 "MachineIndependent/glslang.y"
                                 { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6425 "MachineIndependent/glslang_tab.cpp"
+#line 6420 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 56: /* additive_expression: additive_expression PLUS multiplicative_expression  */
-#line 681 "MachineIndependent/glslang.y"
+#line 676 "MachineIndependent/glslang.y"
                                                          {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "+", EOpAdd, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6435 "MachineIndependent/glslang_tab.cpp"
+#line 6430 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 57: /* additive_expression: additive_expression DASH multiplicative_expression  */
-#line 686 "MachineIndependent/glslang.y"
+#line 681 "MachineIndependent/glslang.y"
                                                          {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "-", EOpSub, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6445 "MachineIndependent/glslang_tab.cpp"
+#line 6440 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 58: /* shift_expression: additive_expression  */
-#line 694 "MachineIndependent/glslang.y"
+#line 689 "MachineIndependent/glslang.y"
                           { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6451 "MachineIndependent/glslang_tab.cpp"
+#line 6446 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 59: /* shift_expression: shift_expression LEFT_OP additive_expression  */
-#line 695 "MachineIndependent/glslang.y"
+#line 690 "MachineIndependent/glslang.y"
                                                    {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "bit shift left");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "<<", EOpLeftShift, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6462 "MachineIndependent/glslang_tab.cpp"
+#line 6457 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 60: /* shift_expression: shift_expression RIGHT_OP additive_expression  */
-#line 701 "MachineIndependent/glslang.y"
+#line 696 "MachineIndependent/glslang.y"
                                                     {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "bit shift right");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, ">>", EOpRightShift, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6473 "MachineIndependent/glslang_tab.cpp"
+#line 6468 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 61: /* relational_expression: shift_expression  */
-#line 710 "MachineIndependent/glslang.y"
+#line 705 "MachineIndependent/glslang.y"
                        { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6479 "MachineIndependent/glslang_tab.cpp"
+#line 6474 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 62: /* relational_expression: relational_expression LEFT_ANGLE shift_expression  */
-#line 711 "MachineIndependent/glslang.y"
+#line 706 "MachineIndependent/glslang.y"
                                                         {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "<", EOpLessThan, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6489 "MachineIndependent/glslang_tab.cpp"
+#line 6484 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 63: /* relational_expression: relational_expression RIGHT_ANGLE shift_expression  */
-#line 716 "MachineIndependent/glslang.y"
+#line 711 "MachineIndependent/glslang.y"
                                                           {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, ">", EOpGreaterThan, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6499 "MachineIndependent/glslang_tab.cpp"
+#line 6494 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 64: /* relational_expression: relational_expression LE_OP shift_expression  */
-#line 721 "MachineIndependent/glslang.y"
+#line 716 "MachineIndependent/glslang.y"
                                                     {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "<=", EOpLessThanEqual, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6509 "MachineIndependent/glslang_tab.cpp"
+#line 6504 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 65: /* relational_expression: relational_expression GE_OP shift_expression  */
-#line 726 "MachineIndependent/glslang.y"
+#line 721 "MachineIndependent/glslang.y"
                                                     {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, ">=", EOpGreaterThanEqual, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6519 "MachineIndependent/glslang_tab.cpp"
+#line 6514 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 66: /* equality_expression: relational_expression  */
-#line 734 "MachineIndependent/glslang.y"
+#line 729 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6525 "MachineIndependent/glslang_tab.cpp"
+#line 6520 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 67: /* equality_expression: equality_expression EQ_OP relational_expression  */
-#line 735 "MachineIndependent/glslang.y"
+#line 730 "MachineIndependent/glslang.y"
                                                        {
         parseContext.arrayObjectCheck((yyvsp[-1].lex).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "array comparison");
         parseContext.opaqueCheck((yyvsp[-1].lex).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "==");
@@ -6535,11 +6530,11 @@ yyreduce:
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6539 "MachineIndependent/glslang_tab.cpp"
+#line 6534 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 68: /* equality_expression: equality_expression NE_OP relational_expression  */
-#line 744 "MachineIndependent/glslang.y"
+#line 739 "MachineIndependent/glslang.y"
                                                       {
         parseContext.arrayObjectCheck((yyvsp[-1].lex).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "array comparison");
         parseContext.opaqueCheck((yyvsp[-1].lex).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "!=");
@@ -6549,124 +6544,124 @@ yyreduce:
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6553 "MachineIndependent/glslang_tab.cpp"
+#line 6548 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 69: /* and_expression: equality_expression  */
-#line 756 "MachineIndependent/glslang.y"
+#line 751 "MachineIndependent/glslang.y"
                           { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6559 "MachineIndependent/glslang_tab.cpp"
+#line 6554 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 70: /* and_expression: and_expression AMPERSAND equality_expression  */
-#line 757 "MachineIndependent/glslang.y"
+#line 752 "MachineIndependent/glslang.y"
                                                    {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "bitwise and");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "&", EOpAnd, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6570 "MachineIndependent/glslang_tab.cpp"
+#line 6565 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 71: /* exclusive_or_expression: and_expression  */
-#line 766 "MachineIndependent/glslang.y"
+#line 761 "MachineIndependent/glslang.y"
                      { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6576 "MachineIndependent/glslang_tab.cpp"
+#line 6571 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 72: /* exclusive_or_expression: exclusive_or_expression CARET and_expression  */
-#line 767 "MachineIndependent/glslang.y"
+#line 762 "MachineIndependent/glslang.y"
                                                    {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "bitwise exclusive or");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "^", EOpExclusiveOr, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6587 "MachineIndependent/glslang_tab.cpp"
+#line 6582 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 73: /* inclusive_or_expression: exclusive_or_expression  */
-#line 776 "MachineIndependent/glslang.y"
+#line 771 "MachineIndependent/glslang.y"
                               { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6593 "MachineIndependent/glslang_tab.cpp"
+#line 6588 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 74: /* inclusive_or_expression: inclusive_or_expression VERTICAL_BAR exclusive_or_expression  */
-#line 777 "MachineIndependent/glslang.y"
+#line 772 "MachineIndependent/glslang.y"
                                                                    {
         parseContext.fullIntegerCheck((yyvsp[-1].lex).loc, "bitwise inclusive or");
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "|", EOpInclusiveOr, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 6604 "MachineIndependent/glslang_tab.cpp"
+#line 6599 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 75: /* logical_and_expression: inclusive_or_expression  */
-#line 786 "MachineIndependent/glslang.y"
+#line 781 "MachineIndependent/glslang.y"
                               { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6610 "MachineIndependent/glslang_tab.cpp"
+#line 6605 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 76: /* logical_and_expression: logical_and_expression AND_OP inclusive_or_expression  */
-#line 787 "MachineIndependent/glslang.y"
+#line 782 "MachineIndependent/glslang.y"
                                                             {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "&&", EOpLogicalAnd, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6620 "MachineIndependent/glslang_tab.cpp"
+#line 6615 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 77: /* logical_xor_expression: logical_and_expression  */
-#line 795 "MachineIndependent/glslang.y"
+#line 790 "MachineIndependent/glslang.y"
                              { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6626 "MachineIndependent/glslang_tab.cpp"
+#line 6621 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 78: /* logical_xor_expression: logical_xor_expression XOR_OP logical_and_expression  */
-#line 796 "MachineIndependent/glslang.y"
+#line 791 "MachineIndependent/glslang.y"
                                                             {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "^^", EOpLogicalXor, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6636 "MachineIndependent/glslang_tab.cpp"
+#line 6631 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 79: /* logical_or_expression: logical_xor_expression  */
-#line 804 "MachineIndependent/glslang.y"
+#line 799 "MachineIndependent/glslang.y"
                              { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6642 "MachineIndependent/glslang_tab.cpp"
+#line 6637 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 80: /* logical_or_expression: logical_or_expression OR_OP logical_xor_expression  */
-#line 805 "MachineIndependent/glslang.y"
+#line 800 "MachineIndependent/glslang.y"
                                                           {
         (yyval.interm.intermTypedNode) = parseContext.handleBinaryMath((yyvsp[-1].lex).loc, "||", EOpLogicalOr, (yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
         if ((yyval.interm.intermTypedNode) == 0)
             (yyval.interm.intermTypedNode) = parseContext.intermediate.addConstantUnion(false, (yyvsp[-1].lex).loc);
     }
-#line 6652 "MachineIndependent/glslang_tab.cpp"
+#line 6647 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 81: /* conditional_expression: logical_or_expression  */
-#line 813 "MachineIndependent/glslang.y"
+#line 808 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6658 "MachineIndependent/glslang_tab.cpp"
+#line 6653 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 82: /* $@1: %empty  */
-#line 814 "MachineIndependent/glslang.y"
+#line 809 "MachineIndependent/glslang.y"
                                      {
         ++parseContext.controlFlowNestingLevel;
     }
-#line 6666 "MachineIndependent/glslang_tab.cpp"
+#line 6661 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 83: /* conditional_expression: logical_or_expression QUESTION $@1 expression COLON assignment_expression  */
-#line 817 "MachineIndependent/glslang.y"
+#line 812 "MachineIndependent/glslang.y"
                                              {
         --parseContext.controlFlowNestingLevel;
         parseContext.boolCheck((yyvsp[-4].lex).loc, (yyvsp[-5].interm.intermTypedNode));
@@ -6679,17 +6674,17 @@ yyreduce:
             (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
         }
     }
-#line 6683 "MachineIndependent/glslang_tab.cpp"
+#line 6678 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 84: /* assignment_expression: conditional_expression  */
-#line 832 "MachineIndependent/glslang.y"
+#line 827 "MachineIndependent/glslang.y"
                              { (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode); }
-#line 6689 "MachineIndependent/glslang_tab.cpp"
+#line 6684 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 85: /* assignment_expression: unary_expression assignment_operator assignment_expression  */
-#line 833 "MachineIndependent/glslang.y"
+#line 828 "MachineIndependent/glslang.y"
                                                                  {
         parseContext.arrayObjectCheck((yyvsp[-1].interm).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "array assignment");
         parseContext.opaqueCheck((yyvsp[-1].interm).loc, (yyvsp[-2].interm.intermTypedNode)->getType(), "=");
@@ -6703,119 +6698,119 @@ yyreduce:
             (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
         }
     }
-#line 6707 "MachineIndependent/glslang_tab.cpp"
+#line 6702 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 86: /* assignment_operator: EQUAL  */
-#line 849 "MachineIndependent/glslang.y"
+#line 844 "MachineIndependent/glslang.y"
             {
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpAssign;
     }
-#line 6716 "MachineIndependent/glslang_tab.cpp"
+#line 6711 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 87: /* assignment_operator: MUL_ASSIGN  */
-#line 853 "MachineIndependent/glslang.y"
+#line 848 "MachineIndependent/glslang.y"
                  {
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpMulAssign;
     }
-#line 6725 "MachineIndependent/glslang_tab.cpp"
+#line 6720 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 88: /* assignment_operator: DIV_ASSIGN  */
-#line 857 "MachineIndependent/glslang.y"
+#line 852 "MachineIndependent/glslang.y"
                  {
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpDivAssign;
     }
-#line 6734 "MachineIndependent/glslang_tab.cpp"
+#line 6729 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 89: /* assignment_operator: MOD_ASSIGN  */
-#line 861 "MachineIndependent/glslang.y"
+#line 856 "MachineIndependent/glslang.y"
                  {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "%=");
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpModAssign;
     }
-#line 6744 "MachineIndependent/glslang_tab.cpp"
+#line 6739 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 90: /* assignment_operator: ADD_ASSIGN  */
-#line 866 "MachineIndependent/glslang.y"
+#line 861 "MachineIndependent/glslang.y"
                  {
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpAddAssign;
     }
-#line 6753 "MachineIndependent/glslang_tab.cpp"
+#line 6748 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 91: /* assignment_operator: SUB_ASSIGN  */
-#line 870 "MachineIndependent/glslang.y"
+#line 865 "MachineIndependent/glslang.y"
                  {
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).op = EOpSubAssign;
     }
-#line 6762 "MachineIndependent/glslang_tab.cpp"
+#line 6757 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 92: /* assignment_operator: LEFT_ASSIGN  */
-#line 874 "MachineIndependent/glslang.y"
+#line 869 "MachineIndependent/glslang.y"
                   {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bit-shift left assign");
         (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpLeftShiftAssign;
     }
-#line 6771 "MachineIndependent/glslang_tab.cpp"
+#line 6766 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 93: /* assignment_operator: RIGHT_ASSIGN  */
-#line 878 "MachineIndependent/glslang.y"
+#line 873 "MachineIndependent/glslang.y"
                    {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bit-shift right assign");
         (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpRightShiftAssign;
     }
-#line 6780 "MachineIndependent/glslang_tab.cpp"
+#line 6775 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 94: /* assignment_operator: AND_ASSIGN  */
-#line 882 "MachineIndependent/glslang.y"
+#line 877 "MachineIndependent/glslang.y"
                  {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bitwise-and assign");
         (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpAndAssign;
     }
-#line 6789 "MachineIndependent/glslang_tab.cpp"
+#line 6784 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 95: /* assignment_operator: XOR_ASSIGN  */
-#line 886 "MachineIndependent/glslang.y"
+#line 881 "MachineIndependent/glslang.y"
                  {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bitwise-xor assign");
         (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpExclusiveOrAssign;
     }
-#line 6798 "MachineIndependent/glslang_tab.cpp"
+#line 6793 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 96: /* assignment_operator: OR_ASSIGN  */
-#line 890 "MachineIndependent/glslang.y"
+#line 885 "MachineIndependent/glslang.y"
                 {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "bitwise-or assign");
         (yyval.interm).loc = (yyvsp[0].lex).loc; (yyval.interm).op = EOpInclusiveOrAssign;
     }
-#line 6807 "MachineIndependent/glslang_tab.cpp"
+#line 6802 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 97: /* expression: assignment_expression  */
-#line 897 "MachineIndependent/glslang.y"
+#line 892 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
     }
-#line 6815 "MachineIndependent/glslang_tab.cpp"
+#line 6810 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 98: /* expression: expression COMMA assignment_expression  */
-#line 900 "MachineIndependent/glslang.y"
+#line 895 "MachineIndependent/glslang.y"
                                              {
         parseContext.samplerConstructorLocationCheck((yyvsp[-1].lex).loc, ",", (yyvsp[0].interm.intermTypedNode));
         (yyval.interm.intermTypedNode) = parseContext.intermediate.addComma((yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode), (yyvsp[-1].lex).loc);
@@ -6824,30 +6819,30 @@ yyreduce:
             (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
         }
     }
-#line 6828 "MachineIndependent/glslang_tab.cpp"
+#line 6823 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 99: /* constant_expression: conditional_expression  */
-#line 911 "MachineIndependent/glslang.y"
+#line 906 "MachineIndependent/glslang.y"
                              {
         parseContext.constantValueCheck((yyvsp[0].interm.intermTypedNode), "");
         (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
     }
-#line 6837 "MachineIndependent/glslang_tab.cpp"
+#line 6832 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 100: /* declaration: function_prototype SEMICOLON  */
-#line 918 "MachineIndependent/glslang.y"
+#line 913 "MachineIndependent/glslang.y"
                                    {
         parseContext.handleFunctionDeclarator((yyvsp[-1].interm).loc, *(yyvsp[-1].interm).function, true /* prototype */);
         (yyval.interm.intermNode) = 0;
         // TODO: 4.0 functionality: subroutines: make the identifier a user type for this signature
     }
-#line 6847 "MachineIndependent/glslang_tab.cpp"
+#line 6842 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 101: /* declaration: spirv_instruction_qualifier function_prototype SEMICOLON  */
-#line 923 "MachineIndependent/glslang.y"
+#line 918 "MachineIndependent/glslang.y"
                                                                {
         parseContext.requireExtensions((yyvsp[-1].interm).loc, 1, &E_GL_EXT_spirv_intrinsics, "SPIR-V instruction qualifier");
         (yyvsp[-1].interm).function->setSpirvInstruction(*(yyvsp[-2].interm.spirvInst)); // Attach SPIR-V intruction qualifier
@@ -6855,31 +6850,31 @@ yyreduce:
         (yyval.interm.intermNode) = 0;
         // TODO: 4.0 functionality: subroutines: make the identifier a user type for this signature
     }
-#line 6859 "MachineIndependent/glslang_tab.cpp"
+#line 6854 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 102: /* declaration: spirv_execution_mode_qualifier SEMICOLON  */
-#line 930 "MachineIndependent/glslang.y"
+#line 925 "MachineIndependent/glslang.y"
                                                {
         parseContext.globalCheck((yyvsp[0].lex).loc, "SPIR-V execution mode qualifier");
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_EXT_spirv_intrinsics, "SPIR-V execution mode qualifier");
         (yyval.interm.intermNode) = 0;
     }
-#line 6869 "MachineIndependent/glslang_tab.cpp"
+#line 6864 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 103: /* declaration: init_declarator_list SEMICOLON  */
-#line 935 "MachineIndependent/glslang.y"
+#line 930 "MachineIndependent/glslang.y"
                                      {
         if ((yyvsp[-1].interm).intermNode && (yyvsp[-1].interm).intermNode->getAsAggregate())
             (yyvsp[-1].interm).intermNode->getAsAggregate()->setOperator(EOpSequence);
         (yyval.interm.intermNode) = (yyvsp[-1].interm).intermNode;
     }
-#line 6879 "MachineIndependent/glslang_tab.cpp"
+#line 6874 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 104: /* declaration: PRECISION precision_qualifier type_specifier SEMICOLON  */
-#line 940 "MachineIndependent/glslang.y"
+#line 935 "MachineIndependent/glslang.y"
                                                              {
         parseContext.profileRequires((yyvsp[-3].lex).loc, ENoProfile, 130, 0, "precision statement");
         // lazy setting of the previous scope's defaults, has effect only the first time it is called in a particular scope
@@ -6887,61 +6882,61 @@ yyreduce:
         parseContext.setDefaultPrecision((yyvsp[-3].lex).loc, (yyvsp[-1].interm.type), (yyvsp[-2].interm.type).qualifier.precision);
         (yyval.interm.intermNode) = 0;
     }
-#line 6891 "MachineIndependent/glslang_tab.cpp"
+#line 6886 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 105: /* declaration: block_structure SEMICOLON  */
-#line 947 "MachineIndependent/glslang.y"
+#line 942 "MachineIndependent/glslang.y"
                                 {
         (yyval.interm.intermNode) = parseContext.declareBlock((yyvsp[-1].interm).loc, *(yyvsp[-1].interm).typeList);
     }
-#line 6899 "MachineIndependent/glslang_tab.cpp"
+#line 6894 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 106: /* declaration: block_structure IDENTIFIER SEMICOLON  */
-#line 950 "MachineIndependent/glslang.y"
+#line 945 "MachineIndependent/glslang.y"
                                            {
         (yyval.interm.intermNode) = parseContext.declareBlock((yyvsp[-2].interm).loc, *(yyvsp[-2].interm).typeList, (yyvsp[-1].lex).string);
     }
-#line 6907 "MachineIndependent/glslang_tab.cpp"
+#line 6902 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 107: /* declaration: block_structure IDENTIFIER array_specifier SEMICOLON  */
-#line 953 "MachineIndependent/glslang.y"
+#line 948 "MachineIndependent/glslang.y"
                                                            {
         (yyval.interm.intermNode) = parseContext.declareBlock((yyvsp[-3].interm).loc, *(yyvsp[-3].interm).typeList, (yyvsp[-2].lex).string, (yyvsp[-1].interm).arraySizes);
     }
-#line 6915 "MachineIndependent/glslang_tab.cpp"
+#line 6910 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 108: /* declaration: type_qualifier SEMICOLON  */
-#line 956 "MachineIndependent/glslang.y"
+#line 951 "MachineIndependent/glslang.y"
                                {
         parseContext.globalQualifierFixCheck((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type).qualifier);
         parseContext.updateStandaloneQualifierDefaults((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type));
         (yyval.interm.intermNode) = 0;
     }
-#line 6925 "MachineIndependent/glslang_tab.cpp"
+#line 6920 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 109: /* declaration: type_qualifier identifier_list SEMICOLON  */
-#line 961 "MachineIndependent/glslang.y"
+#line 956 "MachineIndependent/glslang.y"
                                                {
         parseContext.checkNoShaderLayouts((yyvsp[-2].interm.type).loc, (yyvsp[-2].interm.type).shaderQualifiers);
         parseContext.addQualifierToExisting((yyvsp[-2].interm.type).loc, (yyvsp[-2].interm.type).qualifier, *(yyvsp[-1].interm.identifierList));
         (yyval.interm.intermNode) = 0;
     }
-#line 6935 "MachineIndependent/glslang_tab.cpp"
+#line 6930 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 110: /* $@2: %empty  */
-#line 969 "MachineIndependent/glslang.y"
+#line 964 "MachineIndependent/glslang.y"
                                            { parseContext.nestedBlockCheck((yyvsp[-2].interm.type).loc); }
-#line 6941 "MachineIndependent/glslang_tab.cpp"
+#line 6936 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 111: /* block_structure: type_qualifier IDENTIFIER LEFT_BRACE $@2 struct_declaration_list RIGHT_BRACE  */
-#line 969 "MachineIndependent/glslang.y"
+#line 964 "MachineIndependent/glslang.y"
                                                                                                                           {
         --parseContext.blockNestingLevel;
         parseContext.blockName = (yyvsp[-4].lex).string;
@@ -6951,39 +6946,39 @@ yyreduce:
         (yyval.interm).loc = (yyvsp[-5].interm.type).loc;
         (yyval.interm).typeList = (yyvsp[-1].interm.typeList);
     }
-#line 6955 "MachineIndependent/glslang_tab.cpp"
+#line 6950 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 112: /* identifier_list: IDENTIFIER  */
-#line 981 "MachineIndependent/glslang.y"
+#line 976 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.identifierList) = new TIdentifierList;
         (yyval.interm.identifierList)->push_back((yyvsp[0].lex).string);
     }
-#line 6964 "MachineIndependent/glslang_tab.cpp"
+#line 6959 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 113: /* identifier_list: identifier_list COMMA IDENTIFIER  */
-#line 985 "MachineIndependent/glslang.y"
+#line 980 "MachineIndependent/glslang.y"
                                        {
         (yyval.interm.identifierList) = (yyvsp[-2].interm.identifierList);
         (yyval.interm.identifierList)->push_back((yyvsp[0].lex).string);
     }
-#line 6973 "MachineIndependent/glslang_tab.cpp"
+#line 6968 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 114: /* function_prototype: function_declarator RIGHT_PAREN  */
-#line 992 "MachineIndependent/glslang.y"
+#line 987 "MachineIndependent/glslang.y"
                                        {
         (yyval.interm).function = (yyvsp[-1].interm.function);
         if (parseContext.compileOnly) (yyval.interm).function->setExport();
         (yyval.interm).loc = (yyvsp[0].lex).loc;
     }
-#line 6983 "MachineIndependent/glslang_tab.cpp"
+#line 6978 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 115: /* function_prototype: function_declarator RIGHT_PAREN attribute  */
-#line 997 "MachineIndependent/glslang.y"
+#line 992 "MachineIndependent/glslang.y"
                                                 {
         (yyval.interm).function = (yyvsp[-2].interm.function);
         if (parseContext.compileOnly) (yyval.interm).function->setExport();
@@ -6992,11 +6987,11 @@ yyreduce:
         parseContext.requireExtensions((yyvsp[-1].lex).loc, 3, extensions, "attribute");
         parseContext.handleFunctionAttributes((yyvsp[-1].lex).loc, *(yyval.interm).function, *(yyvsp[0].interm.attributes));
     }
-#line 6996 "MachineIndependent/glslang_tab.cpp"
+#line 6991 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 116: /* function_prototype: attribute function_declarator RIGHT_PAREN  */
-#line 1005 "MachineIndependent/glslang.y"
+#line 1000 "MachineIndependent/glslang.y"
                                                 {
         (yyval.interm).function = (yyvsp[-1].interm.function);
         if (parseContext.compileOnly) (yyval.interm).function->setExport();
@@ -7005,11 +7000,11 @@ yyreduce:
         parseContext.requireExtensions((yyvsp[0].lex).loc, 3, extensions, "attribute");
         parseContext.handleFunctionAttributes((yyvsp[0].lex).loc, *(yyval.interm).function, *(yyvsp[-2].interm.attributes));
     }
-#line 7009 "MachineIndependent/glslang_tab.cpp"
+#line 7004 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 117: /* function_prototype: attribute function_declarator RIGHT_PAREN attribute  */
-#line 1013 "MachineIndependent/glslang.y"
+#line 1008 "MachineIndependent/glslang.y"
                                                           {
         (yyval.interm).function = (yyvsp[-2].interm.function);
         if (parseContext.compileOnly) (yyval.interm).function->setExport();
@@ -7019,27 +7014,27 @@ yyreduce:
         parseContext.handleFunctionAttributes((yyvsp[-1].lex).loc, *(yyval.interm).function, *(yyvsp[-3].interm.attributes));
         parseContext.handleFunctionAttributes((yyvsp[-1].lex).loc, *(yyval.interm).function, *(yyvsp[0].interm.attributes));
     }
-#line 7023 "MachineIndependent/glslang_tab.cpp"
+#line 7018 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 118: /* function_declarator: function_header  */
-#line 1025 "MachineIndependent/glslang.y"
+#line 1020 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.function) = (yyvsp[0].interm.function);
     }
-#line 7031 "MachineIndependent/glslang_tab.cpp"
+#line 7026 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 119: /* function_declarator: function_header_with_parameters  */
-#line 1028 "MachineIndependent/glslang.y"
+#line 1023 "MachineIndependent/glslang.y"
                                       {
         (yyval.interm.function) = (yyvsp[0].interm.function);
     }
-#line 7039 "MachineIndependent/glslang_tab.cpp"
+#line 7034 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 120: /* function_header_with_parameters: function_header parameter_declaration  */
-#line 1035 "MachineIndependent/glslang.y"
+#line 1030 "MachineIndependent/glslang.y"
                                             {
         // Add the parameter
         (yyval.interm.function) = (yyvsp[-1].interm.function);
@@ -7053,11 +7048,11 @@ yyreduce:
         else
             delete (yyvsp[0].interm).param.type;
     }
-#line 7057 "MachineIndependent/glslang_tab.cpp"
+#line 7052 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 121: /* function_header_with_parameters: function_header_with_parameters COMMA parameter_declaration  */
-#line 1048 "MachineIndependent/glslang.y"
+#line 1043 "MachineIndependent/glslang.y"
                                                                   {
         //
         // Only first parameter of one-parameter functions can be void
@@ -7078,20 +7073,20 @@ yyreduce:
                 parseContext.vkRelaxedRemapFunctionParameter((yyvsp[-2].interm.function), (yyvsp[0].interm).param);
         }
     }
-#line 7082 "MachineIndependent/glslang_tab.cpp"
+#line 7077 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 122: /* function_header_with_parameters: function_header_with_parameters COMMA DOT DOT DOT  */
-#line 1068 "MachineIndependent/glslang.y"
+#line 1063 "MachineIndependent/glslang.y"
                                                         {
         (yyval.interm.function) = (yyvsp[-4].interm.function);
         parseContext.makeVariadic((yyvsp[-4].interm.function), (yyvsp[-2].lex).loc);
     }
-#line 7091 "MachineIndependent/glslang_tab.cpp"
+#line 7086 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 123: /* function_header: fully_specified_type IDENTIFIER LEFT_PAREN  */
-#line 1075 "MachineIndependent/glslang.y"
+#line 1070 "MachineIndependent/glslang.y"
                                                  {
         if ((yyvsp[-2].interm.type).qualifier.storage != EvqGlobal && (yyvsp[-2].interm.type).qualifier.storage != EvqTemporary) {
             parseContext.error((yyvsp[-1].lex).loc, "no qualifiers allowed for function return",
@@ -7111,11 +7106,11 @@ yyreduce:
         function = new TFunction((yyvsp[-1].lex).string, type);
         (yyval.interm.function) = function;
     }
-#line 7115 "MachineIndependent/glslang_tab.cpp"
+#line 7110 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 124: /* parameter_declarator: type_specifier IDENTIFIER  */
-#line 1098 "MachineIndependent/glslang.y"
+#line 1093 "MachineIndependent/glslang.y"
                                 {
         if ((yyvsp[-1].interm.type).arraySizes) {
             parseContext.profileRequires((yyvsp[-1].interm.type).loc, ENoProfile, 120, E_GL_3DL_array_objects, "arrayed type");
@@ -7131,11 +7126,11 @@ yyreduce:
         (yyval.interm).loc = (yyvsp[0].lex).loc;
         (yyval.interm).param = param;
     }
-#line 7135 "MachineIndependent/glslang_tab.cpp"
+#line 7130 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 125: /* parameter_declarator: type_specifier IDENTIFIER array_specifier  */
-#line 1113 "MachineIndependent/glslang.y"
+#line 1108 "MachineIndependent/glslang.y"
                                                 {
         if ((yyvsp[-2].interm.type).arraySizes) {
             parseContext.profileRequires((yyvsp[-2].interm.type).loc, ENoProfile, 120, E_GL_3DL_array_objects, "arrayed type");
@@ -7155,21 +7150,21 @@ yyreduce:
         (yyval.interm).loc = (yyvsp[-1].lex).loc;
         (yyval.interm).param = param;
     }
-#line 7159 "MachineIndependent/glslang_tab.cpp"
+#line 7154 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 126: /* parameter_declarator: type_specifier IDENTIFIER EQUAL initializer  */
-#line 1132 "MachineIndependent/glslang.y"
+#line 1127 "MachineIndependent/glslang.y"
                                                   {
         TParameter param = parseContext.getParamWithDefault((yyvsp[-3].interm.type), (yyvsp[-2].lex).string, (yyvsp[0].interm.intermTypedNode), (yyvsp[-1].lex).loc);
         (yyval.interm).loc = (yyvsp[-2].lex).loc;
         (yyval.interm).param = param;
     }
-#line 7169 "MachineIndependent/glslang_tab.cpp"
+#line 7164 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 127: /* parameter_declaration: type_qualifier parameter_declarator  */
-#line 1143 "MachineIndependent/glslang.y"
+#line 1138 "MachineIndependent/glslang.y"
                                           {
         (yyval.interm) = (yyvsp[0].interm);
         if ((yyvsp[-1].interm.type).qualifier.precision != EpqNone)
@@ -7181,11 +7176,11 @@ yyreduce:
         parseContext.paramCheckFix((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type).qualifier, *(yyval.interm).param.type);
 
     }
-#line 7185 "MachineIndependent/glslang_tab.cpp"
+#line 7180 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 128: /* parameter_declaration: parameter_declarator  */
-#line 1154 "MachineIndependent/glslang.y"
+#line 1149 "MachineIndependent/glslang.y"
                            {
         (yyval.interm) = (yyvsp[0].interm);
 
@@ -7193,11 +7188,11 @@ yyreduce:
         parseContext.paramCheckFixStorage((yyvsp[0].interm).loc, EvqTemporary, *(yyval.interm).param.type);
         parseContext.precisionQualifierCheck((yyval.interm).loc, (yyval.interm).param.type->getBasicType(), (yyval.interm).param.type->getQualifier(), (yyval.interm).param.type->hasTypeParameter());
     }
-#line 7197 "MachineIndependent/glslang_tab.cpp"
+#line 7192 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 129: /* parameter_declaration: type_qualifier parameter_type_specifier  */
-#line 1164 "MachineIndependent/glslang.y"
+#line 1159 "MachineIndependent/glslang.y"
                                               {
         (yyval.interm) = (yyvsp[0].interm);
         if ((yyvsp[-1].interm.type).qualifier.precision != EpqNone)
@@ -7208,11 +7203,11 @@ yyreduce:
         parseContext.parameterTypeCheck((yyvsp[0].interm).loc, (yyvsp[-1].interm.type).qualifier.storage, *(yyval.interm).param.type);
         parseContext.paramCheckFix((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type).qualifier, *(yyval.interm).param.type);
     }
-#line 7212 "MachineIndependent/glslang_tab.cpp"
+#line 7207 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 130: /* parameter_declaration: parameter_type_specifier  */
-#line 1174 "MachineIndependent/glslang.y"
+#line 1169 "MachineIndependent/glslang.y"
                                {
         (yyval.interm) = (yyvsp[0].interm);
 
@@ -7220,121 +7215,121 @@ yyreduce:
         parseContext.paramCheckFixStorage((yyvsp[0].interm).loc, EvqTemporary, *(yyval.interm).param.type);
         parseContext.precisionQualifierCheck((yyval.interm).loc, (yyval.interm).param.type->getBasicType(), (yyval.interm).param.type->getQualifier(), (yyval.interm).param.type->hasTypeParameter());
     }
-#line 7224 "MachineIndependent/glslang_tab.cpp"
+#line 7219 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 131: /* parameter_type_specifier: type_specifier  */
-#line 1184 "MachineIndependent/glslang.y"
+#line 1179 "MachineIndependent/glslang.y"
                      {
         TParameter param = { 0, new TType((yyvsp[0].interm.type)), {} };
         (yyval.interm).param = param;
         if ((yyvsp[0].interm.type).arraySizes)
             parseContext.arraySizeRequiredCheck((yyvsp[0].interm.type).loc, *(yyvsp[0].interm.type).arraySizes);
     }
-#line 7235 "MachineIndependent/glslang_tab.cpp"
+#line 7230 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 132: /* init_declarator_list: single_declaration  */
-#line 1193 "MachineIndependent/glslang.y"
+#line 1188 "MachineIndependent/glslang.y"
                          {
         (yyval.interm) = (yyvsp[0].interm);
     }
-#line 7243 "MachineIndependent/glslang_tab.cpp"
+#line 7238 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 133: /* init_declarator_list: init_declarator_list COMMA IDENTIFIER  */
-#line 1196 "MachineIndependent/glslang.y"
+#line 1191 "MachineIndependent/glslang.y"
                                             {
         (yyval.interm) = (yyvsp[-2].interm);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[0].lex).loc, *(yyvsp[0].lex).string, (yyvsp[-2].interm).type);
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate((yyvsp[-2].interm).intermNode, declNode, (yyvsp[0].lex).loc);
     }
-#line 7253 "MachineIndependent/glslang_tab.cpp"
+#line 7248 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 134: /* init_declarator_list: init_declarator_list COMMA IDENTIFIER array_specifier  */
-#line 1201 "MachineIndependent/glslang.y"
+#line 1196 "MachineIndependent/glslang.y"
                                                             {
         (yyval.interm) = (yyvsp[-3].interm);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-1].lex).loc, *(yyvsp[-1].lex).string, (yyvsp[-3].interm).type, (yyvsp[0].interm).arraySizes);
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate((yyvsp[-3].interm).intermNode, declNode, (yyvsp[-1].lex).loc);
     }
-#line 7263 "MachineIndependent/glslang_tab.cpp"
+#line 7258 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 135: /* init_declarator_list: init_declarator_list COMMA IDENTIFIER array_specifier EQUAL initializer  */
-#line 1206 "MachineIndependent/glslang.y"
+#line 1201 "MachineIndependent/glslang.y"
                                                                               {
         (yyval.interm).type = (yyvsp[-5].interm).type;
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-3].lex).loc, *(yyvsp[-3].lex).string, (yyvsp[-5].interm).type, (yyvsp[-2].interm).arraySizes, (yyvsp[0].interm.intermTypedNode));
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate((yyvsp[-5].interm).intermNode, declNode, (yyvsp[-1].lex).loc);
     }
-#line 7273 "MachineIndependent/glslang_tab.cpp"
+#line 7268 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 136: /* init_declarator_list: init_declarator_list COMMA IDENTIFIER EQUAL initializer  */
-#line 1211 "MachineIndependent/glslang.y"
+#line 1206 "MachineIndependent/glslang.y"
                                                               {
         (yyval.interm).type = (yyvsp[-4].interm).type;
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-2].lex).loc, *(yyvsp[-2].lex).string, (yyvsp[-4].interm).type, 0, (yyvsp[0].interm.intermTypedNode));
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate((yyvsp[-4].interm).intermNode, declNode, (yyvsp[-1].lex).loc);
     }
-#line 7283 "MachineIndependent/glslang_tab.cpp"
+#line 7278 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 137: /* single_declaration: fully_specified_type  */
-#line 1219 "MachineIndependent/glslang.y"
+#line 1214 "MachineIndependent/glslang.y"
                            {
         (yyval.interm).type = (yyvsp[0].interm.type);
         (yyval.interm).intermNode = 0;
         parseContext.declareTypeDefaults((yyval.interm).loc, (yyval.interm).type);
     }
-#line 7293 "MachineIndependent/glslang_tab.cpp"
+#line 7288 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 138: /* single_declaration: fully_specified_type IDENTIFIER  */
-#line 1224 "MachineIndependent/glslang.y"
+#line 1219 "MachineIndependent/glslang.y"
                                       {
         (yyval.interm).type = (yyvsp[-1].interm.type);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[0].lex).loc, *(yyvsp[0].lex).string, (yyvsp[-1].interm.type));
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate(nullptr, declNode, (yyvsp[0].lex).loc);
 
     }
-#line 7304 "MachineIndependent/glslang_tab.cpp"
+#line 7299 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 139: /* single_declaration: fully_specified_type IDENTIFIER array_specifier  */
-#line 1230 "MachineIndependent/glslang.y"
+#line 1225 "MachineIndependent/glslang.y"
                                                       {
         (yyval.interm).type = (yyvsp[-2].interm.type);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-1].lex).loc, *(yyvsp[-1].lex).string, (yyvsp[-2].interm.type), (yyvsp[0].interm).arraySizes);
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate(nullptr, declNode, (yyvsp[-1].lex).loc);
     }
-#line 7314 "MachineIndependent/glslang_tab.cpp"
+#line 7309 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 140: /* single_declaration: fully_specified_type IDENTIFIER array_specifier EQUAL initializer  */
-#line 1235 "MachineIndependent/glslang.y"
+#line 1230 "MachineIndependent/glslang.y"
                                                                         {
         (yyval.interm).type = (yyvsp[-4].interm.type);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-3].lex).loc, *(yyvsp[-3].lex).string, (yyvsp[-4].interm.type), (yyvsp[-2].interm).arraySizes, (yyvsp[0].interm.intermTypedNode));
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate(nullptr, declNode, (yyvsp[-3].lex).loc);
     }
-#line 7324 "MachineIndependent/glslang_tab.cpp"
+#line 7319 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 141: /* single_declaration: fully_specified_type IDENTIFIER EQUAL initializer  */
-#line 1240 "MachineIndependent/glslang.y"
+#line 1235 "MachineIndependent/glslang.y"
                                                         {
         (yyval.interm).type = (yyvsp[-3].interm.type);
         TIntermNode* declNode = parseContext.declareVariable((yyvsp[-2].lex).loc, *(yyvsp[-2].lex).string, (yyvsp[-3].interm.type), 0, (yyvsp[0].interm.intermTypedNode));
         (yyval.interm).intermNode = parseContext.intermediate.growAggregate(nullptr, declNode, (yyvsp[-2].lex).loc);
     }
-#line 7334 "MachineIndependent/glslang_tab.cpp"
+#line 7329 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 142: /* fully_specified_type: type_specifier  */
-#line 1249 "MachineIndependent/glslang.y"
+#line 1244 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type) = (yyvsp[0].interm.type);
 
@@ -7345,11 +7340,11 @@ yyreduce:
         }
         parseContext.precisionQualifierCheck((yyval.interm.type).loc, (yyval.interm.type).basicType, (yyval.interm.type).qualifier, (yyval.interm.type).hasTypeParameter());
     }
-#line 7349 "MachineIndependent/glslang_tab.cpp"
+#line 7344 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 143: /* fully_specified_type: type_qualifier type_specifier  */
-#line 1259 "MachineIndependent/glslang.y"
+#line 1254 "MachineIndependent/glslang.y"
                                      {
         parseContext.globalQualifierFixCheck((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type).qualifier, false, &(yyvsp[0].interm.type));
         parseContext.globalQualifierTypeCheck((yyvsp[-1].interm.type).loc, (yyvsp[-1].interm.type).qualifier, (yyvsp[0].interm.type));
@@ -7374,22 +7369,22 @@ yyreduce:
              (parseContext.language == EShLangFragment && (yyval.interm.type).qualifier.storage == EvqVaryingIn)))
             (yyval.interm.type).qualifier.smooth = true;
     }
-#line 7378 "MachineIndependent/glslang_tab.cpp"
+#line 7373 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 144: /* invariant_qualifier: INVARIANT  */
-#line 1286 "MachineIndependent/glslang.y"
+#line 1281 "MachineIndependent/glslang.y"
                 {
         parseContext.globalCheck((yyvsp[0].lex).loc, "invariant");
         parseContext.profileRequires((yyval.interm.type).loc, ENoProfile, 120, 0, "invariant");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.invariant = true;
     }
-#line 7389 "MachineIndependent/glslang_tab.cpp"
+#line 7384 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 145: /* interpolation_qualifier: SMOOTH  */
-#line 1295 "MachineIndependent/glslang.y"
+#line 1290 "MachineIndependent/glslang.y"
              {
         parseContext.globalCheck((yyvsp[0].lex).loc, "smooth");
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 130, 0, "smooth");
@@ -7397,11 +7392,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.smooth = true;
     }
-#line 7401 "MachineIndependent/glslang_tab.cpp"
+#line 7396 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 146: /* interpolation_qualifier: FLAT  */
-#line 1302 "MachineIndependent/glslang.y"
+#line 1297 "MachineIndependent/glslang.y"
            {
         parseContext.globalCheck((yyvsp[0].lex).loc, "flat");
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 130, 0, "flat");
@@ -7409,11 +7404,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.flat = true;
     }
-#line 7413 "MachineIndependent/glslang_tab.cpp"
+#line 7408 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 147: /* interpolation_qualifier: NOPERSPECTIVE  */
-#line 1309 "MachineIndependent/glslang.y"
+#line 1304 "MachineIndependent/glslang.y"
                     {
         parseContext.globalCheck((yyvsp[0].lex).loc, "noperspective");
         parseContext.profileRequires((yyvsp[0].lex).loc, EEsProfile, 0, E_GL_NV_shader_noperspective_interpolation, "noperspective");
@@ -7421,11 +7416,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.nopersp = true;
     }
-#line 7425 "MachineIndependent/glslang_tab.cpp"
+#line 7420 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 148: /* interpolation_qualifier: EXPLICITINTERPAMD  */
-#line 1316 "MachineIndependent/glslang.y"
+#line 1311 "MachineIndependent/glslang.y"
                         {
         parseContext.globalCheck((yyvsp[0].lex).loc, "__explicitInterpAMD");
         parseContext.profileRequires((yyvsp[0].lex).loc, ECoreProfile, 450, E_GL_AMD_shader_explicit_vertex_parameter, "explicit interpolation");
@@ -7433,11 +7428,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.explicitInterp = true;
     }
-#line 7437 "MachineIndependent/glslang_tab.cpp"
+#line 7432 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 149: /* interpolation_qualifier: PERVERTEXNV  */
-#line 1323 "MachineIndependent/glslang.y"
+#line 1318 "MachineIndependent/glslang.y"
                   {
         parseContext.globalCheck((yyvsp[0].lex).loc, "pervertexNV");
         parseContext.profileRequires((yyvsp[0].lex).loc, ECoreProfile, 0, E_GL_NV_fragment_shader_barycentric, "fragment shader barycentric");
@@ -7446,11 +7441,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.pervertexNV = true;
     }
-#line 7450 "MachineIndependent/glslang_tab.cpp"
+#line 7445 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 150: /* interpolation_qualifier: PERVERTEXEXT  */
-#line 1331 "MachineIndependent/glslang.y"
+#line 1326 "MachineIndependent/glslang.y"
                    {
         parseContext.globalCheck((yyvsp[0].lex).loc, "pervertexEXT");
         parseContext.profileRequires((yyvsp[0].lex).loc, ECoreProfile, 0, E_GL_EXT_fragment_shader_barycentric, "fragment shader barycentric");
@@ -7459,11 +7454,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.pervertexEXT = true;
     }
-#line 7463 "MachineIndependent/glslang_tab.cpp"
+#line 7458 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 151: /* interpolation_qualifier: PERPRIMITIVENV  */
-#line 1339 "MachineIndependent/glslang.y"
+#line 1334 "MachineIndependent/glslang.y"
                      {
         // No need for profile version or extension check. Shader stage already checks both.
         parseContext.globalCheck((yyvsp[0].lex).loc, "perprimitiveNV");
@@ -7474,11 +7469,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.perPrimitiveNV = true;
     }
-#line 7478 "MachineIndependent/glslang_tab.cpp"
+#line 7473 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 152: /* interpolation_qualifier: PERPRIMITIVEEXT  */
-#line 1349 "MachineIndependent/glslang.y"
+#line 1344 "MachineIndependent/glslang.y"
                       {
         // No need for profile version or extension check. Shader stage already checks both.
         parseContext.globalCheck((yyvsp[0].lex).loc, "perprimitiveEXT");
@@ -7489,11 +7484,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.perPrimitiveNV = true;
     }
-#line 7493 "MachineIndependent/glslang_tab.cpp"
+#line 7488 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 153: /* interpolation_qualifier: PERVIEWNV  */
-#line 1359 "MachineIndependent/glslang.y"
+#line 1354 "MachineIndependent/glslang.y"
                 {
         // No need for profile version or extension check. Shader stage already checks both.
         parseContext.globalCheck((yyvsp[0].lex).loc, "perviewNV");
@@ -7501,11 +7496,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.perViewNV = true;
     }
-#line 7505 "MachineIndependent/glslang_tab.cpp"
+#line 7500 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 154: /* interpolation_qualifier: PERTASKNV  */
-#line 1366 "MachineIndependent/glslang.y"
+#line 1361 "MachineIndependent/glslang.y"
                 {
         // No need for profile version or extension check. Shader stage already checks both.
         parseContext.globalCheck((yyvsp[0].lex).loc, "taskNV");
@@ -7513,85 +7508,85 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.perTaskNV = true;
     }
-#line 7517 "MachineIndependent/glslang_tab.cpp"
+#line 7512 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 155: /* layout_qualifier: LAYOUT LEFT_PAREN layout_qualifier_id_list RIGHT_PAREN  */
-#line 1376 "MachineIndependent/glslang.y"
+#line 1371 "MachineIndependent/glslang.y"
                                                              {
         (yyval.interm.type) = (yyvsp[-1].interm.type);
     }
-#line 7525 "MachineIndependent/glslang_tab.cpp"
+#line 7520 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 156: /* layout_qualifier_id_list: layout_qualifier_id  */
-#line 1382 "MachineIndependent/glslang.y"
+#line 1377 "MachineIndependent/glslang.y"
                           {
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7533 "MachineIndependent/glslang_tab.cpp"
+#line 7528 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 157: /* layout_qualifier_id_list: layout_qualifier_id_list COMMA layout_qualifier_id  */
-#line 1385 "MachineIndependent/glslang.y"
+#line 1380 "MachineIndependent/glslang.y"
                                                          {
         (yyval.interm.type) = (yyvsp[-2].interm.type);
         parseContext.checkRepeatedLocalSize((yyvsp[0].interm.type).loc, (yyval.interm.type).shaderQualifiers, (yyvsp[0].interm.type).shaderQualifiers);
         (yyval.interm.type).shaderQualifiers.merge((yyvsp[0].interm.type).shaderQualifiers);
         parseContext.mergeObjectLayoutQualifiers((yyval.interm.type).qualifier, (yyvsp[0].interm.type).qualifier, false);
     }
-#line 7544 "MachineIndependent/glslang_tab.cpp"
+#line 7539 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 158: /* layout_qualifier_id: IDENTIFIER  */
-#line 1393 "MachineIndependent/glslang.y"
+#line 1388 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.setLayoutQualifier((yyvsp[0].lex).loc, (yyval.interm.type), *(yyvsp[0].lex).string);
     }
-#line 7553 "MachineIndependent/glslang_tab.cpp"
+#line 7548 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 159: /* layout_qualifier_id: IDENTIFIER EQUAL assignment_expression  */
-#line 1397 "MachineIndependent/glslang.y"
+#line 1392 "MachineIndependent/glslang.y"
                                              {
         (yyval.interm.type).init((yyvsp[-2].lex).loc);
         parseContext.setLayoutQualifier((yyvsp[-2].lex).loc, (yyval.interm.type), *(yyvsp[-2].lex).string, (yyvsp[0].interm.intermTypedNode));
     }
-#line 7562 "MachineIndependent/glslang_tab.cpp"
+#line 7557 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 160: /* layout_qualifier_id: SHARED  */
-#line 1401 "MachineIndependent/glslang.y"
+#line 1396 "MachineIndependent/glslang.y"
              { // because "shared" is both an identifier and a keyword
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         TString strShared("shared");
         parseContext.setLayoutQualifier((yyvsp[0].lex).loc, (yyval.interm.type), strShared);
     }
-#line 7572 "MachineIndependent/glslang_tab.cpp"
+#line 7567 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 161: /* precise_qualifier: PRECISE  */
-#line 1409 "MachineIndependent/glslang.y"
+#line 1404 "MachineIndependent/glslang.y"
               {
         parseContext.profileRequires((yyval.interm.type).loc, ECoreProfile | ECompatibilityProfile, 400, E_GL_ARB_gpu_shader5, "precise");
         parseContext.profileRequires((yyvsp[0].lex).loc, EEsProfile, 320, Num_AEP_gpu_shader5, AEP_gpu_shader5, "precise");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.noContraction = true;
     }
-#line 7583 "MachineIndependent/glslang_tab.cpp"
+#line 7578 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 162: /* type_qualifier: single_type_qualifier  */
-#line 1418 "MachineIndependent/glslang.y"
+#line 1413 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7591 "MachineIndependent/glslang_tab.cpp"
+#line 7586 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 163: /* type_qualifier: type_qualifier single_type_qualifier  */
-#line 1421 "MachineIndependent/glslang.y"
+#line 1416 "MachineIndependent/glslang.y"
                                            {
         (yyval.interm.type) = (yyvsp[-1].interm.type);
         if ((yyval.interm.type).basicType == EbtVoid)
@@ -7600,151 +7595,151 @@ yyreduce:
         (yyval.interm.type).shaderQualifiers.merge((yyvsp[0].interm.type).shaderQualifiers);
         parseContext.mergeQualifiers((yyval.interm.type).loc, (yyval.interm.type).qualifier, (yyvsp[0].interm.type).qualifier, false);
     }
-#line 7604 "MachineIndependent/glslang_tab.cpp"
+#line 7599 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 164: /* single_type_qualifier: storage_qualifier  */
-#line 1432 "MachineIndependent/glslang.y"
+#line 1427 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7612 "MachineIndependent/glslang_tab.cpp"
+#line 7607 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 165: /* single_type_qualifier: layout_qualifier  */
-#line 1435 "MachineIndependent/glslang.y"
+#line 1430 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7620 "MachineIndependent/glslang_tab.cpp"
+#line 7615 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 166: /* single_type_qualifier: precision_qualifier  */
-#line 1438 "MachineIndependent/glslang.y"
+#line 1433 "MachineIndependent/glslang.y"
                           {
         parseContext.checkPrecisionQualifier((yyvsp[0].interm.type).loc, (yyvsp[0].interm.type).qualifier.precision);
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7629 "MachineIndependent/glslang_tab.cpp"
+#line 7624 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 167: /* single_type_qualifier: interpolation_qualifier  */
-#line 1442 "MachineIndependent/glslang.y"
+#line 1437 "MachineIndependent/glslang.y"
                               {
         // allow inheritance of storage qualifier from block declaration
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7638 "MachineIndependent/glslang_tab.cpp"
+#line 7633 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 168: /* single_type_qualifier: invariant_qualifier  */
-#line 1446 "MachineIndependent/glslang.y"
+#line 1441 "MachineIndependent/glslang.y"
                           {
         // allow inheritance of storage qualifier from block declaration
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7647 "MachineIndependent/glslang_tab.cpp"
+#line 7642 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 169: /* single_type_qualifier: precise_qualifier  */
-#line 1450 "MachineIndependent/glslang.y"
+#line 1445 "MachineIndependent/glslang.y"
                         {
         // allow inheritance of storage qualifier from block declaration
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7656 "MachineIndependent/glslang_tab.cpp"
+#line 7651 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 170: /* single_type_qualifier: non_uniform_qualifier  */
-#line 1454 "MachineIndependent/glslang.y"
+#line 1449 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7664 "MachineIndependent/glslang_tab.cpp"
+#line 7659 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 171: /* single_type_qualifier: spirv_storage_class_qualifier  */
-#line 1457 "MachineIndependent/glslang.y"
+#line 1452 "MachineIndependent/glslang.y"
                                     {
         parseContext.globalCheck((yyvsp[0].interm.type).loc, "spirv_storage_class");
         parseContext.requireExtensions((yyvsp[0].interm.type).loc, 1, &E_GL_EXT_spirv_intrinsics, "SPIR-V storage class qualifier");
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7674 "MachineIndependent/glslang_tab.cpp"
+#line 7669 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 172: /* single_type_qualifier: spirv_decorate_qualifier  */
-#line 1462 "MachineIndependent/glslang.y"
+#line 1457 "MachineIndependent/glslang.y"
                                {
         parseContext.requireExtensions((yyvsp[0].interm.type).loc, 1, &E_GL_EXT_spirv_intrinsics, "SPIR-V decorate qualifier");
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 7683 "MachineIndependent/glslang_tab.cpp"
+#line 7678 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 173: /* single_type_qualifier: SPIRV_BY_REFERENCE  */
-#line 1466 "MachineIndependent/glslang.y"
+#line 1461 "MachineIndependent/glslang.y"
                          {
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_EXT_spirv_intrinsics, "spirv_by_reference");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.setSpirvByReference();
     }
-#line 7693 "MachineIndependent/glslang_tab.cpp"
+#line 7688 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 174: /* single_type_qualifier: SPIRV_LITERAL  */
-#line 1471 "MachineIndependent/glslang.y"
+#line 1466 "MachineIndependent/glslang.y"
                     {
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_EXT_spirv_intrinsics, "spirv_by_literal");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.setSpirvLiteral();
     }
-#line 7703 "MachineIndependent/glslang_tab.cpp"
+#line 7698 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 175: /* storage_qualifier: CONST  */
-#line 1479 "MachineIndependent/glslang.y"
+#line 1474 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqConst;  // will later turn into EvqConstReadOnly, if the initializer is not constant
     }
-#line 7712 "MachineIndependent/glslang_tab.cpp"
+#line 7707 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 176: /* storage_qualifier: INOUT  */
-#line 1483 "MachineIndependent/glslang.y"
+#line 1478 "MachineIndependent/glslang.y"
             {
         parseContext.globalCheck((yyvsp[0].lex).loc, "inout");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqInOut;
     }
-#line 7722 "MachineIndependent/glslang_tab.cpp"
+#line 7717 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 177: /* storage_qualifier: IN  */
-#line 1488 "MachineIndependent/glslang.y"
+#line 1483 "MachineIndependent/glslang.y"
          {
         parseContext.globalCheck((yyvsp[0].lex).loc, "in");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         // whether this is a parameter "in" or a pipeline "in" will get sorted out a bit later
         (yyval.interm.type).qualifier.storage = EvqIn;
     }
-#line 7733 "MachineIndependent/glslang_tab.cpp"
+#line 7728 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 178: /* storage_qualifier: OUT  */
-#line 1494 "MachineIndependent/glslang.y"
+#line 1489 "MachineIndependent/glslang.y"
           {
         parseContext.globalCheck((yyvsp[0].lex).loc, "out");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         // whether this is a parameter "out" or a pipeline "out" will get sorted out a bit later
         (yyval.interm.type).qualifier.storage = EvqOut;
     }
-#line 7744 "MachineIndependent/glslang_tab.cpp"
+#line 7739 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 179: /* storage_qualifier: CENTROID  */
-#line 1500 "MachineIndependent/glslang.y"
+#line 1495 "MachineIndependent/glslang.y"
                {
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 120, 0, "centroid");
         parseContext.profileRequires((yyvsp[0].lex).loc, EEsProfile, 300, 0, "centroid");
@@ -7752,31 +7747,31 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.centroid = true;
     }
-#line 7756 "MachineIndependent/glslang_tab.cpp"
+#line 7751 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 180: /* storage_qualifier: UNIFORM  */
-#line 1507 "MachineIndependent/glslang.y"
+#line 1502 "MachineIndependent/glslang.y"
               {
         parseContext.globalCheck((yyvsp[0].lex).loc, "uniform");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqUniform;
     }
-#line 7766 "MachineIndependent/glslang_tab.cpp"
+#line 7761 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 181: /* storage_qualifier: TILEIMAGEEXT  */
-#line 1512 "MachineIndependent/glslang.y"
+#line 1507 "MachineIndependent/glslang.y"
                    {
         parseContext.globalCheck((yyvsp[0].lex).loc, "tileImageEXT");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqTileImageEXT;
     }
-#line 7776 "MachineIndependent/glslang_tab.cpp"
+#line 7771 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 182: /* storage_qualifier: SHARED  */
-#line 1517 "MachineIndependent/glslang.y"
+#line 1512 "MachineIndependent/glslang.y"
              {
         parseContext.globalCheck((yyvsp[0].lex).loc, "shared");
         parseContext.profileRequires((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, 430, E_GL_ARB_compute_shader, "shared");
@@ -7785,21 +7780,21 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqShared;
     }
-#line 7789 "MachineIndependent/glslang_tab.cpp"
+#line 7784 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 183: /* storage_qualifier: BUFFER  */
-#line 1525 "MachineIndependent/glslang.y"
+#line 1520 "MachineIndependent/glslang.y"
              {
         parseContext.globalCheck((yyvsp[0].lex).loc, "buffer");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqBuffer;
     }
-#line 7799 "MachineIndependent/glslang_tab.cpp"
+#line 7794 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 184: /* storage_qualifier: ATTRIBUTE  */
-#line 1530 "MachineIndependent/glslang.y"
+#line 1525 "MachineIndependent/glslang.y"
                 {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangVertex, "attribute");
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ECoreProfile, 130, "attribute");
@@ -7812,11 +7807,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqVaryingIn;
     }
-#line 7816 "MachineIndependent/glslang_tab.cpp"
+#line 7811 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 185: /* storage_qualifier: VARYING  */
-#line 1542 "MachineIndependent/glslang.y"
+#line 1537 "MachineIndependent/glslang.y"
               {
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ENoProfile, 130, "varying");
         parseContext.checkDeprecated((yyvsp[0].lex).loc, ECoreProfile, 130, "varying");
@@ -7831,52 +7826,52 @@ yyreduce:
         else
             (yyval.interm.type).qualifier.storage = EvqVaryingIn;
     }
-#line 7835 "MachineIndependent/glslang_tab.cpp"
+#line 7830 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 186: /* storage_qualifier: PATCH  */
-#line 1556 "MachineIndependent/glslang.y"
+#line 1551 "MachineIndependent/glslang.y"
             {
         parseContext.globalCheck((yyvsp[0].lex).loc, "patch");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangTessControlMask | EShLangTessEvaluationMask), "patch");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.patch = true;
     }
-#line 7846 "MachineIndependent/glslang_tab.cpp"
+#line 7841 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 187: /* storage_qualifier: SAMPLE  */
-#line 1562 "MachineIndependent/glslang.y"
+#line 1557 "MachineIndependent/glslang.y"
              {
         parseContext.globalCheck((yyvsp[0].lex).loc, "sample");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.sample = true;
     }
-#line 7856 "MachineIndependent/glslang_tab.cpp"
+#line 7851 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 188: /* storage_qualifier: RESOURCEHEAP  */
-#line 1567 "MachineIndependent/glslang.y"
+#line 1562 "MachineIndependent/glslang.y"
                    {
         parseContext.globalCheck((yyvsp[0].lex).loc, "resourceHeap");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqResourceHeap;
     }
-#line 7866 "MachineIndependent/glslang_tab.cpp"
+#line 7861 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 189: /* storage_qualifier: SAMPLERHEAP  */
-#line 1572 "MachineIndependent/glslang.y"
+#line 1567 "MachineIndependent/glslang.y"
                   {
         parseContext.globalCheck((yyvsp[0].lex).loc, "samplerHeap");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqSamplerHeap;
     }
-#line 7876 "MachineIndependent/glslang_tab.cpp"
+#line 7871 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 190: /* storage_qualifier: HITATTRNV  */
-#line 1577 "MachineIndependent/glslang.y"
+#line 1572 "MachineIndependent/glslang.y"
                 {
         parseContext.globalCheck((yyvsp[0].lex).loc, "hitAttributeNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangIntersectMask | EShLangClosestHitMask
@@ -7885,11 +7880,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqHitAttr;
     }
-#line 7889 "MachineIndependent/glslang_tab.cpp"
+#line 7884 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 191: /* storage_qualifier: HITOBJECTATTRNV  */
-#line 1585 "MachineIndependent/glslang.y"
+#line 1580 "MachineIndependent/glslang.y"
                       {
         parseContext.globalCheck((yyvsp[0].lex).loc, "hitAttributeNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask | EShLangClosestHitMask
@@ -7898,11 +7893,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqHitObjectAttrNV;
     }
-#line 7902 "MachineIndependent/glslang_tab.cpp"
+#line 7897 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 192: /* storage_qualifier: HITOBJECTATTREXT  */
-#line 1593 "MachineIndependent/glslang.y"
+#line 1588 "MachineIndependent/glslang.y"
                        {
         parseContext.globalCheck((yyvsp[0].lex).loc, "hitAttributeEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask | EShLangClosestHitMask
@@ -7911,11 +7906,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqHitObjectAttrEXT;
     }
-#line 7915 "MachineIndependent/glslang_tab.cpp"
+#line 7910 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 193: /* storage_qualifier: HITATTREXT  */
-#line 1601 "MachineIndependent/glslang.y"
+#line 1596 "MachineIndependent/glslang.y"
                  {
         parseContext.globalCheck((yyvsp[0].lex).loc, "hitAttributeEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangIntersectMask | EShLangClosestHitMask
@@ -7924,11 +7919,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqHitAttr;
     }
-#line 7928 "MachineIndependent/glslang_tab.cpp"
+#line 7923 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 194: /* storage_qualifier: PAYLOADNV  */
-#line 1609 "MachineIndependent/glslang.y"
+#line 1604 "MachineIndependent/glslang.y"
                 {
         parseContext.globalCheck((yyvsp[0].lex).loc, "rayPayloadNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask | EShLangClosestHitMask |
@@ -7937,11 +7932,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqPayload;
     }
-#line 7941 "MachineIndependent/glslang_tab.cpp"
+#line 7936 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 195: /* storage_qualifier: PAYLOADEXT  */
-#line 1617 "MachineIndependent/glslang.y"
+#line 1612 "MachineIndependent/glslang.y"
                  {
         parseContext.globalCheck((yyvsp[0].lex).loc, "rayPayloadEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask | EShLangClosestHitMask |
@@ -7950,11 +7945,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqPayload;
     }
-#line 7954 "MachineIndependent/glslang_tab.cpp"
+#line 7949 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 196: /* storage_qualifier: PAYLOADINNV  */
-#line 1625 "MachineIndependent/glslang.y"
+#line 1620 "MachineIndependent/glslang.y"
                   {
         parseContext.globalCheck((yyvsp[0].lex).loc, "rayPayloadInNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangClosestHitMask |
@@ -7963,11 +7958,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqPayloadIn;
     }
-#line 7967 "MachineIndependent/glslang_tab.cpp"
+#line 7962 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 197: /* storage_qualifier: PAYLOADINEXT  */
-#line 1633 "MachineIndependent/glslang.y"
+#line 1628 "MachineIndependent/glslang.y"
                    {
         parseContext.globalCheck((yyvsp[0].lex).loc, "rayPayloadInEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangClosestHitMask |
@@ -7976,11 +7971,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqPayloadIn;
     }
-#line 7980 "MachineIndependent/glslang_tab.cpp"
+#line 7975 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 198: /* storage_qualifier: CALLDATANV  */
-#line 1641 "MachineIndependent/glslang.y"
+#line 1636 "MachineIndependent/glslang.y"
                  {
         parseContext.globalCheck((yyvsp[0].lex).loc, "callableDataNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask |
@@ -7989,11 +7984,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqCallableData;
     }
-#line 7993 "MachineIndependent/glslang_tab.cpp"
+#line 7988 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 199: /* storage_qualifier: CALLDATAEXT  */
-#line 1649 "MachineIndependent/glslang.y"
+#line 1644 "MachineIndependent/glslang.y"
                   {
         parseContext.globalCheck((yyvsp[0].lex).loc, "callableDataEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangRayGenMask |
@@ -8002,11 +7997,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqCallableData;
     }
-#line 8006 "MachineIndependent/glslang_tab.cpp"
+#line 8001 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 200: /* storage_qualifier: CALLDATAINNV  */
-#line 1657 "MachineIndependent/glslang.y"
+#line 1652 "MachineIndependent/glslang.y"
                    {
         parseContext.globalCheck((yyvsp[0].lex).loc, "callableDataInNV");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangCallableMask), "callableDataInNV");
@@ -8014,11 +8009,11 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqCallableDataIn;
     }
-#line 8018 "MachineIndependent/glslang_tab.cpp"
+#line 8013 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 201: /* storage_qualifier: CALLDATAINEXT  */
-#line 1664 "MachineIndependent/glslang.y"
+#line 1659 "MachineIndependent/glslang.y"
                     {
         parseContext.globalCheck((yyvsp[0].lex).loc, "callableDataInEXT");
         parseContext.requireStage((yyvsp[0].lex).loc, (EShLanguageMask)(EShLangCallableMask), "callableDataInEXT");
@@ -8026,147 +8021,147 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqCallableDataIn;
     }
-#line 8030 "MachineIndependent/glslang_tab.cpp"
+#line 8025 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 202: /* storage_qualifier: COHERENT  */
-#line 1671 "MachineIndependent/glslang.y"
+#line 1666 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.coherent = true;
     }
-#line 8039 "MachineIndependent/glslang_tab.cpp"
+#line 8034 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 203: /* storage_qualifier: DEVICECOHERENT  */
-#line 1675 "MachineIndependent/glslang.y"
+#line 1670 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_KHR_memory_scope_semantics, "devicecoherent");
         (yyval.interm.type).qualifier.devicecoherent = true;
     }
-#line 8049 "MachineIndependent/glslang_tab.cpp"
+#line 8044 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 204: /* storage_qualifier: QUEUEFAMILYCOHERENT  */
-#line 1680 "MachineIndependent/glslang.y"
+#line 1675 "MachineIndependent/glslang.y"
                           {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_KHR_memory_scope_semantics, "queuefamilycoherent");
         (yyval.interm.type).qualifier.queuefamilycoherent = true;
     }
-#line 8059 "MachineIndependent/glslang_tab.cpp"
+#line 8054 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 205: /* storage_qualifier: WORKGROUPCOHERENT  */
-#line 1685 "MachineIndependent/glslang.y"
+#line 1680 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_KHR_memory_scope_semantics, "workgroupcoherent");
         (yyval.interm.type).qualifier.workgroupcoherent = true;
     }
-#line 8069 "MachineIndependent/glslang_tab.cpp"
+#line 8064 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 206: /* storage_qualifier: SUBGROUPCOHERENT  */
-#line 1690 "MachineIndependent/glslang.y"
+#line 1685 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_KHR_memory_scope_semantics, "subgroupcoherent");
         (yyval.interm.type).qualifier.subgroupcoherent = true;
     }
-#line 8079 "MachineIndependent/glslang_tab.cpp"
+#line 8074 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 207: /* storage_qualifier: NONPRIVATE  */
-#line 1695 "MachineIndependent/glslang.y"
+#line 1690 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_KHR_memory_scope_semantics, "nonprivate");
         (yyval.interm.type).qualifier.nonprivate = true;
     }
-#line 8089 "MachineIndependent/glslang_tab.cpp"
+#line 8084 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 208: /* storage_qualifier: SHADERCALLCOHERENT  */
-#line 1700 "MachineIndependent/glslang.y"
+#line 1695 "MachineIndependent/glslang.y"
                          {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         parseContext.requireExtensions((yyvsp[0].lex).loc, 1, &E_GL_EXT_ray_tracing, "shadercallcoherent");
         (yyval.interm.type).qualifier.shadercallcoherent = true;
     }
-#line 8099 "MachineIndependent/glslang_tab.cpp"
+#line 8094 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 209: /* storage_qualifier: VOLATILE  */
-#line 1705 "MachineIndependent/glslang.y"
+#line 1700 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.volatil = true;
     }
-#line 8108 "MachineIndependent/glslang_tab.cpp"
+#line 8103 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 210: /* storage_qualifier: RESTRICT  */
-#line 1709 "MachineIndependent/glslang.y"
+#line 1704 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.restrict = true;
     }
-#line 8117 "MachineIndependent/glslang_tab.cpp"
+#line 8112 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 211: /* storage_qualifier: READONLY  */
-#line 1713 "MachineIndependent/glslang.y"
+#line 1708 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.readonly = true;
     }
-#line 8126 "MachineIndependent/glslang_tab.cpp"
+#line 8121 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 212: /* storage_qualifier: WRITEONLY  */
-#line 1717 "MachineIndependent/glslang.y"
+#line 1712 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.writeonly = true;
     }
-#line 8135 "MachineIndependent/glslang_tab.cpp"
+#line 8130 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 213: /* storage_qualifier: NONTEMPORAL  */
-#line 1721 "MachineIndependent/glslang.y"
+#line 1716 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.nontemporal  = true;
     }
-#line 8144 "MachineIndependent/glslang_tab.cpp"
+#line 8139 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 214: /* storage_qualifier: SUBROUTINE  */
-#line 1725 "MachineIndependent/glslang.y"
+#line 1720 "MachineIndependent/glslang.y"
                  {
         parseContext.spvRemoved((yyvsp[0].lex).loc, "subroutine");
         parseContext.globalCheck((yyvsp[0].lex).loc, "subroutine");
         parseContext.unimplemented((yyvsp[0].lex).loc, "subroutine");
         (yyval.interm.type).init((yyvsp[0].lex).loc);
     }
-#line 8155 "MachineIndependent/glslang_tab.cpp"
+#line 8150 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 215: /* storage_qualifier: SUBROUTINE LEFT_PAREN type_name_list RIGHT_PAREN  */
-#line 1731 "MachineIndependent/glslang.y"
+#line 1726 "MachineIndependent/glslang.y"
                                                        {
         parseContext.spvRemoved((yyvsp[-3].lex).loc, "subroutine");
         parseContext.globalCheck((yyvsp[-3].lex).loc, "subroutine");
         parseContext.unimplemented((yyvsp[-3].lex).loc, "subroutine");
         (yyval.interm.type).init((yyvsp[-3].lex).loc);
     }
-#line 8166 "MachineIndependent/glslang_tab.cpp"
+#line 8161 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 216: /* storage_qualifier: TASKPAYLOADWORKGROUPEXT  */
-#line 1737 "MachineIndependent/glslang.y"
+#line 1732 "MachineIndependent/glslang.y"
                               {
         // No need for profile version or extension check. Shader stage already checks both.
         parseContext.globalCheck((yyvsp[0].lex).loc, "taskPayloadSharedEXT");
@@ -8174,38 +8169,38 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqtaskPayloadSharedEXT;
     }
-#line 8178 "MachineIndependent/glslang_tab.cpp"
+#line 8173 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 217: /* non_uniform_qualifier: NONUNIFORM  */
-#line 1747 "MachineIndependent/glslang.y"
+#line 1742 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).qualifier.nonUniform = true;
     }
-#line 8187 "MachineIndependent/glslang_tab.cpp"
+#line 8182 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 218: /* type_name_list: IDENTIFIER  */
-#line 1754 "MachineIndependent/glslang.y"
+#line 1749 "MachineIndependent/glslang.y"
                  {
         // TODO
     }
-#line 8195 "MachineIndependent/glslang_tab.cpp"
+#line 8190 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 219: /* type_name_list: type_name_list COMMA IDENTIFIER  */
-#line 1757 "MachineIndependent/glslang.y"
+#line 1752 "MachineIndependent/glslang.y"
                                       {
         // TODO: 4.0 semantics: subroutines
         // 1) make sure each identifier is a type declared earlier with SUBROUTINE
         // 2) save all of the identifiers for future comparison with the declared function
     }
-#line 8205 "MachineIndependent/glslang_tab.cpp"
+#line 8200 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 220: /* type_specifier: type_specifier_nonarray type_parameter_specifier_opt  */
-#line 1765 "MachineIndependent/glslang.y"
+#line 1760 "MachineIndependent/glslang.y"
                                                            {
         (yyval.interm.type) = (yyvsp[-1].interm.type);
         (yyval.interm.type).qualifier.precision = parseContext.getDefaultPrecision((yyval.interm.type));
@@ -8213,11 +8208,11 @@ yyreduce:
         parseContext.typeParametersCheck((yyvsp[-1].interm.type).loc, (yyval.interm.type));
 
     }
-#line 8217 "MachineIndependent/glslang_tab.cpp"
+#line 8212 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 221: /* type_specifier: type_specifier_nonarray type_parameter_specifier_opt array_specifier  */
-#line 1772 "MachineIndependent/glslang.y"
+#line 1767 "MachineIndependent/glslang.y"
                                                                            {
         parseContext.arrayOfArrayVersionCheck((yyvsp[0].interm).loc, (yyvsp[0].interm).arraySizes);
         (yyval.interm.type) = (yyvsp[-2].interm.type);
@@ -8226,21 +8221,21 @@ yyreduce:
         (yyval.interm.type).arraySizes = (yyvsp[0].interm).arraySizes;
         parseContext.typeParametersCheck((yyvsp[-2].interm.type).loc, (yyval.interm.type));
     }
-#line 8230 "MachineIndependent/glslang_tab.cpp"
+#line 8225 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 222: /* array_specifier: LEFT_BRACKET RIGHT_BRACKET  */
-#line 1783 "MachineIndependent/glslang.y"
+#line 1778 "MachineIndependent/glslang.y"
                                  {
         (yyval.interm).loc = (yyvsp[-1].lex).loc;
         (yyval.interm).arraySizes = new TArraySizes;
         (yyval.interm).arraySizes->addInnerSize();
     }
-#line 8240 "MachineIndependent/glslang_tab.cpp"
+#line 8235 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 223: /* array_specifier: LEFT_BRACKET conditional_expression RIGHT_BRACKET  */
-#line 1788 "MachineIndependent/glslang.y"
+#line 1783 "MachineIndependent/glslang.y"
                                                         {
         (yyval.interm).loc = (yyvsp[-2].lex).loc;
         (yyval.interm).arraySizes = new TArraySizes;
@@ -8249,20 +8244,20 @@ yyreduce:
         parseContext.arraySizeCheck((yyvsp[-1].interm.intermTypedNode)->getLoc(), (yyvsp[-1].interm.intermTypedNode), size, "array size");
         (yyval.interm).arraySizes->addInnerSize(size);
     }
-#line 8253 "MachineIndependent/glslang_tab.cpp"
+#line 8248 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 224: /* array_specifier: array_specifier LEFT_BRACKET RIGHT_BRACKET  */
-#line 1796 "MachineIndependent/glslang.y"
+#line 1791 "MachineIndependent/glslang.y"
                                                  {
         (yyval.interm) = (yyvsp[-2].interm);
         (yyval.interm).arraySizes->addInnerSize();
     }
-#line 8262 "MachineIndependent/glslang_tab.cpp"
+#line 8257 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 225: /* array_specifier: array_specifier LEFT_BRACKET conditional_expression RIGHT_BRACKET  */
-#line 1800 "MachineIndependent/glslang.y"
+#line 1795 "MachineIndependent/glslang.y"
                                                                         {
         (yyval.interm) = (yyvsp[-3].interm);
 
@@ -8270,46 +8265,46 @@ yyreduce:
         parseContext.arraySizeCheck((yyvsp[-1].interm.intermTypedNode)->getLoc(), (yyvsp[-1].interm.intermTypedNode), size, "array size");
         (yyval.interm).arraySizes->addInnerSize(size);
     }
-#line 8274 "MachineIndependent/glslang_tab.cpp"
+#line 8269 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 226: /* type_parameter_specifier_opt: type_parameter_specifier  */
-#line 1810 "MachineIndependent/glslang.y"
+#line 1805 "MachineIndependent/glslang.y"
                                {
         (yyval.interm.typeParameters) = (yyvsp[0].interm.typeParameters);
     }
-#line 8282 "MachineIndependent/glslang_tab.cpp"
+#line 8277 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 227: /* type_parameter_specifier_opt: %empty  */
-#line 1813 "MachineIndependent/glslang.y"
+#line 1808 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.typeParameters) = 0;
     }
-#line 8290 "MachineIndependent/glslang_tab.cpp"
+#line 8285 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 228: /* type_parameter_specifier: LEFT_ANGLE type_parameter_specifier_list RIGHT_ANGLE  */
-#line 1819 "MachineIndependent/glslang.y"
+#line 1814 "MachineIndependent/glslang.y"
                                                            {
         (yyval.interm.typeParameters) = (yyvsp[-1].interm.typeParameters);
     }
-#line 8298 "MachineIndependent/glslang_tab.cpp"
+#line 8293 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 229: /* type_parameter_specifier_list: type_specifier  */
-#line 1825 "MachineIndependent/glslang.y"
+#line 1820 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.typeParameters) = new TTypeParameters;
         (yyval.interm.typeParameters)->arraySizes = new TArraySizes;
         (yyval.interm.typeParameters)->spirvType = (yyvsp[0].interm.type).spirvType;
         (yyval.interm.typeParameters)->basicType = (yyvsp[0].interm.type).basicType;
     }
-#line 8309 "MachineIndependent/glslang_tab.cpp"
+#line 8304 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 230: /* type_parameter_specifier_list: unary_expression  */
-#line 1831 "MachineIndependent/glslang.y"
+#line 1826 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.typeParameters) = new TTypeParameters;
         (yyval.interm.typeParameters)->arraySizes = new TArraySizes;
@@ -8318,11 +8313,11 @@ yyreduce:
         parseContext.arraySizeCheck((yyvsp[0].interm.intermTypedNode)->getLoc(), (yyvsp[0].interm.intermTypedNode), size, "type parameter", true);
         (yyval.interm.typeParameters)->arraySizes->addInnerSize(size);
     }
-#line 8322 "MachineIndependent/glslang_tab.cpp"
+#line 8317 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 231: /* type_parameter_specifier_list: type_parameter_specifier_list COMMA unary_expression  */
-#line 1839 "MachineIndependent/glslang.y"
+#line 1834 "MachineIndependent/glslang.y"
                                                            {
         (yyval.interm.typeParameters) = (yyvsp[-2].interm.typeParameters);
 
@@ -8330,300 +8325,300 @@ yyreduce:
         parseContext.arraySizeCheck((yyvsp[0].interm.intermTypedNode)->getLoc(), (yyvsp[0].interm.intermTypedNode), size, "type parameter", true);
         (yyval.interm.typeParameters)->arraySizes->addInnerSize(size);
     }
-#line 8334 "MachineIndependent/glslang_tab.cpp"
+#line 8329 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 232: /* type_specifier_nonarray: VOID  */
-#line 1849 "MachineIndependent/glslang.y"
+#line 1844 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtVoid;
     }
-#line 8343 "MachineIndependent/glslang_tab.cpp"
+#line 8338 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 233: /* type_specifier_nonarray: FLOAT  */
-#line 1853 "MachineIndependent/glslang.y"
+#line 1848 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
     }
-#line 8352 "MachineIndependent/glslang_tab.cpp"
+#line 8347 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 234: /* type_specifier_nonarray: INT  */
-#line 1857 "MachineIndependent/glslang.y"
+#line 1852 "MachineIndependent/glslang.y"
           {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
     }
-#line 8361 "MachineIndependent/glslang_tab.cpp"
+#line 8356 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 235: /* type_specifier_nonarray: UINT  */
-#line 1861 "MachineIndependent/glslang.y"
+#line 1856 "MachineIndependent/glslang.y"
            {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "unsigned integer");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
     }
-#line 8371 "MachineIndependent/glslang_tab.cpp"
+#line 8366 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 236: /* type_specifier_nonarray: BOOL  */
-#line 1866 "MachineIndependent/glslang.y"
+#line 1861 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBool;
     }
-#line 8380 "MachineIndependent/glslang_tab.cpp"
+#line 8375 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 237: /* type_specifier_nonarray: VEC2  */
+#line 1865 "MachineIndependent/glslang.y"
+           {
+        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
+        (yyval.interm.type).basicType = EbtFloat;
+        (yyval.interm.type).setVector(2);
+    }
+#line 8385 "MachineIndependent/glslang_tab.cpp"
+    break;
+
+  case 238: /* type_specifier_nonarray: VEC3  */
 #line 1870 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
-        (yyval.interm.type).setVector(2);
+        (yyval.interm.type).setVector(3);
     }
-#line 8390 "MachineIndependent/glslang_tab.cpp"
+#line 8395 "MachineIndependent/glslang_tab.cpp"
     break;
 
-  case 238: /* type_specifier_nonarray: VEC3  */
+  case 239: /* type_specifier_nonarray: VEC4  */
 #line 1875 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
-        (yyval.interm.type).setVector(3);
-    }
-#line 8400 "MachineIndependent/glslang_tab.cpp"
-    break;
-
-  case 239: /* type_specifier_nonarray: VEC4  */
-#line 1880 "MachineIndependent/glslang.y"
-           {
-        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
-        (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setVector(4);
     }
-#line 8410 "MachineIndependent/glslang_tab.cpp"
+#line 8405 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 240: /* type_specifier_nonarray: BVEC2  */
+#line 1880 "MachineIndependent/glslang.y"
+            {
+        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
+        (yyval.interm.type).basicType = EbtBool;
+        (yyval.interm.type).setVector(2);
+    }
+#line 8415 "MachineIndependent/glslang_tab.cpp"
+    break;
+
+  case 241: /* type_specifier_nonarray: BVEC3  */
 #line 1885 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBool;
-        (yyval.interm.type).setVector(2);
+        (yyval.interm.type).setVector(3);
     }
-#line 8420 "MachineIndependent/glslang_tab.cpp"
+#line 8425 "MachineIndependent/glslang_tab.cpp"
     break;
 
-  case 241: /* type_specifier_nonarray: BVEC3  */
+  case 242: /* type_specifier_nonarray: BVEC4  */
 #line 1890 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBool;
-        (yyval.interm.type).setVector(3);
-    }
-#line 8430 "MachineIndependent/glslang_tab.cpp"
-    break;
-
-  case 242: /* type_specifier_nonarray: BVEC4  */
-#line 1895 "MachineIndependent/glslang.y"
-            {
-        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
-        (yyval.interm.type).basicType = EbtBool;
         (yyval.interm.type).setVector(4);
     }
-#line 8440 "MachineIndependent/glslang_tab.cpp"
+#line 8435 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 243: /* type_specifier_nonarray: IVEC2  */
+#line 1895 "MachineIndependent/glslang.y"
+            {
+        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
+        (yyval.interm.type).basicType = EbtInt;
+        (yyval.interm.type).setVector(2);
+    }
+#line 8445 "MachineIndependent/glslang_tab.cpp"
+    break;
+
+  case 244: /* type_specifier_nonarray: IVEC3  */
 #line 1900 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
-        (yyval.interm.type).setVector(2);
+        (yyval.interm.type).setVector(3);
     }
-#line 8450 "MachineIndependent/glslang_tab.cpp"
+#line 8455 "MachineIndependent/glslang_tab.cpp"
     break;
 
-  case 244: /* type_specifier_nonarray: IVEC3  */
+  case 245: /* type_specifier_nonarray: IVEC4  */
 #line 1905 "MachineIndependent/glslang.y"
             {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
-        (yyval.interm.type).setVector(3);
-    }
-#line 8460 "MachineIndependent/glslang_tab.cpp"
-    break;
-
-  case 245: /* type_specifier_nonarray: IVEC4  */
-#line 1910 "MachineIndependent/glslang.y"
-            {
-        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
-        (yyval.interm.type).basicType = EbtInt;
         (yyval.interm.type).setVector(4);
     }
-#line 8470 "MachineIndependent/glslang_tab.cpp"
+#line 8465 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 246: /* type_specifier_nonarray: UVEC2  */
-#line 1915 "MachineIndependent/glslang.y"
+#line 1910 "MachineIndependent/glslang.y"
             {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "unsigned integer vector");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(2);
     }
-#line 8481 "MachineIndependent/glslang_tab.cpp"
+#line 8476 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 247: /* type_specifier_nonarray: UVEC3  */
-#line 1921 "MachineIndependent/glslang.y"
+#line 1916 "MachineIndependent/glslang.y"
             {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "unsigned integer vector");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(3);
     }
-#line 8492 "MachineIndependent/glslang_tab.cpp"
+#line 8487 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 248: /* type_specifier_nonarray: UVEC4  */
-#line 1927 "MachineIndependent/glslang.y"
+#line 1922 "MachineIndependent/glslang.y"
             {
         parseContext.fullIntegerCheck((yyvsp[0].lex).loc, "unsigned integer vector");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(4);
     }
-#line 8503 "MachineIndependent/glslang_tab.cpp"
+#line 8498 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 249: /* type_specifier_nonarray: MAT2  */
-#line 1933 "MachineIndependent/glslang.y"
+#line 1928 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 8513 "MachineIndependent/glslang_tab.cpp"
+#line 8508 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 250: /* type_specifier_nonarray: MAT3  */
-#line 1938 "MachineIndependent/glslang.y"
+#line 1933 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 8523 "MachineIndependent/glslang_tab.cpp"
+#line 8518 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 251: /* type_specifier_nonarray: MAT4  */
-#line 1943 "MachineIndependent/glslang.y"
+#line 1938 "MachineIndependent/glslang.y"
            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 8533 "MachineIndependent/glslang_tab.cpp"
+#line 8528 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 252: /* type_specifier_nonarray: MAT2X2  */
-#line 1948 "MachineIndependent/glslang.y"
+#line 1943 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 8543 "MachineIndependent/glslang_tab.cpp"
+#line 8538 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 253: /* type_specifier_nonarray: MAT2X3  */
-#line 1953 "MachineIndependent/glslang.y"
+#line 1948 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 3);
     }
-#line 8553 "MachineIndependent/glslang_tab.cpp"
+#line 8548 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 254: /* type_specifier_nonarray: MAT2X4  */
-#line 1958 "MachineIndependent/glslang.y"
+#line 1953 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 4);
     }
-#line 8563 "MachineIndependent/glslang_tab.cpp"
+#line 8558 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 255: /* type_specifier_nonarray: MAT3X2  */
-#line 1963 "MachineIndependent/glslang.y"
+#line 1958 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 2);
     }
-#line 8573 "MachineIndependent/glslang_tab.cpp"
+#line 8568 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 256: /* type_specifier_nonarray: MAT3X3  */
-#line 1968 "MachineIndependent/glslang.y"
+#line 1963 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 8583 "MachineIndependent/glslang_tab.cpp"
+#line 8578 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 257: /* type_specifier_nonarray: MAT3X4  */
-#line 1973 "MachineIndependent/glslang.y"
+#line 1968 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 4);
     }
-#line 8593 "MachineIndependent/glslang_tab.cpp"
+#line 8588 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 258: /* type_specifier_nonarray: MAT4X2  */
-#line 1978 "MachineIndependent/glslang.y"
+#line 1973 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 2);
     }
-#line 8603 "MachineIndependent/glslang_tab.cpp"
+#line 8598 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 259: /* type_specifier_nonarray: MAT4X3  */
-#line 1983 "MachineIndependent/glslang.y"
+#line 1978 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 3);
     }
-#line 8613 "MachineIndependent/glslang_tab.cpp"
+#line 8608 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 260: /* type_specifier_nonarray: MAT4X4  */
-#line 1988 "MachineIndependent/glslang.y"
+#line 1983 "MachineIndependent/glslang.y"
              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 8623 "MachineIndependent/glslang_tab.cpp"
+#line 8618 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 261: /* type_specifier_nonarray: DOUBLE  */
-#line 1993 "MachineIndependent/glslang.y"
+#line 1988 "MachineIndependent/glslang.y"
              {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -8631,201 +8626,201 @@ yyreduce:
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
     }
-#line 8635 "MachineIndependent/glslang_tab.cpp"
+#line 8630 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 262: /* type_specifier_nonarray: BFLOAT16_T  */
-#line 2000 "MachineIndependent/glslang.y"
+#line 1995 "MachineIndependent/glslang.y"
                  {
         parseContext.bfloat16ScalarVectorCheck((yyvsp[0].lex).loc, "bfloat16_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBFloat16;
     }
-#line 8645 "MachineIndependent/glslang_tab.cpp"
+#line 8640 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 263: /* type_specifier_nonarray: FLOATE5M2_T  */
-#line 2005 "MachineIndependent/glslang.y"
+#line 2000 "MachineIndependent/glslang.y"
                   {
         parseContext.floate5m2ScalarVectorCheck((yyvsp[0].lex).loc, "floate5m2_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE5M2;
     }
-#line 8655 "MachineIndependent/glslang_tab.cpp"
+#line 8650 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 264: /* type_specifier_nonarray: FLOATE4M3_T  */
-#line 2010 "MachineIndependent/glslang.y"
+#line 2005 "MachineIndependent/glslang.y"
                   {
         parseContext.floate4m3ScalarVectorCheck((yyvsp[0].lex).loc, "floate4m3_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE4M3;
     }
-#line 8665 "MachineIndependent/glslang_tab.cpp"
+#line 8660 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 265: /* type_specifier_nonarray: FLOATE2M1_T  */
-#line 2015 "MachineIndependent/glslang.y"
+#line 2010 "MachineIndependent/glslang.y"
                   {
         parseContext.floate2m1ScalarVectorCheck((yyvsp[0].lex).loc, "floate2m1_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M1;
     }
-#line 8675 "MachineIndependent/glslang_tab.cpp"
+#line 8670 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 266: /* type_specifier_nonarray: FLOATE3M2_T  */
-#line 2020 "MachineIndependent/glslang.y"
+#line 2015 "MachineIndependent/glslang.y"
                   {
         parseContext.floate3m2ScalarVectorCheck((yyvsp[0].lex).loc, "floate3m2_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE3M2;
     }
-#line 8685 "MachineIndependent/glslang_tab.cpp"
+#line 8680 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 267: /* type_specifier_nonarray: FLOATE2M3_T  */
-#line 2025 "MachineIndependent/glslang.y"
+#line 2020 "MachineIndependent/glslang.y"
                   {
         parseContext.floate2m3ScalarVectorCheck((yyvsp[0].lex).loc, "floate2m3_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M3;
     }
-#line 8695 "MachineIndependent/glslang_tab.cpp"
+#line 8690 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 268: /* type_specifier_nonarray: FLOATUE8M0_T  */
-#line 2030 "MachineIndependent/glslang.y"
+#line 2025 "MachineIndependent/glslang.y"
                    {
         parseContext.floatue8m0ScalarVectorCheck((yyvsp[0].lex).loc, "floatue8m0_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatUE8M0;
     }
-#line 8705 "MachineIndependent/glslang_tab.cpp"
+#line 8700 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 269: /* type_specifier_nonarray: FLOATMXINT8_T  */
-#line 2035 "MachineIndependent/glslang.y"
+#line 2030 "MachineIndependent/glslang.y"
                     {
         parseContext.floatmxint8ScalarVectorCheck((yyvsp[0].lex).loc, "floatmxint8_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatMXINT8;
     }
-#line 8715 "MachineIndependent/glslang_tab.cpp"
+#line 8710 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 270: /* type_specifier_nonarray: FLOAT16_T  */
-#line 2040 "MachineIndependent/glslang.y"
+#line 2035 "MachineIndependent/glslang.y"
                 {
         parseContext.float16ScalarVectorCheck((yyvsp[0].lex).loc, "float16_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
     }
-#line 8725 "MachineIndependent/glslang_tab.cpp"
+#line 8720 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 271: /* type_specifier_nonarray: FLOAT32_T  */
-#line 2045 "MachineIndependent/glslang.y"
+#line 2040 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
     }
-#line 8735 "MachineIndependent/glslang_tab.cpp"
+#line 8730 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 272: /* type_specifier_nonarray: FLOAT64_T  */
-#line 2050 "MachineIndependent/glslang.y"
+#line 2045 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
     }
-#line 8745 "MachineIndependent/glslang_tab.cpp"
+#line 8740 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 273: /* type_specifier_nonarray: INT8_T  */
-#line 2055 "MachineIndependent/glslang.y"
+#line 2050 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit signed integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt8;
     }
-#line 8755 "MachineIndependent/glslang_tab.cpp"
+#line 8750 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 274: /* type_specifier_nonarray: UINT8_T  */
-#line 2060 "MachineIndependent/glslang.y"
+#line 2055 "MachineIndependent/glslang.y"
               {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit unsigned integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint8;
     }
-#line 8765 "MachineIndependent/glslang_tab.cpp"
+#line 8760 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 275: /* type_specifier_nonarray: INT16_T  */
-#line 2065 "MachineIndependent/glslang.y"
+#line 2060 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit signed integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt16;
     }
-#line 8775 "MachineIndependent/glslang_tab.cpp"
+#line 8770 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 276: /* type_specifier_nonarray: UINT16_T  */
-#line 2070 "MachineIndependent/glslang.y"
+#line 2065 "MachineIndependent/glslang.y"
                {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit unsigned integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint16;
     }
-#line 8785 "MachineIndependent/glslang_tab.cpp"
+#line 8780 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 277: /* type_specifier_nonarray: INT32_T  */
-#line 2075 "MachineIndependent/glslang.y"
+#line 2070 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit signed integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
     }
-#line 8795 "MachineIndependent/glslang_tab.cpp"
+#line 8790 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 278: /* type_specifier_nonarray: UINT32_T  */
-#line 2080 "MachineIndependent/glslang.y"
+#line 2075 "MachineIndependent/glslang.y"
                {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit unsigned integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
     }
-#line 8805 "MachineIndependent/glslang_tab.cpp"
+#line 8800 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 279: /* type_specifier_nonarray: INT64_T  */
-#line 2085 "MachineIndependent/glslang.y"
+#line 2080 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt64;
     }
-#line 8815 "MachineIndependent/glslang_tab.cpp"
+#line 8810 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 280: /* type_specifier_nonarray: UINT64_T  */
-#line 2090 "MachineIndependent/glslang.y"
+#line 2085 "MachineIndependent/glslang.y"
                {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit unsigned integer", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint64;
     }
-#line 8825 "MachineIndependent/glslang_tab.cpp"
+#line 8820 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 281: /* type_specifier_nonarray: DVEC2  */
-#line 2095 "MachineIndependent/glslang.y"
+#line 2090 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double vector");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -8834,11 +8829,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(2);
     }
-#line 8838 "MachineIndependent/glslang_tab.cpp"
+#line 8833 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 282: /* type_specifier_nonarray: DVEC3  */
-#line 2103 "MachineIndependent/glslang.y"
+#line 2098 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double vector");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -8847,11 +8842,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(3);
     }
-#line 8851 "MachineIndependent/glslang_tab.cpp"
+#line 8846 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 283: /* type_specifier_nonarray: DVEC4  */
-#line 2111 "MachineIndependent/glslang.y"
+#line 2106 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double vector");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -8860,638 +8855,638 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(4);
     }
-#line 8864 "MachineIndependent/glslang_tab.cpp"
+#line 8859 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 284: /* type_specifier_nonarray: BF16VEC2  */
-#line 2119 "MachineIndependent/glslang.y"
+#line 2114 "MachineIndependent/glslang.y"
                {
         parseContext.bfloat16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBFloat16;
         (yyval.interm.type).setVector(2);
     }
-#line 8875 "MachineIndependent/glslang_tab.cpp"
+#line 8870 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 285: /* type_specifier_nonarray: BF16VEC3  */
-#line 2125 "MachineIndependent/glslang.y"
+#line 2120 "MachineIndependent/glslang.y"
                {
         parseContext.bfloat16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBFloat16;
         (yyval.interm.type).setVector(3);
     }
-#line 8886 "MachineIndependent/glslang_tab.cpp"
+#line 8881 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 286: /* type_specifier_nonarray: BF16VEC4  */
-#line 2131 "MachineIndependent/glslang.y"
+#line 2126 "MachineIndependent/glslang.y"
                {
         parseContext.bfloat16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtBFloat16;
         (yyval.interm.type).setVector(4);
     }
-#line 8897 "MachineIndependent/glslang_tab.cpp"
+#line 8892 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 287: /* type_specifier_nonarray: FE5M2VEC2  */
-#line 2137 "MachineIndependent/glslang.y"
+#line 2132 "MachineIndependent/glslang.y"
                 {
         parseContext.floate5m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe5m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE5M2;
         (yyval.interm.type).setVector(2);
     }
-#line 8908 "MachineIndependent/glslang_tab.cpp"
+#line 8903 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 288: /* type_specifier_nonarray: FE5M2VEC3  */
-#line 2143 "MachineIndependent/glslang.y"
+#line 2138 "MachineIndependent/glslang.y"
                 {
         parseContext.floate5m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe5m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE5M2;
         (yyval.interm.type).setVector(3);
     }
-#line 8919 "MachineIndependent/glslang_tab.cpp"
+#line 8914 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 289: /* type_specifier_nonarray: FE5M2VEC4  */
-#line 2149 "MachineIndependent/glslang.y"
+#line 2144 "MachineIndependent/glslang.y"
                 {
         parseContext.floate5m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe5m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE5M2;
         (yyval.interm.type).setVector(4);
     }
-#line 8930 "MachineIndependent/glslang_tab.cpp"
+#line 8925 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 290: /* type_specifier_nonarray: FE4M3VEC2  */
-#line 2155 "MachineIndependent/glslang.y"
+#line 2150 "MachineIndependent/glslang.y"
                 {
         parseContext.floate4m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe4m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE4M3;
         (yyval.interm.type).setVector(2);
     }
-#line 8941 "MachineIndependent/glslang_tab.cpp"
+#line 8936 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 291: /* type_specifier_nonarray: FE4M3VEC3  */
-#line 2161 "MachineIndependent/glslang.y"
+#line 2156 "MachineIndependent/glslang.y"
                 {
         parseContext.floate4m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe4m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE4M3;
         (yyval.interm.type).setVector(3);
     }
-#line 8952 "MachineIndependent/glslang_tab.cpp"
+#line 8947 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 292: /* type_specifier_nonarray: FE4M3VEC4  */
-#line 2167 "MachineIndependent/glslang.y"
+#line 2162 "MachineIndependent/glslang.y"
                 {
         parseContext.floate4m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe4m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE4M3;
         (yyval.interm.type).setVector(4);
     }
-#line 8963 "MachineIndependent/glslang_tab.cpp"
+#line 8958 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 293: /* type_specifier_nonarray: FE2M1VEC2  */
-#line 2173 "MachineIndependent/glslang.y"
+#line 2168 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m1ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m1 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M1;
         (yyval.interm.type).setVector(2);
     }
-#line 8974 "MachineIndependent/glslang_tab.cpp"
+#line 8969 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 294: /* type_specifier_nonarray: FE2M1VEC3  */
-#line 2179 "MachineIndependent/glslang.y"
+#line 2174 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m1ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m1 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M1;
         (yyval.interm.type).setVector(3);
     }
-#line 8985 "MachineIndependent/glslang_tab.cpp"
+#line 8980 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 295: /* type_specifier_nonarray: FE2M1VEC4  */
-#line 2185 "MachineIndependent/glslang.y"
+#line 2180 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m1ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m1 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M1;
         (yyval.interm.type).setVector(4);
     }
-#line 8996 "MachineIndependent/glslang_tab.cpp"
+#line 8991 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 296: /* type_specifier_nonarray: FE3M2VEC2  */
-#line 2191 "MachineIndependent/glslang.y"
+#line 2186 "MachineIndependent/glslang.y"
                 {
         parseContext.floate3m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe3m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE3M2;
         (yyval.interm.type).setVector(2);
     }
-#line 9007 "MachineIndependent/glslang_tab.cpp"
+#line 9002 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 297: /* type_specifier_nonarray: FE3M2VEC3  */
-#line 2197 "MachineIndependent/glslang.y"
+#line 2192 "MachineIndependent/glslang.y"
                 {
         parseContext.floate3m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe3m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE3M2;
         (yyval.interm.type).setVector(3);
     }
-#line 9018 "MachineIndependent/glslang_tab.cpp"
+#line 9013 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 298: /* type_specifier_nonarray: FE3M2VEC4  */
-#line 2203 "MachineIndependent/glslang.y"
+#line 2198 "MachineIndependent/glslang.y"
                 {
         parseContext.floate3m2ScalarVectorCheck((yyvsp[0].lex).loc, "fe3m2 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE3M2;
         (yyval.interm.type).setVector(4);
     }
-#line 9029 "MachineIndependent/glslang_tab.cpp"
+#line 9024 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 299: /* type_specifier_nonarray: FE2M3VEC2  */
-#line 2209 "MachineIndependent/glslang.y"
+#line 2204 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M3;
         (yyval.interm.type).setVector(2);
     }
-#line 9040 "MachineIndependent/glslang_tab.cpp"
+#line 9035 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 300: /* type_specifier_nonarray: FE2M3VEC3  */
-#line 2215 "MachineIndependent/glslang.y"
+#line 2210 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M3;
         (yyval.interm.type).setVector(3);
     }
-#line 9051 "MachineIndependent/glslang_tab.cpp"
+#line 9046 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 301: /* type_specifier_nonarray: FE2M3VEC4  */
-#line 2221 "MachineIndependent/glslang.y"
+#line 2216 "MachineIndependent/glslang.y"
                 {
         parseContext.floate2m3ScalarVectorCheck((yyvsp[0].lex).loc, "fe2m3 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatE2M3;
         (yyval.interm.type).setVector(4);
     }
-#line 9062 "MachineIndependent/glslang_tab.cpp"
+#line 9057 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 302: /* type_specifier_nonarray: FUE8M0VEC2  */
-#line 2227 "MachineIndependent/glslang.y"
+#line 2222 "MachineIndependent/glslang.y"
                  {
         parseContext.floatue8m0ScalarVectorCheck((yyvsp[0].lex).loc, "fue8m0 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatUE8M0;
         (yyval.interm.type).setVector(2);
     }
-#line 9073 "MachineIndependent/glslang_tab.cpp"
+#line 9068 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 303: /* type_specifier_nonarray: FUE8M0VEC3  */
-#line 2233 "MachineIndependent/glslang.y"
+#line 2228 "MachineIndependent/glslang.y"
                  {
         parseContext.floatue8m0ScalarVectorCheck((yyvsp[0].lex).loc, "fue8m0 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatUE8M0;
         (yyval.interm.type).setVector(3);
     }
-#line 9084 "MachineIndependent/glslang_tab.cpp"
+#line 9079 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 304: /* type_specifier_nonarray: FUE8M0VEC4  */
-#line 2239 "MachineIndependent/glslang.y"
+#line 2234 "MachineIndependent/glslang.y"
                  {
         parseContext.floatue8m0ScalarVectorCheck((yyvsp[0].lex).loc, "fue8m0 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatUE8M0;
         (yyval.interm.type).setVector(4);
     }
-#line 9095 "MachineIndependent/glslang_tab.cpp"
+#line 9090 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 305: /* type_specifier_nonarray: FMXINT8VEC2  */
-#line 2245 "MachineIndependent/glslang.y"
+#line 2240 "MachineIndependent/glslang.y"
                   {
         parseContext.floatmxint8ScalarVectorCheck((yyvsp[0].lex).loc, "fmxint8 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatMXINT8;
         (yyval.interm.type).setVector(2);
     }
-#line 9106 "MachineIndependent/glslang_tab.cpp"
+#line 9101 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 306: /* type_specifier_nonarray: FMXINT8VEC3  */
-#line 2251 "MachineIndependent/glslang.y"
+#line 2246 "MachineIndependent/glslang.y"
                   {
         parseContext.floatmxint8ScalarVectorCheck((yyvsp[0].lex).loc, "fmxint8 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatMXINT8;
         (yyval.interm.type).setVector(3);
     }
-#line 9117 "MachineIndependent/glslang_tab.cpp"
+#line 9112 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 307: /* type_specifier_nonarray: FMXINT8VEC4  */
-#line 2257 "MachineIndependent/glslang.y"
+#line 2252 "MachineIndependent/glslang.y"
                   {
         parseContext.floatmxint8ScalarVectorCheck((yyvsp[0].lex).loc, "fmxint8 vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloatMXINT8;
         (yyval.interm.type).setVector(4);
     }
-#line 9128 "MachineIndependent/glslang_tab.cpp"
+#line 9123 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 308: /* type_specifier_nonarray: F16VEC2  */
-#line 2263 "MachineIndependent/glslang.y"
+#line 2258 "MachineIndependent/glslang.y"
               {
         parseContext.float16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setVector(2);
     }
-#line 9139 "MachineIndependent/glslang_tab.cpp"
+#line 9134 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 309: /* type_specifier_nonarray: F16VEC3  */
-#line 2269 "MachineIndependent/glslang.y"
+#line 2264 "MachineIndependent/glslang.y"
               {
         parseContext.float16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setVector(3);
     }
-#line 9150 "MachineIndependent/glslang_tab.cpp"
+#line 9145 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 310: /* type_specifier_nonarray: F16VEC4  */
-#line 2275 "MachineIndependent/glslang.y"
+#line 2270 "MachineIndependent/glslang.y"
               {
         parseContext.float16ScalarVectorCheck((yyvsp[0].lex).loc, "half float vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setVector(4);
     }
-#line 9161 "MachineIndependent/glslang_tab.cpp"
+#line 9156 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 311: /* type_specifier_nonarray: F32VEC2  */
-#line 2281 "MachineIndependent/glslang.y"
+#line 2276 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setVector(2);
     }
-#line 9172 "MachineIndependent/glslang_tab.cpp"
+#line 9167 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 312: /* type_specifier_nonarray: F32VEC3  */
-#line 2287 "MachineIndependent/glslang.y"
+#line 2282 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setVector(3);
     }
-#line 9183 "MachineIndependent/glslang_tab.cpp"
+#line 9178 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 313: /* type_specifier_nonarray: F32VEC4  */
-#line 2293 "MachineIndependent/glslang.y"
+#line 2288 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setVector(4);
     }
-#line 9194 "MachineIndependent/glslang_tab.cpp"
+#line 9189 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 314: /* type_specifier_nonarray: F64VEC2  */
-#line 2299 "MachineIndependent/glslang.y"
+#line 2294 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(2);
     }
-#line 9205 "MachineIndependent/glslang_tab.cpp"
+#line 9200 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 315: /* type_specifier_nonarray: F64VEC3  */
-#line 2305 "MachineIndependent/glslang.y"
+#line 2300 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(3);
     }
-#line 9216 "MachineIndependent/glslang_tab.cpp"
+#line 9211 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 316: /* type_specifier_nonarray: F64VEC4  */
-#line 2311 "MachineIndependent/glslang.y"
+#line 2306 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setVector(4);
     }
-#line 9227 "MachineIndependent/glslang_tab.cpp"
+#line 9222 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 317: /* type_specifier_nonarray: I8VEC2  */
-#line 2317 "MachineIndependent/glslang.y"
+#line 2312 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt8;
         (yyval.interm.type).setVector(2);
     }
-#line 9238 "MachineIndependent/glslang_tab.cpp"
+#line 9233 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 318: /* type_specifier_nonarray: I8VEC3  */
-#line 2323 "MachineIndependent/glslang.y"
+#line 2318 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt8;
         (yyval.interm.type).setVector(3);
     }
-#line 9249 "MachineIndependent/glslang_tab.cpp"
+#line 9244 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 319: /* type_specifier_nonarray: I8VEC4  */
-#line 2329 "MachineIndependent/glslang.y"
+#line 2324 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt8;
         (yyval.interm.type).setVector(4);
     }
-#line 9260 "MachineIndependent/glslang_tab.cpp"
+#line 9255 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 320: /* type_specifier_nonarray: I16VEC2  */
-#line 2335 "MachineIndependent/glslang.y"
+#line 2330 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt16;
         (yyval.interm.type).setVector(2);
     }
-#line 9271 "MachineIndependent/glslang_tab.cpp"
+#line 9266 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 321: /* type_specifier_nonarray: I16VEC3  */
-#line 2341 "MachineIndependent/glslang.y"
+#line 2336 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt16;
         (yyval.interm.type).setVector(3);
     }
-#line 9282 "MachineIndependent/glslang_tab.cpp"
+#line 9277 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 322: /* type_specifier_nonarray: I16VEC4  */
-#line 2347 "MachineIndependent/glslang.y"
+#line 2342 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt16;
         (yyval.interm.type).setVector(4);
     }
-#line 9293 "MachineIndependent/glslang_tab.cpp"
+#line 9288 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 323: /* type_specifier_nonarray: I32VEC2  */
-#line 2353 "MachineIndependent/glslang.y"
+#line 2348 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
         (yyval.interm.type).setVector(2);
     }
-#line 9304 "MachineIndependent/glslang_tab.cpp"
+#line 9299 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 324: /* type_specifier_nonarray: I32VEC3  */
-#line 2359 "MachineIndependent/glslang.y"
+#line 2354 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
         (yyval.interm.type).setVector(3);
     }
-#line 9315 "MachineIndependent/glslang_tab.cpp"
+#line 9310 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 325: /* type_specifier_nonarray: I32VEC4  */
-#line 2365 "MachineIndependent/glslang.y"
+#line 2360 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit signed integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt;
         (yyval.interm.type).setVector(4);
     }
-#line 9326 "MachineIndependent/glslang_tab.cpp"
+#line 9321 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 326: /* type_specifier_nonarray: I64VEC2  */
-#line 2371 "MachineIndependent/glslang.y"
+#line 2366 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt64;
         (yyval.interm.type).setVector(2);
     }
-#line 9337 "MachineIndependent/glslang_tab.cpp"
+#line 9332 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 327: /* type_specifier_nonarray: I64VEC3  */
-#line 2377 "MachineIndependent/glslang.y"
+#line 2372 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt64;
         (yyval.interm.type).setVector(3);
     }
-#line 9348 "MachineIndependent/glslang_tab.cpp"
+#line 9343 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 328: /* type_specifier_nonarray: I64VEC4  */
-#line 2383 "MachineIndependent/glslang.y"
+#line 2378 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtInt64;
         (yyval.interm.type).setVector(4);
     }
-#line 9359 "MachineIndependent/glslang_tab.cpp"
+#line 9354 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 329: /* type_specifier_nonarray: U8VEC2  */
-#line 2389 "MachineIndependent/glslang.y"
+#line 2384 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint8;
         (yyval.interm.type).setVector(2);
     }
-#line 9370 "MachineIndependent/glslang_tab.cpp"
+#line 9365 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 330: /* type_specifier_nonarray: U8VEC3  */
-#line 2395 "MachineIndependent/glslang.y"
+#line 2390 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint8;
         (yyval.interm.type).setVector(3);
     }
-#line 9381 "MachineIndependent/glslang_tab.cpp"
+#line 9376 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 331: /* type_specifier_nonarray: U8VEC4  */
-#line 2401 "MachineIndependent/glslang.y"
+#line 2396 "MachineIndependent/glslang.y"
              {
         parseContext.int8ScalarVectorCheck((yyvsp[0].lex).loc, "8-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint8;
         (yyval.interm.type).setVector(4);
     }
-#line 9392 "MachineIndependent/glslang_tab.cpp"
+#line 9387 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 332: /* type_specifier_nonarray: U16VEC2  */
-#line 2407 "MachineIndependent/glslang.y"
+#line 2402 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint16;
         (yyval.interm.type).setVector(2);
     }
-#line 9403 "MachineIndependent/glslang_tab.cpp"
+#line 9398 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 333: /* type_specifier_nonarray: U16VEC3  */
-#line 2413 "MachineIndependent/glslang.y"
+#line 2408 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint16;
         (yyval.interm.type).setVector(3);
     }
-#line 9414 "MachineIndependent/glslang_tab.cpp"
+#line 9409 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 334: /* type_specifier_nonarray: U16VEC4  */
-#line 2419 "MachineIndependent/glslang.y"
+#line 2414 "MachineIndependent/glslang.y"
               {
         parseContext.int16ScalarVectorCheck((yyvsp[0].lex).loc, "16-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint16;
         (yyval.interm.type).setVector(4);
     }
-#line 9425 "MachineIndependent/glslang_tab.cpp"
+#line 9420 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 335: /* type_specifier_nonarray: U32VEC2  */
-#line 2425 "MachineIndependent/glslang.y"
+#line 2420 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(2);
     }
-#line 9436 "MachineIndependent/glslang_tab.cpp"
+#line 9431 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 336: /* type_specifier_nonarray: U32VEC3  */
-#line 2431 "MachineIndependent/glslang.y"
+#line 2426 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(3);
     }
-#line 9447 "MachineIndependent/glslang_tab.cpp"
+#line 9442 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 337: /* type_specifier_nonarray: U32VEC4  */
-#line 2437 "MachineIndependent/glslang.y"
+#line 2432 "MachineIndependent/glslang.y"
               {
         parseContext.explicitInt32Check((yyvsp[0].lex).loc, "32-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint;
         (yyval.interm.type).setVector(4);
     }
-#line 9458 "MachineIndependent/glslang_tab.cpp"
+#line 9453 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 338: /* type_specifier_nonarray: U64VEC2  */
-#line 2443 "MachineIndependent/glslang.y"
+#line 2438 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint64;
         (yyval.interm.type).setVector(2);
     }
-#line 9469 "MachineIndependent/glslang_tab.cpp"
+#line 9464 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 339: /* type_specifier_nonarray: U64VEC3  */
-#line 2449 "MachineIndependent/glslang.y"
+#line 2444 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint64;
         (yyval.interm.type).setVector(3);
     }
-#line 9480 "MachineIndependent/glslang_tab.cpp"
+#line 9475 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 340: /* type_specifier_nonarray: U64VEC4  */
-#line 2455 "MachineIndependent/glslang.y"
+#line 2450 "MachineIndependent/glslang.y"
               {
         parseContext.int64Check((yyvsp[0].lex).loc, "64-bit unsigned integer vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtUint64;
         (yyval.interm.type).setVector(4);
     }
-#line 9491 "MachineIndependent/glslang_tab.cpp"
+#line 9486 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 341: /* type_specifier_nonarray: DMAT2  */
-#line 2461 "MachineIndependent/glslang.y"
+#line 2456 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9500,11 +9495,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9504 "MachineIndependent/glslang_tab.cpp"
+#line 9499 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 342: /* type_specifier_nonarray: DMAT3  */
-#line 2469 "MachineIndependent/glslang.y"
+#line 2464 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9513,11 +9508,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9517 "MachineIndependent/glslang_tab.cpp"
+#line 9512 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 343: /* type_specifier_nonarray: DMAT4  */
-#line 2477 "MachineIndependent/glslang.y"
+#line 2472 "MachineIndependent/glslang.y"
             {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9526,11 +9521,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9530 "MachineIndependent/glslang_tab.cpp"
+#line 9525 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 344: /* type_specifier_nonarray: DMAT2X2  */
-#line 2485 "MachineIndependent/glslang.y"
+#line 2480 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9539,11 +9534,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9543 "MachineIndependent/glslang_tab.cpp"
+#line 9538 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 345: /* type_specifier_nonarray: DMAT2X3  */
-#line 2493 "MachineIndependent/glslang.y"
+#line 2488 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9552,11 +9547,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 3);
     }
-#line 9556 "MachineIndependent/glslang_tab.cpp"
+#line 9551 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 346: /* type_specifier_nonarray: DMAT2X4  */
-#line 2501 "MachineIndependent/glslang.y"
+#line 2496 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9565,11 +9560,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 4);
     }
-#line 9569 "MachineIndependent/glslang_tab.cpp"
+#line 9564 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 347: /* type_specifier_nonarray: DMAT3X2  */
-#line 2509 "MachineIndependent/glslang.y"
+#line 2504 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9578,11 +9573,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 2);
     }
-#line 9582 "MachineIndependent/glslang_tab.cpp"
+#line 9577 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 348: /* type_specifier_nonarray: DMAT3X3  */
-#line 2517 "MachineIndependent/glslang.y"
+#line 2512 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9591,11 +9586,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9595 "MachineIndependent/glslang_tab.cpp"
+#line 9590 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 349: /* type_specifier_nonarray: DMAT3X4  */
-#line 2525 "MachineIndependent/glslang.y"
+#line 2520 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9604,11 +9599,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 4);
     }
-#line 9608 "MachineIndependent/glslang_tab.cpp"
+#line 9603 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 350: /* type_specifier_nonarray: DMAT4X2  */
-#line 2533 "MachineIndependent/glslang.y"
+#line 2528 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9617,11 +9612,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 2);
     }
-#line 9621 "MachineIndependent/glslang_tab.cpp"
+#line 9616 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 351: /* type_specifier_nonarray: DMAT4X3  */
-#line 2541 "MachineIndependent/glslang.y"
+#line 2536 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9630,11 +9625,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 3);
     }
-#line 9634 "MachineIndependent/glslang_tab.cpp"
+#line 9629 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 352: /* type_specifier_nonarray: DMAT4X4  */
-#line 2549 "MachineIndependent/glslang.y"
+#line 2544 "MachineIndependent/glslang.y"
               {
         parseContext.requireProfile((yyvsp[0].lex).loc, ECoreProfile | ECompatibilityProfile, "double matrix");
         if (! parseContext.symbolTable.atBuiltInLevel())
@@ -9643,2261 +9638,2261 @@ yyreduce:
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9647 "MachineIndependent/glslang_tab.cpp"
+#line 9642 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 353: /* type_specifier_nonarray: F16MAT2  */
-#line 2557 "MachineIndependent/glslang.y"
+#line 2552 "MachineIndependent/glslang.y"
               {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9658 "MachineIndependent/glslang_tab.cpp"
+#line 9653 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 354: /* type_specifier_nonarray: F16MAT3  */
-#line 2563 "MachineIndependent/glslang.y"
+#line 2558 "MachineIndependent/glslang.y"
               {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9669 "MachineIndependent/glslang_tab.cpp"
+#line 9664 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 355: /* type_specifier_nonarray: F16MAT4  */
-#line 2569 "MachineIndependent/glslang.y"
+#line 2564 "MachineIndependent/glslang.y"
               {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9680 "MachineIndependent/glslang_tab.cpp"
+#line 9675 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 356: /* type_specifier_nonarray: F16MAT2X2  */
-#line 2575 "MachineIndependent/glslang.y"
+#line 2570 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9691 "MachineIndependent/glslang_tab.cpp"
+#line 9686 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 357: /* type_specifier_nonarray: F16MAT2X3  */
-#line 2581 "MachineIndependent/glslang.y"
+#line 2576 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(2, 3);
     }
-#line 9702 "MachineIndependent/glslang_tab.cpp"
+#line 9697 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 358: /* type_specifier_nonarray: F16MAT2X4  */
-#line 2587 "MachineIndependent/glslang.y"
+#line 2582 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(2, 4);
     }
-#line 9713 "MachineIndependent/glslang_tab.cpp"
+#line 9708 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 359: /* type_specifier_nonarray: F16MAT3X2  */
-#line 2593 "MachineIndependent/glslang.y"
+#line 2588 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(3, 2);
     }
-#line 9724 "MachineIndependent/glslang_tab.cpp"
+#line 9719 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 360: /* type_specifier_nonarray: F16MAT3X3  */
-#line 2599 "MachineIndependent/glslang.y"
+#line 2594 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9735 "MachineIndependent/glslang_tab.cpp"
+#line 9730 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 361: /* type_specifier_nonarray: F16MAT3X4  */
-#line 2605 "MachineIndependent/glslang.y"
+#line 2600 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(3, 4);
     }
-#line 9746 "MachineIndependent/glslang_tab.cpp"
+#line 9741 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 362: /* type_specifier_nonarray: F16MAT4X2  */
-#line 2611 "MachineIndependent/glslang.y"
+#line 2606 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(4, 2);
     }
-#line 9757 "MachineIndependent/glslang_tab.cpp"
+#line 9752 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 363: /* type_specifier_nonarray: F16MAT4X3  */
-#line 2617 "MachineIndependent/glslang.y"
+#line 2612 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(4, 3);
     }
-#line 9768 "MachineIndependent/glslang_tab.cpp"
+#line 9763 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 364: /* type_specifier_nonarray: F16MAT4X4  */
-#line 2623 "MachineIndependent/glslang.y"
+#line 2618 "MachineIndependent/glslang.y"
                 {
         parseContext.float16Check((yyvsp[0].lex).loc, "half float matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat16;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9779 "MachineIndependent/glslang_tab.cpp"
+#line 9774 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 365: /* type_specifier_nonarray: F32MAT2  */
-#line 2629 "MachineIndependent/glslang.y"
+#line 2624 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9790 "MachineIndependent/glslang_tab.cpp"
+#line 9785 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 366: /* type_specifier_nonarray: F32MAT3  */
-#line 2635 "MachineIndependent/glslang.y"
+#line 2630 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9801 "MachineIndependent/glslang_tab.cpp"
+#line 9796 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 367: /* type_specifier_nonarray: F32MAT4  */
-#line 2641 "MachineIndependent/glslang.y"
+#line 2636 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9812 "MachineIndependent/glslang_tab.cpp"
+#line 9807 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 368: /* type_specifier_nonarray: F32MAT2X2  */
-#line 2647 "MachineIndependent/glslang.y"
+#line 2642 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9823 "MachineIndependent/glslang_tab.cpp"
+#line 9818 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 369: /* type_specifier_nonarray: F32MAT2X3  */
-#line 2653 "MachineIndependent/glslang.y"
+#line 2648 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 3);
     }
-#line 9834 "MachineIndependent/glslang_tab.cpp"
+#line 9829 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 370: /* type_specifier_nonarray: F32MAT2X4  */
-#line 2659 "MachineIndependent/glslang.y"
+#line 2654 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(2, 4);
     }
-#line 9845 "MachineIndependent/glslang_tab.cpp"
+#line 9840 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 371: /* type_specifier_nonarray: F32MAT3X2  */
-#line 2665 "MachineIndependent/glslang.y"
+#line 2660 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 2);
     }
-#line 9856 "MachineIndependent/glslang_tab.cpp"
+#line 9851 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 372: /* type_specifier_nonarray: F32MAT3X3  */
-#line 2671 "MachineIndependent/glslang.y"
+#line 2666 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9867 "MachineIndependent/glslang_tab.cpp"
+#line 9862 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 373: /* type_specifier_nonarray: F32MAT3X4  */
-#line 2677 "MachineIndependent/glslang.y"
+#line 2672 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(3, 4);
     }
-#line 9878 "MachineIndependent/glslang_tab.cpp"
+#line 9873 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 374: /* type_specifier_nonarray: F32MAT4X2  */
-#line 2683 "MachineIndependent/glslang.y"
+#line 2678 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 2);
     }
-#line 9889 "MachineIndependent/glslang_tab.cpp"
+#line 9884 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 375: /* type_specifier_nonarray: F32MAT4X3  */
-#line 2689 "MachineIndependent/glslang.y"
+#line 2684 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 3);
     }
-#line 9900 "MachineIndependent/glslang_tab.cpp"
+#line 9895 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 376: /* type_specifier_nonarray: F32MAT4X4  */
-#line 2695 "MachineIndependent/glslang.y"
+#line 2690 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat32Check((yyvsp[0].lex).loc, "float32_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtFloat;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9911 "MachineIndependent/glslang_tab.cpp"
+#line 9906 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 377: /* type_specifier_nonarray: F64MAT2  */
-#line 2701 "MachineIndependent/glslang.y"
+#line 2696 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9922 "MachineIndependent/glslang_tab.cpp"
+#line 9917 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 378: /* type_specifier_nonarray: F64MAT3  */
-#line 2707 "MachineIndependent/glslang.y"
+#line 2702 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9933 "MachineIndependent/glslang_tab.cpp"
+#line 9928 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 379: /* type_specifier_nonarray: F64MAT4  */
-#line 2713 "MachineIndependent/glslang.y"
+#line 2708 "MachineIndependent/glslang.y"
               {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 9944 "MachineIndependent/glslang_tab.cpp"
+#line 9939 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 380: /* type_specifier_nonarray: F64MAT2X2  */
-#line 2719 "MachineIndependent/glslang.y"
+#line 2714 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 2);
     }
-#line 9955 "MachineIndependent/glslang_tab.cpp"
+#line 9950 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 381: /* type_specifier_nonarray: F64MAT2X3  */
-#line 2725 "MachineIndependent/glslang.y"
+#line 2720 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 3);
     }
-#line 9966 "MachineIndependent/glslang_tab.cpp"
+#line 9961 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 382: /* type_specifier_nonarray: F64MAT2X4  */
-#line 2731 "MachineIndependent/glslang.y"
+#line 2726 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(2, 4);
     }
-#line 9977 "MachineIndependent/glslang_tab.cpp"
+#line 9972 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 383: /* type_specifier_nonarray: F64MAT3X2  */
-#line 2737 "MachineIndependent/glslang.y"
+#line 2732 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 2);
     }
-#line 9988 "MachineIndependent/glslang_tab.cpp"
+#line 9983 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 384: /* type_specifier_nonarray: F64MAT3X3  */
-#line 2743 "MachineIndependent/glslang.y"
+#line 2738 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 3);
     }
-#line 9999 "MachineIndependent/glslang_tab.cpp"
+#line 9994 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 385: /* type_specifier_nonarray: F64MAT3X4  */
-#line 2749 "MachineIndependent/glslang.y"
+#line 2744 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(3, 4);
     }
-#line 10010 "MachineIndependent/glslang_tab.cpp"
+#line 10005 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 386: /* type_specifier_nonarray: F64MAT4X2  */
-#line 2755 "MachineIndependent/glslang.y"
+#line 2750 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 2);
     }
-#line 10021 "MachineIndependent/glslang_tab.cpp"
+#line 10016 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 387: /* type_specifier_nonarray: F64MAT4X3  */
-#line 2761 "MachineIndependent/glslang.y"
+#line 2756 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 3);
     }
-#line 10032 "MachineIndependent/glslang_tab.cpp"
+#line 10027 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 388: /* type_specifier_nonarray: F64MAT4X4  */
-#line 2767 "MachineIndependent/glslang.y"
+#line 2762 "MachineIndependent/glslang.y"
                 {
         parseContext.explicitFloat64Check((yyvsp[0].lex).loc, "float64_t matrix", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtDouble;
         (yyval.interm.type).setMatrix(4, 4);
     }
-#line 10043 "MachineIndependent/glslang_tab.cpp"
+#line 10038 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 389: /* type_specifier_nonarray: ACCSTRUCTNV  */
-#line 2773 "MachineIndependent/glslang.y"
+#line 2768 "MachineIndependent/glslang.y"
                   {
        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
        (yyval.interm.type).basicType = EbtAccStruct;
     }
-#line 10052 "MachineIndependent/glslang_tab.cpp"
+#line 10047 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 390: /* type_specifier_nonarray: ACCSTRUCTEXT  */
-#line 2777 "MachineIndependent/glslang.y"
+#line 2772 "MachineIndependent/glslang.y"
                    {
        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
        (yyval.interm.type).basicType = EbtAccStruct;
     }
-#line 10061 "MachineIndependent/glslang_tab.cpp"
+#line 10056 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 391: /* type_specifier_nonarray: RAYQUERYEXT  */
-#line 2781 "MachineIndependent/glslang.y"
+#line 2776 "MachineIndependent/glslang.y"
                   {
        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
        (yyval.interm.type).basicType = EbtRayQuery;
     }
-#line 10070 "MachineIndependent/glslang_tab.cpp"
+#line 10065 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 392: /* type_specifier_nonarray: ATOMIC_UINT  */
-#line 2785 "MachineIndependent/glslang.y"
+#line 2780 "MachineIndependent/glslang.y"
                   {
         parseContext.vulkanRemoved((yyvsp[0].lex).loc, "atomic counter types");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtAtomicUint;
     }
-#line 10080 "MachineIndependent/glslang_tab.cpp"
+#line 10075 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 393: /* type_specifier_nonarray: SAMPLER1D  */
-#line 2790 "MachineIndependent/glslang.y"
+#line 2785 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd1D);
     }
-#line 10090 "MachineIndependent/glslang_tab.cpp"
+#line 10085 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 394: /* type_specifier_nonarray: SAMPLER2D  */
-#line 2795 "MachineIndependent/glslang.y"
+#line 2790 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D);
     }
-#line 10100 "MachineIndependent/glslang_tab.cpp"
+#line 10095 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 395: /* type_specifier_nonarray: SAMPLER3D  */
-#line 2800 "MachineIndependent/glslang.y"
+#line 2795 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd3D);
     }
-#line 10110 "MachineIndependent/glslang_tab.cpp"
+#line 10105 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 396: /* type_specifier_nonarray: SAMPLERCUBE  */
-#line 2805 "MachineIndependent/glslang.y"
+#line 2800 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdCube);
     }
-#line 10120 "MachineIndependent/glslang_tab.cpp"
+#line 10115 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 397: /* type_specifier_nonarray: SAMPLER2DSHADOW  */
-#line 2810 "MachineIndependent/glslang.y"
+#line 2805 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D, false, true);
     }
-#line 10130 "MachineIndependent/glslang_tab.cpp"
+#line 10125 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 398: /* type_specifier_nonarray: SAMPLERCUBESHADOW  */
-#line 2815 "MachineIndependent/glslang.y"
+#line 2810 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdCube, false, true);
     }
-#line 10140 "MachineIndependent/glslang_tab.cpp"
+#line 10135 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 399: /* type_specifier_nonarray: SAMPLER2DARRAY  */
-#line 2820 "MachineIndependent/glslang.y"
+#line 2815 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D, true);
     }
-#line 10150 "MachineIndependent/glslang_tab.cpp"
+#line 10145 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 400: /* type_specifier_nonarray: SAMPLER2DARRAYSHADOW  */
-#line 2825 "MachineIndependent/glslang.y"
+#line 2820 "MachineIndependent/glslang.y"
                            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D, true, true);
     }
-#line 10160 "MachineIndependent/glslang_tab.cpp"
+#line 10155 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 401: /* type_specifier_nonarray: SAMPLER1DSHADOW  */
-#line 2830 "MachineIndependent/glslang.y"
+#line 2825 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd1D, false, true);
     }
-#line 10170 "MachineIndependent/glslang_tab.cpp"
+#line 10165 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 402: /* type_specifier_nonarray: SAMPLER1DARRAY  */
-#line 2835 "MachineIndependent/glslang.y"
+#line 2830 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd1D, true);
     }
-#line 10180 "MachineIndependent/glslang_tab.cpp"
+#line 10175 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 403: /* type_specifier_nonarray: SAMPLER1DARRAYSHADOW  */
-#line 2840 "MachineIndependent/glslang.y"
+#line 2835 "MachineIndependent/glslang.y"
                            {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd1D, true, true);
     }
-#line 10190 "MachineIndependent/glslang_tab.cpp"
+#line 10185 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 404: /* type_specifier_nonarray: SAMPLERCUBEARRAY  */
-#line 2845 "MachineIndependent/glslang.y"
+#line 2840 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdCube, true);
     }
-#line 10200 "MachineIndependent/glslang_tab.cpp"
+#line 10195 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 405: /* type_specifier_nonarray: SAMPLERCUBEARRAYSHADOW  */
-#line 2850 "MachineIndependent/glslang.y"
+#line 2845 "MachineIndependent/glslang.y"
                              {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdCube, true, true);
     }
-#line 10210 "MachineIndependent/glslang_tab.cpp"
+#line 10205 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 406: /* type_specifier_nonarray: F16SAMPLER1D  */
-#line 2855 "MachineIndependent/glslang.y"
+#line 2850 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd1D);
     }
-#line 10221 "MachineIndependent/glslang_tab.cpp"
+#line 10216 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 407: /* type_specifier_nonarray: F16SAMPLER2D  */
-#line 2861 "MachineIndependent/glslang.y"
+#line 2856 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D);
     }
-#line 10232 "MachineIndependent/glslang_tab.cpp"
+#line 10227 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 408: /* type_specifier_nonarray: F16SAMPLER3D  */
-#line 2867 "MachineIndependent/glslang.y"
+#line 2862 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd3D);
     }
-#line 10243 "MachineIndependent/glslang_tab.cpp"
+#line 10238 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 409: /* type_specifier_nonarray: F16SAMPLERCUBE  */
-#line 2873 "MachineIndependent/glslang.y"
+#line 2868 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdCube);
     }
-#line 10254 "MachineIndependent/glslang_tab.cpp"
+#line 10249 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 410: /* type_specifier_nonarray: F16SAMPLER1DSHADOW  */
-#line 2879 "MachineIndependent/glslang.y"
+#line 2874 "MachineIndependent/glslang.y"
                          {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd1D, false, true);
     }
-#line 10265 "MachineIndependent/glslang_tab.cpp"
+#line 10260 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 411: /* type_specifier_nonarray: F16SAMPLER2DSHADOW  */
-#line 2885 "MachineIndependent/glslang.y"
+#line 2880 "MachineIndependent/glslang.y"
                          {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D, false, true);
     }
-#line 10276 "MachineIndependent/glslang_tab.cpp"
+#line 10271 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 412: /* type_specifier_nonarray: F16SAMPLERCUBESHADOW  */
-#line 2891 "MachineIndependent/glslang.y"
+#line 2886 "MachineIndependent/glslang.y"
                            {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdCube, false, true);
     }
-#line 10287 "MachineIndependent/glslang_tab.cpp"
+#line 10282 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 413: /* type_specifier_nonarray: F16SAMPLER1DARRAY  */
-#line 2897 "MachineIndependent/glslang.y"
+#line 2892 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd1D, true);
     }
-#line 10298 "MachineIndependent/glslang_tab.cpp"
+#line 10293 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 414: /* type_specifier_nonarray: F16SAMPLER2DARRAY  */
-#line 2903 "MachineIndependent/glslang.y"
+#line 2898 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D, true);
     }
-#line 10309 "MachineIndependent/glslang_tab.cpp"
+#line 10304 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 415: /* type_specifier_nonarray: F16SAMPLER1DARRAYSHADOW  */
-#line 2909 "MachineIndependent/glslang.y"
+#line 2904 "MachineIndependent/glslang.y"
                               {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd1D, true, true);
     }
-#line 10320 "MachineIndependent/glslang_tab.cpp"
+#line 10315 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 416: /* type_specifier_nonarray: F16SAMPLER2DARRAYSHADOW  */
-#line 2915 "MachineIndependent/glslang.y"
+#line 2910 "MachineIndependent/glslang.y"
                               {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D, true, true);
     }
-#line 10331 "MachineIndependent/glslang_tab.cpp"
+#line 10326 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 417: /* type_specifier_nonarray: F16SAMPLERCUBEARRAY  */
-#line 2921 "MachineIndependent/glslang.y"
+#line 2916 "MachineIndependent/glslang.y"
                           {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdCube, true);
     }
-#line 10342 "MachineIndependent/glslang_tab.cpp"
+#line 10337 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 418: /* type_specifier_nonarray: F16SAMPLERCUBEARRAYSHADOW  */
-#line 2927 "MachineIndependent/glslang.y"
+#line 2922 "MachineIndependent/glslang.y"
                                 {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdCube, true, true);
     }
-#line 10353 "MachineIndependent/glslang_tab.cpp"
+#line 10348 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 419: /* type_specifier_nonarray: ISAMPLER1D  */
-#line 2933 "MachineIndependent/glslang.y"
+#line 2928 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd1D);
     }
-#line 10363 "MachineIndependent/glslang_tab.cpp"
+#line 10358 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 420: /* type_specifier_nonarray: ISAMPLER2D  */
-#line 2938 "MachineIndependent/glslang.y"
+#line 2933 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd2D);
     }
-#line 10373 "MachineIndependent/glslang_tab.cpp"
+#line 10368 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 421: /* type_specifier_nonarray: ISAMPLER3D  */
-#line 2943 "MachineIndependent/glslang.y"
+#line 2938 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd3D);
     }
-#line 10383 "MachineIndependent/glslang_tab.cpp"
+#line 10378 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 422: /* type_specifier_nonarray: ISAMPLERCUBE  */
-#line 2948 "MachineIndependent/glslang.y"
+#line 2943 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, EsdCube);
     }
-#line 10393 "MachineIndependent/glslang_tab.cpp"
+#line 10388 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 423: /* type_specifier_nonarray: ISAMPLER2DARRAY  */
-#line 2953 "MachineIndependent/glslang.y"
+#line 2948 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd2D, true);
     }
-#line 10403 "MachineIndependent/glslang_tab.cpp"
+#line 10398 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 424: /* type_specifier_nonarray: USAMPLER2D  */
-#line 2958 "MachineIndependent/glslang.y"
+#line 2953 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd2D);
     }
-#line 10413 "MachineIndependent/glslang_tab.cpp"
+#line 10408 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 425: /* type_specifier_nonarray: USAMPLER3D  */
-#line 2963 "MachineIndependent/glslang.y"
+#line 2958 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd3D);
     }
-#line 10423 "MachineIndependent/glslang_tab.cpp"
+#line 10418 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 426: /* type_specifier_nonarray: USAMPLERCUBE  */
-#line 2968 "MachineIndependent/glslang.y"
+#line 2963 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, EsdCube);
     }
-#line 10433 "MachineIndependent/glslang_tab.cpp"
+#line 10428 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 427: /* type_specifier_nonarray: ISAMPLER1DARRAY  */
-#line 2973 "MachineIndependent/glslang.y"
+#line 2968 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd1D, true);
     }
-#line 10443 "MachineIndependent/glslang_tab.cpp"
+#line 10438 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 428: /* type_specifier_nonarray: ISAMPLERCUBEARRAY  */
-#line 2978 "MachineIndependent/glslang.y"
+#line 2973 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, EsdCube, true);
     }
-#line 10453 "MachineIndependent/glslang_tab.cpp"
+#line 10448 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 429: /* type_specifier_nonarray: USAMPLER1D  */
-#line 2983 "MachineIndependent/glslang.y"
+#line 2978 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd1D);
     }
-#line 10463 "MachineIndependent/glslang_tab.cpp"
+#line 10458 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 430: /* type_specifier_nonarray: USAMPLER1DARRAY  */
-#line 2988 "MachineIndependent/glslang.y"
+#line 2983 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd1D, true);
     }
-#line 10473 "MachineIndependent/glslang_tab.cpp"
+#line 10468 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 431: /* type_specifier_nonarray: USAMPLERCUBEARRAY  */
-#line 2993 "MachineIndependent/glslang.y"
+#line 2988 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, EsdCube, true);
     }
-#line 10483 "MachineIndependent/glslang_tab.cpp"
+#line 10478 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 432: /* type_specifier_nonarray: TEXTURECUBEARRAY  */
-#line 2998 "MachineIndependent/glslang.y"
+#line 2993 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, EsdCube, true);
     }
-#line 10493 "MachineIndependent/glslang_tab.cpp"
+#line 10488 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 433: /* type_specifier_nonarray: ITEXTURECUBEARRAY  */
-#line 3003 "MachineIndependent/glslang.y"
+#line 2998 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, EsdCube, true);
     }
-#line 10503 "MachineIndependent/glslang_tab.cpp"
+#line 10498 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 434: /* type_specifier_nonarray: UTEXTURECUBEARRAY  */
-#line 3008 "MachineIndependent/glslang.y"
+#line 3003 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, EsdCube, true);
     }
-#line 10513 "MachineIndependent/glslang_tab.cpp"
+#line 10508 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 435: /* type_specifier_nonarray: USAMPLER2DARRAY  */
-#line 3013 "MachineIndependent/glslang.y"
+#line 3008 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd2D, true);
     }
-#line 10523 "MachineIndependent/glslang_tab.cpp"
+#line 10518 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 436: /* type_specifier_nonarray: TEXTURE2D  */
-#line 3018 "MachineIndependent/glslang.y"
+#line 3013 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd2D);
     }
-#line 10533 "MachineIndependent/glslang_tab.cpp"
+#line 10528 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 437: /* type_specifier_nonarray: TEXTURE3D  */
-#line 3023 "MachineIndependent/glslang.y"
+#line 3018 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd3D);
     }
-#line 10543 "MachineIndependent/glslang_tab.cpp"
+#line 10538 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 438: /* type_specifier_nonarray: TEXTURE2DARRAY  */
-#line 3028 "MachineIndependent/glslang.y"
+#line 3023 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd2D, true);
     }
-#line 10553 "MachineIndependent/glslang_tab.cpp"
+#line 10548 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 439: /* type_specifier_nonarray: TEXTURECUBE  */
-#line 3033 "MachineIndependent/glslang.y"
+#line 3028 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, EsdCube);
     }
-#line 10563 "MachineIndependent/glslang_tab.cpp"
+#line 10558 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 440: /* type_specifier_nonarray: ITEXTURE2D  */
-#line 3038 "MachineIndependent/glslang.y"
+#line 3033 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd2D);
     }
-#line 10573 "MachineIndependent/glslang_tab.cpp"
+#line 10568 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 441: /* type_specifier_nonarray: ITEXTURE3D  */
-#line 3043 "MachineIndependent/glslang.y"
+#line 3038 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd3D);
     }
-#line 10583 "MachineIndependent/glslang_tab.cpp"
+#line 10578 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 442: /* type_specifier_nonarray: ITEXTURECUBE  */
-#line 3048 "MachineIndependent/glslang.y"
+#line 3043 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, EsdCube);
     }
-#line 10593 "MachineIndependent/glslang_tab.cpp"
+#line 10588 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 443: /* type_specifier_nonarray: ITEXTURE2DARRAY  */
-#line 3053 "MachineIndependent/glslang.y"
+#line 3048 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd2D, true);
     }
-#line 10603 "MachineIndependent/glslang_tab.cpp"
+#line 10598 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 444: /* type_specifier_nonarray: UTEXTURE2D  */
-#line 3058 "MachineIndependent/glslang.y"
+#line 3053 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd2D);
     }
-#line 10613 "MachineIndependent/glslang_tab.cpp"
+#line 10608 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 445: /* type_specifier_nonarray: UTEXTURE3D  */
-#line 3063 "MachineIndependent/glslang.y"
+#line 3058 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd3D);
     }
-#line 10623 "MachineIndependent/glslang_tab.cpp"
+#line 10618 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 446: /* type_specifier_nonarray: UTEXTURECUBE  */
-#line 3068 "MachineIndependent/glslang.y"
+#line 3063 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, EsdCube);
     }
-#line 10633 "MachineIndependent/glslang_tab.cpp"
+#line 10628 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 447: /* type_specifier_nonarray: UTEXTURE2DARRAY  */
-#line 3073 "MachineIndependent/glslang.y"
+#line 3068 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd2D, true);
     }
-#line 10643 "MachineIndependent/glslang_tab.cpp"
+#line 10638 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 448: /* type_specifier_nonarray: SAMPLER  */
-#line 3078 "MachineIndependent/glslang.y"
+#line 3073 "MachineIndependent/glslang.y"
               {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setPureSampler(false);
     }
-#line 10653 "MachineIndependent/glslang_tab.cpp"
+#line 10648 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 449: /* type_specifier_nonarray: SAMPLERSHADOW  */
-#line 3083 "MachineIndependent/glslang.y"
+#line 3078 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setPureSampler(true);
     }
-#line 10663 "MachineIndependent/glslang_tab.cpp"
+#line 10658 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 450: /* type_specifier_nonarray: SAMPLER2DRECT  */
-#line 3088 "MachineIndependent/glslang.y"
+#line 3083 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdRect);
     }
-#line 10673 "MachineIndependent/glslang_tab.cpp"
+#line 10668 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 451: /* type_specifier_nonarray: SAMPLER2DRECTSHADOW  */
-#line 3093 "MachineIndependent/glslang.y"
+#line 3088 "MachineIndependent/glslang.y"
                           {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdRect, false, true);
     }
-#line 10683 "MachineIndependent/glslang_tab.cpp"
+#line 10678 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 452: /* type_specifier_nonarray: F16SAMPLER2DRECT  */
-#line 3098 "MachineIndependent/glslang.y"
+#line 3093 "MachineIndependent/glslang.y"
                        {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdRect);
     }
-#line 10694 "MachineIndependent/glslang_tab.cpp"
+#line 10689 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 453: /* type_specifier_nonarray: F16SAMPLER2DRECTSHADOW  */
-#line 3104 "MachineIndependent/glslang.y"
+#line 3099 "MachineIndependent/glslang.y"
                              {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdRect, false, true);
     }
-#line 10705 "MachineIndependent/glslang_tab.cpp"
+#line 10700 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 454: /* type_specifier_nonarray: ISAMPLER2DRECT  */
-#line 3110 "MachineIndependent/glslang.y"
+#line 3105 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, EsdRect);
     }
-#line 10715 "MachineIndependent/glslang_tab.cpp"
+#line 10710 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 455: /* type_specifier_nonarray: USAMPLER2DRECT  */
-#line 3115 "MachineIndependent/glslang.y"
+#line 3110 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, EsdRect);
     }
-#line 10725 "MachineIndependent/glslang_tab.cpp"
+#line 10720 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 456: /* type_specifier_nonarray: SAMPLERBUFFER  */
-#line 3120 "MachineIndependent/glslang.y"
+#line 3115 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, EsdBuffer);
     }
-#line 10735 "MachineIndependent/glslang_tab.cpp"
+#line 10730 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 457: /* type_specifier_nonarray: F16SAMPLERBUFFER  */
-#line 3125 "MachineIndependent/glslang.y"
+#line 3120 "MachineIndependent/glslang.y"
                        {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, EsdBuffer);
     }
-#line 10746 "MachineIndependent/glslang_tab.cpp"
+#line 10741 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 458: /* type_specifier_nonarray: ISAMPLERBUFFER  */
-#line 3131 "MachineIndependent/glslang.y"
+#line 3126 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, EsdBuffer);
     }
-#line 10756 "MachineIndependent/glslang_tab.cpp"
+#line 10751 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 459: /* type_specifier_nonarray: USAMPLERBUFFER  */
-#line 3136 "MachineIndependent/glslang.y"
+#line 3131 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, EsdBuffer);
     }
-#line 10766 "MachineIndependent/glslang_tab.cpp"
+#line 10761 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 460: /* type_specifier_nonarray: SAMPLER2DMS  */
-#line 3141 "MachineIndependent/glslang.y"
+#line 3136 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D, false, false, true);
     }
-#line 10776 "MachineIndependent/glslang_tab.cpp"
+#line 10771 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 461: /* type_specifier_nonarray: F16SAMPLER2DMS  */
-#line 3146 "MachineIndependent/glslang.y"
+#line 3141 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D, false, false, true);
     }
-#line 10787 "MachineIndependent/glslang_tab.cpp"
+#line 10782 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 462: /* type_specifier_nonarray: ISAMPLER2DMS  */
-#line 3152 "MachineIndependent/glslang.y"
+#line 3147 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd2D, false, false, true);
     }
-#line 10797 "MachineIndependent/glslang_tab.cpp"
+#line 10792 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 463: /* type_specifier_nonarray: USAMPLER2DMS  */
-#line 3157 "MachineIndependent/glslang.y"
+#line 3152 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd2D, false, false, true);
     }
-#line 10807 "MachineIndependent/glslang_tab.cpp"
+#line 10802 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 464: /* type_specifier_nonarray: SAMPLER2DMSARRAY  */
-#line 3162 "MachineIndependent/glslang.y"
+#line 3157 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D, true, false, true);
     }
-#line 10817 "MachineIndependent/glslang_tab.cpp"
+#line 10812 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 465: /* type_specifier_nonarray: F16SAMPLER2DMSARRAY  */
-#line 3167 "MachineIndependent/glslang.y"
+#line 3162 "MachineIndependent/glslang.y"
                           {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float sampler", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat16, Esd2D, true, false, true);
     }
-#line 10828 "MachineIndependent/glslang_tab.cpp"
+#line 10823 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 466: /* type_specifier_nonarray: ISAMPLER2DMSARRAY  */
-#line 3173 "MachineIndependent/glslang.y"
+#line 3168 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtInt, Esd2D, true, false, true);
     }
-#line 10838 "MachineIndependent/glslang_tab.cpp"
+#line 10833 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 467: /* type_specifier_nonarray: USAMPLER2DMSARRAY  */
-#line 3178 "MachineIndependent/glslang.y"
+#line 3173 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtUint, Esd2D, true, false, true);
     }
-#line 10848 "MachineIndependent/glslang_tab.cpp"
+#line 10843 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 468: /* type_specifier_nonarray: TEXTURE1D  */
-#line 3183 "MachineIndependent/glslang.y"
+#line 3178 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd1D);
     }
-#line 10858 "MachineIndependent/glslang_tab.cpp"
+#line 10853 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 469: /* type_specifier_nonarray: F16TEXTURE1D  */
-#line 3188 "MachineIndependent/glslang.y"
+#line 3183 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd1D);
     }
-#line 10869 "MachineIndependent/glslang_tab.cpp"
+#line 10864 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 470: /* type_specifier_nonarray: F16TEXTURE2D  */
-#line 3194 "MachineIndependent/glslang.y"
+#line 3189 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd2D);
     }
-#line 10880 "MachineIndependent/glslang_tab.cpp"
+#line 10875 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 471: /* type_specifier_nonarray: F16TEXTURE3D  */
-#line 3200 "MachineIndependent/glslang.y"
+#line 3195 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd3D);
     }
-#line 10891 "MachineIndependent/glslang_tab.cpp"
+#line 10886 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 472: /* type_specifier_nonarray: F16TEXTURECUBE  */
-#line 3206 "MachineIndependent/glslang.y"
+#line 3201 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, EsdCube);
     }
-#line 10902 "MachineIndependent/glslang_tab.cpp"
+#line 10897 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 473: /* type_specifier_nonarray: TEXTURE1DARRAY  */
-#line 3212 "MachineIndependent/glslang.y"
+#line 3207 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd1D, true);
     }
-#line 10912 "MachineIndependent/glslang_tab.cpp"
+#line 10907 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 474: /* type_specifier_nonarray: F16TEXTURE1DARRAY  */
-#line 3217 "MachineIndependent/glslang.y"
+#line 3212 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd1D, true);
     }
-#line 10923 "MachineIndependent/glslang_tab.cpp"
+#line 10918 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 475: /* type_specifier_nonarray: F16TEXTURE2DARRAY  */
-#line 3223 "MachineIndependent/glslang.y"
+#line 3218 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd2D, true);
     }
-#line 10934 "MachineIndependent/glslang_tab.cpp"
+#line 10929 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 476: /* type_specifier_nonarray: F16TEXTURECUBEARRAY  */
-#line 3229 "MachineIndependent/glslang.y"
+#line 3224 "MachineIndependent/glslang.y"
                           {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, EsdCube, true);
     }
-#line 10945 "MachineIndependent/glslang_tab.cpp"
+#line 10940 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 477: /* type_specifier_nonarray: ITEXTURE1D  */
-#line 3235 "MachineIndependent/glslang.y"
+#line 3230 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd1D);
     }
-#line 10955 "MachineIndependent/glslang_tab.cpp"
+#line 10950 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 478: /* type_specifier_nonarray: ITEXTURE1DARRAY  */
-#line 3240 "MachineIndependent/glslang.y"
+#line 3235 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd1D, true);
     }
-#line 10965 "MachineIndependent/glslang_tab.cpp"
+#line 10960 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 479: /* type_specifier_nonarray: UTEXTURE1D  */
-#line 3245 "MachineIndependent/glslang.y"
+#line 3240 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd1D);
     }
-#line 10975 "MachineIndependent/glslang_tab.cpp"
+#line 10970 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 480: /* type_specifier_nonarray: UTEXTURE1DARRAY  */
-#line 3250 "MachineIndependent/glslang.y"
+#line 3245 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd1D, true);
     }
-#line 10985 "MachineIndependent/glslang_tab.cpp"
+#line 10980 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 481: /* type_specifier_nonarray: TEXTURE2DRECT  */
-#line 3255 "MachineIndependent/glslang.y"
+#line 3250 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, EsdRect);
     }
-#line 10995 "MachineIndependent/glslang_tab.cpp"
+#line 10990 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 482: /* type_specifier_nonarray: F16TEXTURE2DRECT  */
-#line 3260 "MachineIndependent/glslang.y"
+#line 3255 "MachineIndependent/glslang.y"
                        {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, EsdRect);
     }
-#line 11006 "MachineIndependent/glslang_tab.cpp"
+#line 11001 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 483: /* type_specifier_nonarray: ITEXTURE2DRECT  */
-#line 3266 "MachineIndependent/glslang.y"
+#line 3261 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, EsdRect);
     }
-#line 11016 "MachineIndependent/glslang_tab.cpp"
+#line 11011 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 484: /* type_specifier_nonarray: UTEXTURE2DRECT  */
-#line 3271 "MachineIndependent/glslang.y"
+#line 3266 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, EsdRect);
     }
-#line 11026 "MachineIndependent/glslang_tab.cpp"
+#line 11021 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 485: /* type_specifier_nonarray: TEXTUREBUFFER  */
-#line 3276 "MachineIndependent/glslang.y"
+#line 3271 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, EsdBuffer);
     }
-#line 11036 "MachineIndependent/glslang_tab.cpp"
+#line 11031 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 486: /* type_specifier_nonarray: F16TEXTUREBUFFER  */
-#line 3281 "MachineIndependent/glslang.y"
+#line 3276 "MachineIndependent/glslang.y"
                        {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, EsdBuffer);
     }
-#line 11047 "MachineIndependent/glslang_tab.cpp"
+#line 11042 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 487: /* type_specifier_nonarray: ITEXTUREBUFFER  */
-#line 3287 "MachineIndependent/glslang.y"
+#line 3282 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, EsdBuffer);
     }
-#line 11057 "MachineIndependent/glslang_tab.cpp"
+#line 11052 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 488: /* type_specifier_nonarray: UTEXTUREBUFFER  */
-#line 3292 "MachineIndependent/glslang.y"
+#line 3287 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, EsdBuffer);
     }
-#line 11067 "MachineIndependent/glslang_tab.cpp"
+#line 11062 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 489: /* type_specifier_nonarray: TEXTURE2DMS  */
-#line 3297 "MachineIndependent/glslang.y"
+#line 3292 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd2D, false, false, true);
     }
-#line 11077 "MachineIndependent/glslang_tab.cpp"
+#line 11072 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 490: /* type_specifier_nonarray: F16TEXTURE2DMS  */
-#line 3302 "MachineIndependent/glslang.y"
+#line 3297 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd2D, false, false, true);
     }
-#line 11088 "MachineIndependent/glslang_tab.cpp"
+#line 11083 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 491: /* type_specifier_nonarray: ITEXTURE2DMS  */
-#line 3308 "MachineIndependent/glslang.y"
+#line 3303 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd2D, false, false, true);
     }
-#line 11098 "MachineIndependent/glslang_tab.cpp"
+#line 11093 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 492: /* type_specifier_nonarray: UTEXTURE2DMS  */
-#line 3313 "MachineIndependent/glslang.y"
+#line 3308 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd2D, false, false, true);
     }
-#line 11108 "MachineIndependent/glslang_tab.cpp"
+#line 11103 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 493: /* type_specifier_nonarray: TEXTURE2DMSARRAY  */
-#line 3318 "MachineIndependent/glslang.y"
+#line 3313 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat, Esd2D, true, false, true);
     }
-#line 11118 "MachineIndependent/glslang_tab.cpp"
+#line 11113 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 494: /* type_specifier_nonarray: F16TEXTURE2DMSARRAY  */
-#line 3323 "MachineIndependent/glslang.y"
+#line 3318 "MachineIndependent/glslang.y"
                           {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float texture", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtFloat16, Esd2D, true, false, true);
     }
-#line 11129 "MachineIndependent/glslang_tab.cpp"
+#line 11124 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 495: /* type_specifier_nonarray: ITEXTURE2DMSARRAY  */
-#line 3329 "MachineIndependent/glslang.y"
+#line 3324 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtInt, Esd2D, true, false, true);
     }
-#line 11139 "MachineIndependent/glslang_tab.cpp"
+#line 11134 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 496: /* type_specifier_nonarray: UTEXTURE2DMSARRAY  */
-#line 3334 "MachineIndependent/glslang.y"
+#line 3329 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setTexture(EbtUint, Esd2D, true, false, true);
     }
-#line 11149 "MachineIndependent/glslang_tab.cpp"
+#line 11144 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 497: /* type_specifier_nonarray: IMAGE1D  */
-#line 3339 "MachineIndependent/glslang.y"
+#line 3334 "MachineIndependent/glslang.y"
               {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd1D);
     }
-#line 11159 "MachineIndependent/glslang_tab.cpp"
+#line 11154 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 498: /* type_specifier_nonarray: F16IMAGE1D  */
-#line 3344 "MachineIndependent/glslang.y"
+#line 3339 "MachineIndependent/glslang.y"
                  {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd1D);
     }
-#line 11170 "MachineIndependent/glslang_tab.cpp"
+#line 11165 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 499: /* type_specifier_nonarray: IIMAGE1D  */
-#line 3350 "MachineIndependent/glslang.y"
+#line 3345 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd1D);
     }
-#line 11180 "MachineIndependent/glslang_tab.cpp"
+#line 11175 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 500: /* type_specifier_nonarray: UIMAGE1D  */
-#line 3355 "MachineIndependent/glslang.y"
+#line 3350 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd1D);
     }
-#line 11190 "MachineIndependent/glslang_tab.cpp"
+#line 11185 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 501: /* type_specifier_nonarray: IMAGE2D  */
-#line 3360 "MachineIndependent/glslang.y"
+#line 3355 "MachineIndependent/glslang.y"
               {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd2D);
     }
-#line 11200 "MachineIndependent/glslang_tab.cpp"
+#line 11195 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 502: /* type_specifier_nonarray: F16IMAGE2D  */
-#line 3365 "MachineIndependent/glslang.y"
+#line 3360 "MachineIndependent/glslang.y"
                  {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd2D);
     }
-#line 11211 "MachineIndependent/glslang_tab.cpp"
+#line 11206 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 503: /* type_specifier_nonarray: IIMAGE2D  */
-#line 3371 "MachineIndependent/glslang.y"
+#line 3366 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd2D);
     }
-#line 11221 "MachineIndependent/glslang_tab.cpp"
+#line 11216 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 504: /* type_specifier_nonarray: UIMAGE2D  */
-#line 3376 "MachineIndependent/glslang.y"
+#line 3371 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd2D);
     }
-#line 11231 "MachineIndependent/glslang_tab.cpp"
+#line 11226 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 505: /* type_specifier_nonarray: IMAGE3D  */
-#line 3381 "MachineIndependent/glslang.y"
+#line 3376 "MachineIndependent/glslang.y"
               {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd3D);
     }
-#line 11241 "MachineIndependent/glslang_tab.cpp"
+#line 11236 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 506: /* type_specifier_nonarray: F16IMAGE3D  */
-#line 3386 "MachineIndependent/glslang.y"
+#line 3381 "MachineIndependent/glslang.y"
                  {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd3D);
     }
-#line 11252 "MachineIndependent/glslang_tab.cpp"
+#line 11247 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 507: /* type_specifier_nonarray: IIMAGE3D  */
-#line 3392 "MachineIndependent/glslang.y"
+#line 3387 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd3D);
     }
-#line 11262 "MachineIndependent/glslang_tab.cpp"
+#line 11257 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 508: /* type_specifier_nonarray: UIMAGE3D  */
-#line 3397 "MachineIndependent/glslang.y"
+#line 3392 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd3D);
     }
-#line 11272 "MachineIndependent/glslang_tab.cpp"
+#line 11267 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 509: /* type_specifier_nonarray: IMAGE2DRECT  */
-#line 3402 "MachineIndependent/glslang.y"
+#line 3397 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, EsdRect);
     }
-#line 11282 "MachineIndependent/glslang_tab.cpp"
+#line 11277 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 510: /* type_specifier_nonarray: F16IMAGE2DRECT  */
-#line 3407 "MachineIndependent/glslang.y"
+#line 3402 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, EsdRect);
     }
-#line 11293 "MachineIndependent/glslang_tab.cpp"
+#line 11288 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 511: /* type_specifier_nonarray: IIMAGE2DRECT  */
-#line 3413 "MachineIndependent/glslang.y"
+#line 3408 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, EsdRect);
     }
-#line 11303 "MachineIndependent/glslang_tab.cpp"
+#line 11298 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 512: /* type_specifier_nonarray: UIMAGE2DRECT  */
-#line 3418 "MachineIndependent/glslang.y"
+#line 3413 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, EsdRect);
     }
-#line 11313 "MachineIndependent/glslang_tab.cpp"
+#line 11308 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 513: /* type_specifier_nonarray: IMAGECUBE  */
-#line 3423 "MachineIndependent/glslang.y"
+#line 3418 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, EsdCube);
     }
-#line 11323 "MachineIndependent/glslang_tab.cpp"
+#line 11318 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 514: /* type_specifier_nonarray: F16IMAGECUBE  */
-#line 3428 "MachineIndependent/glslang.y"
+#line 3423 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, EsdCube);
     }
-#line 11334 "MachineIndependent/glslang_tab.cpp"
+#line 11329 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 515: /* type_specifier_nonarray: IIMAGECUBE  */
-#line 3434 "MachineIndependent/glslang.y"
+#line 3429 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, EsdCube);
     }
-#line 11344 "MachineIndependent/glslang_tab.cpp"
+#line 11339 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 516: /* type_specifier_nonarray: UIMAGECUBE  */
-#line 3439 "MachineIndependent/glslang.y"
+#line 3434 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, EsdCube);
     }
-#line 11354 "MachineIndependent/glslang_tab.cpp"
+#line 11349 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 517: /* type_specifier_nonarray: IMAGEBUFFER  */
-#line 3444 "MachineIndependent/glslang.y"
+#line 3439 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, EsdBuffer);
     }
-#line 11364 "MachineIndependent/glslang_tab.cpp"
+#line 11359 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 518: /* type_specifier_nonarray: F16IMAGEBUFFER  */
-#line 3449 "MachineIndependent/glslang.y"
+#line 3444 "MachineIndependent/glslang.y"
                      {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, EsdBuffer);
     }
-#line 11375 "MachineIndependent/glslang_tab.cpp"
+#line 11370 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 519: /* type_specifier_nonarray: IIMAGEBUFFER  */
-#line 3455 "MachineIndependent/glslang.y"
+#line 3450 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, EsdBuffer);
     }
-#line 11385 "MachineIndependent/glslang_tab.cpp"
+#line 11380 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 520: /* type_specifier_nonarray: UIMAGEBUFFER  */
-#line 3460 "MachineIndependent/glslang.y"
+#line 3455 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, EsdBuffer);
     }
-#line 11395 "MachineIndependent/glslang_tab.cpp"
+#line 11390 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 521: /* type_specifier_nonarray: IMAGE1DARRAY  */
-#line 3465 "MachineIndependent/glslang.y"
+#line 3460 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd1D, true);
     }
-#line 11405 "MachineIndependent/glslang_tab.cpp"
+#line 11400 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 522: /* type_specifier_nonarray: F16IMAGE1DARRAY  */
-#line 3470 "MachineIndependent/glslang.y"
+#line 3465 "MachineIndependent/glslang.y"
                       {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd1D, true);
     }
-#line 11416 "MachineIndependent/glslang_tab.cpp"
+#line 11411 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 523: /* type_specifier_nonarray: IIMAGE1DARRAY  */
-#line 3476 "MachineIndependent/glslang.y"
+#line 3471 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd1D, true);
     }
-#line 11426 "MachineIndependent/glslang_tab.cpp"
+#line 11421 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 524: /* type_specifier_nonarray: UIMAGE1DARRAY  */
-#line 3481 "MachineIndependent/glslang.y"
+#line 3476 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd1D, true);
     }
-#line 11436 "MachineIndependent/glslang_tab.cpp"
+#line 11431 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 525: /* type_specifier_nonarray: IMAGE2DARRAY  */
-#line 3486 "MachineIndependent/glslang.y"
+#line 3481 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd2D, true);
     }
-#line 11446 "MachineIndependent/glslang_tab.cpp"
+#line 11441 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 526: /* type_specifier_nonarray: F16IMAGE2DARRAY  */
-#line 3491 "MachineIndependent/glslang.y"
+#line 3486 "MachineIndependent/glslang.y"
                       {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd2D, true);
     }
-#line 11457 "MachineIndependent/glslang_tab.cpp"
+#line 11452 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 527: /* type_specifier_nonarray: IIMAGE2DARRAY  */
-#line 3497 "MachineIndependent/glslang.y"
+#line 3492 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd2D, true);
     }
-#line 11467 "MachineIndependent/glslang_tab.cpp"
+#line 11462 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 528: /* type_specifier_nonarray: UIMAGE2DARRAY  */
-#line 3502 "MachineIndependent/glslang.y"
+#line 3497 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd2D, true);
     }
-#line 11477 "MachineIndependent/glslang_tab.cpp"
+#line 11472 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 529: /* type_specifier_nonarray: IMAGECUBEARRAY  */
-#line 3507 "MachineIndependent/glslang.y"
+#line 3502 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, EsdCube, true);
     }
-#line 11487 "MachineIndependent/glslang_tab.cpp"
+#line 11482 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 530: /* type_specifier_nonarray: F16IMAGECUBEARRAY  */
-#line 3512 "MachineIndependent/glslang.y"
+#line 3507 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, EsdCube, true);
     }
-#line 11498 "MachineIndependent/glslang_tab.cpp"
+#line 11493 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 531: /* type_specifier_nonarray: IIMAGECUBEARRAY  */
-#line 3518 "MachineIndependent/glslang.y"
+#line 3513 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, EsdCube, true);
     }
-#line 11508 "MachineIndependent/glslang_tab.cpp"
+#line 11503 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 532: /* type_specifier_nonarray: UIMAGECUBEARRAY  */
-#line 3523 "MachineIndependent/glslang.y"
+#line 3518 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, EsdCube, true);
     }
-#line 11518 "MachineIndependent/glslang_tab.cpp"
+#line 11513 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 533: /* type_specifier_nonarray: IMAGE2DMS  */
-#line 3528 "MachineIndependent/glslang.y"
+#line 3523 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd2D, false, false, true);
     }
-#line 11528 "MachineIndependent/glslang_tab.cpp"
+#line 11523 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 534: /* type_specifier_nonarray: F16IMAGE2DMS  */
-#line 3533 "MachineIndependent/glslang.y"
+#line 3528 "MachineIndependent/glslang.y"
                    {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd2D, false, false, true);
     }
-#line 11539 "MachineIndependent/glslang_tab.cpp"
+#line 11534 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 535: /* type_specifier_nonarray: IIMAGE2DMS  */
-#line 3539 "MachineIndependent/glslang.y"
+#line 3534 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd2D, false, false, true);
     }
-#line 11549 "MachineIndependent/glslang_tab.cpp"
+#line 11544 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 536: /* type_specifier_nonarray: UIMAGE2DMS  */
-#line 3544 "MachineIndependent/glslang.y"
+#line 3539 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd2D, false, false, true);
     }
-#line 11559 "MachineIndependent/glslang_tab.cpp"
+#line 11554 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 537: /* type_specifier_nonarray: IMAGE2DMSARRAY  */
-#line 3549 "MachineIndependent/glslang.y"
+#line 3544 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat, Esd2D, true, false, true);
     }
-#line 11569 "MachineIndependent/glslang_tab.cpp"
+#line 11564 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 538: /* type_specifier_nonarray: F16IMAGE2DMSARRAY  */
-#line 3554 "MachineIndependent/glslang.y"
+#line 3549 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float image", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtFloat16, Esd2D, true, false, true);
     }
-#line 11580 "MachineIndependent/glslang_tab.cpp"
+#line 11575 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 539: /* type_specifier_nonarray: IIMAGE2DMSARRAY  */
-#line 3560 "MachineIndependent/glslang.y"
+#line 3555 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt, Esd2D, true, false, true);
     }
-#line 11590 "MachineIndependent/glslang_tab.cpp"
+#line 11585 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 540: /* type_specifier_nonarray: UIMAGE2DMSARRAY  */
-#line 3565 "MachineIndependent/glslang.y"
+#line 3560 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint, Esd2D, true, false, true);
     }
-#line 11600 "MachineIndependent/glslang_tab.cpp"
+#line 11595 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 541: /* type_specifier_nonarray: I64IMAGE1D  */
-#line 3570 "MachineIndependent/glslang.y"
+#line 3565 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd1D);
     }
-#line 11610 "MachineIndependent/glslang_tab.cpp"
+#line 11605 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 542: /* type_specifier_nonarray: U64IMAGE1D  */
-#line 3575 "MachineIndependent/glslang.y"
+#line 3570 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd1D);
     }
-#line 11620 "MachineIndependent/glslang_tab.cpp"
+#line 11615 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 543: /* type_specifier_nonarray: I64IMAGE2D  */
-#line 3580 "MachineIndependent/glslang.y"
+#line 3575 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd2D);
     }
-#line 11630 "MachineIndependent/glslang_tab.cpp"
+#line 11625 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 544: /* type_specifier_nonarray: U64IMAGE2D  */
-#line 3585 "MachineIndependent/glslang.y"
+#line 3580 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd2D);
     }
-#line 11640 "MachineIndependent/glslang_tab.cpp"
+#line 11635 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 545: /* type_specifier_nonarray: I64IMAGE3D  */
-#line 3590 "MachineIndependent/glslang.y"
+#line 3585 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd3D);
     }
-#line 11650 "MachineIndependent/glslang_tab.cpp"
+#line 11645 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 546: /* type_specifier_nonarray: U64IMAGE3D  */
-#line 3595 "MachineIndependent/glslang.y"
+#line 3590 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd3D);
     }
-#line 11660 "MachineIndependent/glslang_tab.cpp"
+#line 11655 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 547: /* type_specifier_nonarray: I64IMAGE2DRECT  */
-#line 3600 "MachineIndependent/glslang.y"
+#line 3595 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, EsdRect);
     }
-#line 11670 "MachineIndependent/glslang_tab.cpp"
+#line 11665 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 548: /* type_specifier_nonarray: U64IMAGE2DRECT  */
-#line 3605 "MachineIndependent/glslang.y"
+#line 3600 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, EsdRect);
     }
-#line 11680 "MachineIndependent/glslang_tab.cpp"
+#line 11675 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 549: /* type_specifier_nonarray: I64IMAGECUBE  */
-#line 3610 "MachineIndependent/glslang.y"
+#line 3605 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, EsdCube);
     }
-#line 11690 "MachineIndependent/glslang_tab.cpp"
+#line 11685 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 550: /* type_specifier_nonarray: U64IMAGECUBE  */
-#line 3615 "MachineIndependent/glslang.y"
+#line 3610 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, EsdCube);
     }
-#line 11700 "MachineIndependent/glslang_tab.cpp"
+#line 11695 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 551: /* type_specifier_nonarray: I64IMAGEBUFFER  */
-#line 3620 "MachineIndependent/glslang.y"
+#line 3615 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, EsdBuffer);
     }
-#line 11710 "MachineIndependent/glslang_tab.cpp"
+#line 11705 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 552: /* type_specifier_nonarray: U64IMAGEBUFFER  */
-#line 3625 "MachineIndependent/glslang.y"
+#line 3620 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, EsdBuffer);
     }
-#line 11720 "MachineIndependent/glslang_tab.cpp"
+#line 11715 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 553: /* type_specifier_nonarray: I64IMAGE1DARRAY  */
-#line 3630 "MachineIndependent/glslang.y"
+#line 3625 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd1D, true);
     }
-#line 11730 "MachineIndependent/glslang_tab.cpp"
+#line 11725 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 554: /* type_specifier_nonarray: U64IMAGE1DARRAY  */
-#line 3635 "MachineIndependent/glslang.y"
+#line 3630 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd1D, true);
     }
-#line 11740 "MachineIndependent/glslang_tab.cpp"
+#line 11735 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 555: /* type_specifier_nonarray: I64IMAGE2DARRAY  */
-#line 3640 "MachineIndependent/glslang.y"
+#line 3635 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd2D, true);
     }
-#line 11750 "MachineIndependent/glslang_tab.cpp"
+#line 11745 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 556: /* type_specifier_nonarray: U64IMAGE2DARRAY  */
-#line 3645 "MachineIndependent/glslang.y"
+#line 3640 "MachineIndependent/glslang.y"
                       {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd2D, true);
     }
-#line 11760 "MachineIndependent/glslang_tab.cpp"
+#line 11755 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 557: /* type_specifier_nonarray: I64IMAGECUBEARRAY  */
-#line 3650 "MachineIndependent/glslang.y"
+#line 3645 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, EsdCube, true);
     }
-#line 11770 "MachineIndependent/glslang_tab.cpp"
+#line 11765 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 558: /* type_specifier_nonarray: U64IMAGECUBEARRAY  */
-#line 3655 "MachineIndependent/glslang.y"
+#line 3650 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, EsdCube, true);
     }
-#line 11780 "MachineIndependent/glslang_tab.cpp"
+#line 11775 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 559: /* type_specifier_nonarray: I64IMAGE2DMS  */
-#line 3660 "MachineIndependent/glslang.y"
+#line 3655 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd2D, false, false, true);
     }
-#line 11790 "MachineIndependent/glslang_tab.cpp"
+#line 11785 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 560: /* type_specifier_nonarray: U64IMAGE2DMS  */
-#line 3665 "MachineIndependent/glslang.y"
+#line 3660 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd2D, false, false, true);
     }
-#line 11800 "MachineIndependent/glslang_tab.cpp"
+#line 11795 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 561: /* type_specifier_nonarray: I64IMAGE2DMSARRAY  */
-#line 3670 "MachineIndependent/glslang.y"
+#line 3665 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtInt64, Esd2D, true, false, true);
     }
-#line 11810 "MachineIndependent/glslang_tab.cpp"
+#line 11805 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 562: /* type_specifier_nonarray: U64IMAGE2DMSARRAY  */
-#line 3675 "MachineIndependent/glslang.y"
+#line 3670 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setImage(EbtUint64, Esd2D, true, false, true);
     }
-#line 11820 "MachineIndependent/glslang_tab.cpp"
+#line 11815 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 563: /* type_specifier_nonarray: SAMPLEREXTERNALOES  */
-#line 3680 "MachineIndependent/glslang.y"
+#line 3675 "MachineIndependent/glslang.y"
                          {  // GL_OES_EGL_image_external
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D);
         (yyval.interm.type).sampler.external = true;
     }
-#line 11831 "MachineIndependent/glslang_tab.cpp"
+#line 11826 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 564: /* type_specifier_nonarray: SAMPLEREXTERNAL2DY2YEXT  */
-#line 3686 "MachineIndependent/glslang.y"
+#line 3681 "MachineIndependent/glslang.y"
                               { // GL_EXT_YUV_target
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.set(EbtFloat, Esd2D);
         (yyval.interm.type).sampler.yuv = true;
     }
-#line 11842 "MachineIndependent/glslang_tab.cpp"
+#line 11837 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 565: /* type_specifier_nonarray: ATTACHMENTEXT  */
-#line 3692 "MachineIndependent/glslang.y"
+#line 3687 "MachineIndependent/glslang.y"
                     {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "attachmentEXT input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setAttachmentEXT(EbtFloat);
     }
-#line 11853 "MachineIndependent/glslang_tab.cpp"
+#line 11848 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 566: /* type_specifier_nonarray: IATTACHMENTEXT  */
-#line 3698 "MachineIndependent/glslang.y"
+#line 3693 "MachineIndependent/glslang.y"
                      {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "attachmentEXT input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setAttachmentEXT(EbtInt);
     }
-#line 11864 "MachineIndependent/glslang_tab.cpp"
+#line 11859 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 567: /* type_specifier_nonarray: UATTACHMENTEXT  */
-#line 3704 "MachineIndependent/glslang.y"
+#line 3699 "MachineIndependent/glslang.y"
                      {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "attachmentEXT input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setAttachmentEXT(EbtUint);
     }
-#line 11875 "MachineIndependent/glslang_tab.cpp"
+#line 11870 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 568: /* type_specifier_nonarray: SUBPASSINPUT  */
-#line 3710 "MachineIndependent/glslang.y"
+#line 3705 "MachineIndependent/glslang.y"
                    {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtFloat);
     }
-#line 11886 "MachineIndependent/glslang_tab.cpp"
+#line 11881 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 569: /* type_specifier_nonarray: SUBPASSINPUTMS  */
-#line 3716 "MachineIndependent/glslang.y"
+#line 3711 "MachineIndependent/glslang.y"
                      {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtFloat, true);
     }
-#line 11897 "MachineIndependent/glslang_tab.cpp"
+#line 11892 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 570: /* type_specifier_nonarray: F16SUBPASSINPUT  */
-#line 3722 "MachineIndependent/glslang.y"
+#line 3717 "MachineIndependent/glslang.y"
                       {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float subpass input", parseContext.symbolTable.atBuiltInLevel());
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
@@ -11905,11 +11900,11 @@ yyreduce:
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtFloat16);
     }
-#line 11909 "MachineIndependent/glslang_tab.cpp"
+#line 11904 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 571: /* type_specifier_nonarray: F16SUBPASSINPUTMS  */
-#line 3729 "MachineIndependent/glslang.y"
+#line 3724 "MachineIndependent/glslang.y"
                         {
         parseContext.float16OpaqueCheck((yyvsp[0].lex).loc, "half float subpass input", parseContext.symbolTable.atBuiltInLevel());
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
@@ -11917,55 +11912,55 @@ yyreduce:
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtFloat16, true);
     }
-#line 11921 "MachineIndependent/glslang_tab.cpp"
+#line 11916 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 572: /* type_specifier_nonarray: ISUBPASSINPUT  */
-#line 3736 "MachineIndependent/glslang.y"
+#line 3731 "MachineIndependent/glslang.y"
                     {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtInt);
     }
-#line 11932 "MachineIndependent/glslang_tab.cpp"
+#line 11927 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 573: /* type_specifier_nonarray: ISUBPASSINPUTMS  */
-#line 3742 "MachineIndependent/glslang.y"
+#line 3737 "MachineIndependent/glslang.y"
                       {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtInt, true);
     }
-#line 11943 "MachineIndependent/glslang_tab.cpp"
+#line 11938 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 574: /* type_specifier_nonarray: USUBPASSINPUT  */
-#line 3748 "MachineIndependent/glslang.y"
+#line 3743 "MachineIndependent/glslang.y"
                     {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtUint);
     }
-#line 11954 "MachineIndependent/glslang_tab.cpp"
+#line 11949 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 575: /* type_specifier_nonarray: USUBPASSINPUTMS  */
-#line 3754 "MachineIndependent/glslang.y"
+#line 3749 "MachineIndependent/glslang.y"
                       {
         parseContext.requireStage((yyvsp[0].lex).loc, EShLangFragment, "subpass input");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtSampler;
         (yyval.interm.type).sampler.setSubpass(EbtUint, true);
     }
-#line 11965 "MachineIndependent/glslang_tab.cpp"
+#line 11960 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 576: /* type_specifier_nonarray: FCOOPMATNV  */
-#line 3760 "MachineIndependent/glslang.y"
+#line 3755 "MachineIndependent/glslang.y"
                  {
         parseContext.fcoopmatCheckNV((yyvsp[0].lex).loc, "fcoopmatNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
@@ -11973,11 +11968,11 @@ yyreduce:
         (yyval.interm.type).coopmatNV = true;
         (yyval.interm.type).coopmatKHR = false;
     }
-#line 11977 "MachineIndependent/glslang_tab.cpp"
+#line 11972 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 577: /* type_specifier_nonarray: ICOOPMATNV  */
-#line 3767 "MachineIndependent/glslang.y"
+#line 3762 "MachineIndependent/glslang.y"
                  {
         parseContext.intcoopmatCheckNV((yyvsp[0].lex).loc, "icoopmatNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
@@ -11985,11 +11980,11 @@ yyreduce:
         (yyval.interm.type).coopmatNV = true;
         (yyval.interm.type).coopmatKHR = false;
     }
-#line 11989 "MachineIndependent/glslang_tab.cpp"
+#line 11984 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 578: /* type_specifier_nonarray: UCOOPMATNV  */
-#line 3774 "MachineIndependent/glslang.y"
+#line 3769 "MachineIndependent/glslang.y"
                  {
         parseContext.intcoopmatCheckNV((yyvsp[0].lex).loc, "ucoopmatNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
@@ -11997,11 +11992,11 @@ yyreduce:
         (yyval.interm.type).coopmatNV = true;
         (yyval.interm.type).coopmatKHR = false;
     }
-#line 12001 "MachineIndependent/glslang_tab.cpp"
+#line 11996 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 579: /* type_specifier_nonarray: COOPMAT  */
-#line 3781 "MachineIndependent/glslang.y"
+#line 3776 "MachineIndependent/glslang.y"
               {
         parseContext.coopmatCheck((yyvsp[0].lex).loc, "coopmat", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
@@ -12009,110 +12004,110 @@ yyreduce:
         (yyval.interm.type).coopmatNV = false;
         (yyval.interm.type).coopmatKHR = true;
     }
-#line 12013 "MachineIndependent/glslang_tab.cpp"
+#line 12008 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 580: /* type_specifier_nonarray: TENSORLAYOUTNV  */
-#line 3788 "MachineIndependent/glslang.y"
+#line 3783 "MachineIndependent/glslang.y"
                      {
         parseContext.tensorLayoutViewCheck((yyvsp[0].lex).loc, "tensorLayoutNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtTensorLayoutNV;
     }
-#line 12023 "MachineIndependent/glslang_tab.cpp"
+#line 12018 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 581: /* type_specifier_nonarray: TENSORVIEWNV  */
-#line 3793 "MachineIndependent/glslang.y"
+#line 3788 "MachineIndependent/glslang.y"
                    {
         parseContext.tensorLayoutViewCheck((yyvsp[0].lex).loc, "tensorViewNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtTensorViewNV;
     }
-#line 12033 "MachineIndependent/glslang_tab.cpp"
+#line 12028 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 582: /* type_specifier_nonarray: FUNCTION  */
-#line 3798 "MachineIndependent/glslang.y"
+#line 3793 "MachineIndependent/glslang.y"
                {
         (yyval.interm.type).init((yyvsp[0].lex).loc);
         (yyval.interm.type).basicType = EbtFunction;
     }
-#line 12042 "MachineIndependent/glslang_tab.cpp"
+#line 12037 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 583: /* type_specifier_nonarray: COOPVECNV  */
-#line 3802 "MachineIndependent/glslang.y"
+#line 3797 "MachineIndependent/glslang.y"
                 {
         parseContext.coopvecCheck((yyvsp[0].lex).loc, "coopvecNV", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtCoopvecNV;
         (yyval.interm.type).coopvecNV = true;
     }
-#line 12053 "MachineIndependent/glslang_tab.cpp"
+#line 12048 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 584: /* type_specifier_nonarray: TENSORARM  */
-#line 3808 "MachineIndependent/glslang.y"
+#line 3803 "MachineIndependent/glslang.y"
                 {
         parseContext.tensorCheckARM((yyvsp[0].lex).loc, "tensorARM", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).tensorRankARM = 1; // placeholder value
         (yyval.interm.type).basicType = EbtTensorARM;
     }
-#line 12064 "MachineIndependent/glslang_tab.cpp"
+#line 12059 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 585: /* type_specifier_nonarray: VECTOR  */
-#line 3814 "MachineIndependent/glslang.y"
+#line 3809 "MachineIndependent/glslang.y"
              {
         parseContext.longVectorCheck((yyvsp[0].lex).loc, "vector", parseContext.symbolTable.atBuiltInLevel());
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).basicType = EbtLongVector;
         (yyval.interm.type).longVector = true;
     }
-#line 12075 "MachineIndependent/glslang_tab.cpp"
+#line 12070 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 586: /* type_specifier_nonarray: spirv_type_specifier  */
-#line 3820 "MachineIndependent/glslang.y"
+#line 3815 "MachineIndependent/glslang.y"
                            {
         parseContext.requireExtensions((yyvsp[0].interm.type).loc, 1, &E_GL_EXT_spirv_intrinsics, "SPIR-V type specifier");
         (yyval.interm.type) = (yyvsp[0].interm.type);
     }
-#line 12084 "MachineIndependent/glslang_tab.cpp"
+#line 12079 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 587: /* type_specifier_nonarray: HITOBJECTNV  */
-#line 3824 "MachineIndependent/glslang.y"
+#line 3819 "MachineIndependent/glslang.y"
                   {
        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
        (yyval.interm.type).basicType = EbtHitObjectNV;
     }
-#line 12093 "MachineIndependent/glslang_tab.cpp"
+#line 12088 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 588: /* type_specifier_nonarray: HITOBJECTEXT  */
-#line 3828 "MachineIndependent/glslang.y"
+#line 3823 "MachineIndependent/glslang.y"
                    {
        (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
        (yyval.interm.type).basicType = EbtHitObjectEXT;
     }
-#line 12102 "MachineIndependent/glslang_tab.cpp"
+#line 12097 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 589: /* type_specifier_nonarray: struct_specifier  */
-#line 3832 "MachineIndependent/glslang.y"
+#line 3827 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.type) = (yyvsp[0].interm.type);
         (yyval.interm.type).qualifier.storage = parseContext.symbolTable.atGlobalLevel() ? EvqGlobal : EvqTemporary;
         parseContext.structTypeCheck((yyval.interm.type).loc, (yyval.interm.type));
     }
-#line 12112 "MachineIndependent/glslang_tab.cpp"
+#line 12107 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 590: /* type_specifier_nonarray: TYPE_NAME  */
-#line 3837 "MachineIndependent/glslang.y"
+#line 3832 "MachineIndependent/glslang.y"
                 {
         //
         // This is for user defined type names.  The lexical phase looked up the
@@ -12128,47 +12123,47 @@ yyreduce:
         } else
             parseContext.error((yyvsp[0].lex).loc, "expected type name", (yyvsp[0].lex).string->c_str(), "");
     }
-#line 12132 "MachineIndependent/glslang_tab.cpp"
+#line 12127 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 591: /* precision_qualifier: HIGH_PRECISION  */
-#line 3855 "MachineIndependent/glslang.y"
+#line 3850 "MachineIndependent/glslang.y"
                      {
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 130, 0, "highp precision qualifier");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         parseContext.handlePrecisionQualifier((yyvsp[0].lex).loc, (yyval.interm.type).qualifier, EpqHigh);
     }
-#line 12142 "MachineIndependent/glslang_tab.cpp"
+#line 12137 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 592: /* precision_qualifier: MEDIUM_PRECISION  */
-#line 3860 "MachineIndependent/glslang.y"
+#line 3855 "MachineIndependent/glslang.y"
                        {
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 130, 0, "mediump precision qualifier");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         parseContext.handlePrecisionQualifier((yyvsp[0].lex).loc, (yyval.interm.type).qualifier, EpqMedium);
     }
-#line 12152 "MachineIndependent/glslang_tab.cpp"
+#line 12147 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 593: /* precision_qualifier: LOW_PRECISION  */
-#line 3865 "MachineIndependent/glslang.y"
+#line 3860 "MachineIndependent/glslang.y"
                     {
         parseContext.profileRequires((yyvsp[0].lex).loc, ENoProfile, 130, 0, "lowp precision qualifier");
         (yyval.interm.type).init((yyvsp[0].lex).loc, parseContext.symbolTable.atGlobalLevel());
         parseContext.handlePrecisionQualifier((yyvsp[0].lex).loc, (yyval.interm.type).qualifier, EpqLow);
     }
-#line 12162 "MachineIndependent/glslang_tab.cpp"
+#line 12157 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 594: /* $@3: %empty  */
-#line 3873 "MachineIndependent/glslang.y"
+#line 3868 "MachineIndependent/glslang.y"
                                    { parseContext.nestedStructCheck((yyvsp[-2].lex).loc); }
-#line 12168 "MachineIndependent/glslang_tab.cpp"
+#line 12163 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 595: /* struct_specifier: STRUCT IDENTIFIER LEFT_BRACE $@3 struct_declaration_list RIGHT_BRACE  */
-#line 3873 "MachineIndependent/glslang.y"
+#line 3868 "MachineIndependent/glslang.y"
                                                                                                                    {
         TType* structure = new TType((yyvsp[-1].interm.typeList), *(yyvsp[-4].lex).string);
         parseContext.structArrayCheck((yyvsp[-4].lex).loc, *structure);
@@ -12185,17 +12180,17 @@ yyreduce:
         (yyval.interm.type).userDef = structure;
         --parseContext.structNestingLevel;
     }
-#line 12189 "MachineIndependent/glslang_tab.cpp"
+#line 12184 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 596: /* $@4: %empty  */
-#line 3889 "MachineIndependent/glslang.y"
+#line 3884 "MachineIndependent/glslang.y"
                         { parseContext.nestedStructCheck((yyvsp[-1].lex).loc); }
-#line 12195 "MachineIndependent/glslang_tab.cpp"
+#line 12190 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 597: /* struct_specifier: STRUCT LEFT_BRACE $@4 struct_declaration_list RIGHT_BRACE  */
-#line 3889 "MachineIndependent/glslang.y"
+#line 3884 "MachineIndependent/glslang.y"
                                                                                                         {
         TType* structure = new TType((yyvsp[-1].interm.typeList), TString(""));
         (yyval.interm.type).init((yyvsp[-4].lex).loc);
@@ -12203,19 +12198,19 @@ yyreduce:
         (yyval.interm.type).userDef = structure;
         --parseContext.structNestingLevel;
     }
-#line 12207 "MachineIndependent/glslang_tab.cpp"
+#line 12202 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 598: /* struct_declaration_list: struct_declaration  */
-#line 3899 "MachineIndependent/glslang.y"
+#line 3894 "MachineIndependent/glslang.y"
                          {
         (yyval.interm.typeList) = (yyvsp[0].interm.typeList);
     }
-#line 12215 "MachineIndependent/glslang_tab.cpp"
+#line 12210 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 599: /* struct_declaration_list: struct_declaration_list struct_declaration  */
-#line 3902 "MachineIndependent/glslang.y"
+#line 3897 "MachineIndependent/glslang.y"
                                                  {
         (yyval.interm.typeList) = (yyvsp[-1].interm.typeList);
         for (unsigned int i = 0; i < (yyvsp[0].interm.typeList)->size(); ++i) {
@@ -12226,19 +12221,19 @@ yyreduce:
             (yyval.interm.typeList)->push_back((*(yyvsp[0].interm.typeList))[i]);
         }
     }
-#line 12230 "MachineIndependent/glslang_tab.cpp"
+#line 12225 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 600: /* struct_declaration: struct_declaration_no_inline_block  */
-#line 3915 "MachineIndependent/glslang.y"
+#line 3910 "MachineIndependent/glslang.y"
                                          {
         (yyval.interm.typeList) = (yyvsp[0].interm.typeList);
     }
-#line 12238 "MachineIndependent/glslang_tab.cpp"
+#line 12233 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 601: /* struct_declaration: block_heap_inner_structure struct_declarator_list SEMICOLON  */
-#line 3918 "MachineIndependent/glslang.y"
+#line 3913 "MachineIndependent/glslang.y"
                                                                   {
         (yyval.interm.typeList) = (yyvsp[-1].interm.typeList);
         parseContext.voidErrorCheck((yyvsp[-2].interm.type).loc, (*(yyvsp[-1].interm.typeList))[0].type->getFieldName(), (yyvsp[-2].interm.type).basicType);
@@ -12253,17 +12248,17 @@ yyreduce:
             (*(yyval.interm.typeList))[i].type->shallowCopy(type);
         }
     }
-#line 12257 "MachineIndependent/glslang_tab.cpp"
+#line 12252 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 602: /* $@5: %empty  */
-#line 3935 "MachineIndependent/glslang.y"
+#line 3930 "MachineIndependent/glslang.y"
                                 { parseContext.nestedBlockCheck((yyvsp[-1].interm.type).loc, true); }
-#line 12263 "MachineIndependent/glslang_tab.cpp"
+#line 12258 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 603: /* block_heap_inner_structure: type_qualifier LEFT_BRACE $@5 struct_declaration_no_inline_block_list RIGHT_BRACE  */
-#line 3935 "MachineIndependent/glslang.y"
+#line 3930 "MachineIndependent/glslang.y"
                                                                                                                                      {
         --parseContext.blockNestingLevel;
         parseContext.globalQualifierFixCheck((yyvsp[-4].interm.type).loc, (yyvsp[-4].interm.type).qualifier);
@@ -12277,19 +12272,19 @@ yyreduce:
         (yyval.interm.type).userDef = referenceType;
         (yyval.interm.type).qualifier.layoutDescriptorHeap = true;
     }
-#line 12281 "MachineIndependent/glslang_tab.cpp"
+#line 12276 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 604: /* struct_declaration_no_inline_block_list: struct_declaration_no_inline_block  */
-#line 3951 "MachineIndependent/glslang.y"
+#line 3946 "MachineIndependent/glslang.y"
                                          {
         (yyval.interm.typeList) = (yyvsp[0].interm.typeList);
     }
-#line 12289 "MachineIndependent/glslang_tab.cpp"
+#line 12284 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 605: /* struct_declaration_no_inline_block_list: struct_declaration_no_inline_block_list struct_declaration_no_inline_block  */
-#line 3954 "MachineIndependent/glslang.y"
+#line 3949 "MachineIndependent/glslang.y"
                                                                                  {
         (yyval.interm.typeList) = (yyvsp[-1].interm.typeList);
         for (unsigned int i = 0; i < (yyvsp[0].interm.typeList)->size(); ++i) {
@@ -12300,11 +12295,11 @@ yyreduce:
             (yyval.interm.typeList)->push_back((*(yyvsp[0].interm.typeList))[i]);
         }
     }
-#line 12304 "MachineIndependent/glslang_tab.cpp"
+#line 12299 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 606: /* struct_declaration_no_inline_block: type_specifier struct_declarator_list SEMICOLON  */
-#line 3967 "MachineIndependent/glslang.y"
+#line 3962 "MachineIndependent/glslang.y"
                                                       {
         if ((yyvsp[-2].interm.type).arraySizes) {
             parseContext.profileRequires((yyvsp[-2].interm.type).loc, ENoProfile, 120, E_GL_3DL_array_objects, "arrayed type");
@@ -12327,11 +12322,11 @@ yyreduce:
             (*(yyval.interm.typeList))[i].type->shallowCopy(type);
         }
     }
-#line 12331 "MachineIndependent/glslang_tab.cpp"
+#line 12326 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 607: /* struct_declaration_no_inline_block: type_qualifier type_specifier struct_declarator_list SEMICOLON  */
-#line 3989 "MachineIndependent/glslang.y"
+#line 3984 "MachineIndependent/glslang.y"
                                                                      {
         if ((yyvsp[-2].interm.type).arraySizes) {
             parseContext.profileRequires((yyvsp[-2].interm.type).loc, ENoProfile, 120, E_GL_3DL_array_objects, "arrayed type");
@@ -12356,38 +12351,38 @@ yyreduce:
             (*(yyval.interm.typeList))[i].type->shallowCopy(type);
         }
     }
-#line 12360 "MachineIndependent/glslang_tab.cpp"
+#line 12355 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 608: /* struct_declarator_list: struct_declarator  */
-#line 4016 "MachineIndependent/glslang.y"
+#line 4011 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.typeList) = new TTypeList;
         (yyval.interm.typeList)->push_back((yyvsp[0].interm.typeLine));
     }
-#line 12369 "MachineIndependent/glslang_tab.cpp"
+#line 12364 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 609: /* struct_declarator_list: struct_declarator_list COMMA struct_declarator  */
-#line 4020 "MachineIndependent/glslang.y"
+#line 4015 "MachineIndependent/glslang.y"
                                                      {
         (yyval.interm.typeList)->push_back((yyvsp[0].interm.typeLine));
     }
-#line 12377 "MachineIndependent/glslang_tab.cpp"
+#line 12372 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 610: /* struct_declarator: IDENTIFIER  */
-#line 4026 "MachineIndependent/glslang.y"
+#line 4021 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.typeLine).type = new TType(EbtVoid);
         (yyval.interm.typeLine).loc = (yyvsp[0].lex).loc;
         (yyval.interm.typeLine).type->setFieldName(*(yyvsp[0].lex).string);
     }
-#line 12387 "MachineIndependent/glslang_tab.cpp"
+#line 12382 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 611: /* struct_declarator: IDENTIFIER array_specifier  */
-#line 4031 "MachineIndependent/glslang.y"
+#line 4026 "MachineIndependent/glslang.y"
                                  {
         parseContext.arrayOfArrayVersionCheck((yyvsp[-1].lex).loc, (yyvsp[0].interm).arraySizes);
 
@@ -12396,168 +12391,168 @@ yyreduce:
         (yyval.interm.typeLine).type->setFieldName(*(yyvsp[-1].lex).string);
         (yyval.interm.typeLine).type->transferArraySizes((yyvsp[0].interm).arraySizes);
     }
-#line 12400 "MachineIndependent/glslang_tab.cpp"
+#line 12395 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 612: /* initializer: assignment_expression  */
-#line 4042 "MachineIndependent/glslang.y"
+#line 4037 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.intermTypedNode) = (yyvsp[0].interm.intermTypedNode);
     }
-#line 12408 "MachineIndependent/glslang_tab.cpp"
+#line 12403 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 613: /* initializer: LEFT_BRACE initializer_list RIGHT_BRACE  */
-#line 4045 "MachineIndependent/glslang.y"
+#line 4040 "MachineIndependent/glslang.y"
                                               {
         const char* initFeature = "{ } style initializers";
         parseContext.requireProfile((yyvsp[-2].lex).loc, ~EEsProfile, initFeature);
         parseContext.profileRequires((yyvsp[-2].lex).loc, ~EEsProfile, 420, E_GL_ARB_shading_language_420pack, initFeature);
         (yyval.interm.intermTypedNode) = (yyvsp[-1].interm.intermTypedNode);
     }
-#line 12419 "MachineIndependent/glslang_tab.cpp"
+#line 12414 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 614: /* initializer: LEFT_BRACE initializer_list COMMA RIGHT_BRACE  */
-#line 4051 "MachineIndependent/glslang.y"
+#line 4046 "MachineIndependent/glslang.y"
                                                     {
         const char* initFeature = "{ } style initializers";
         parseContext.requireProfile((yyvsp[-3].lex).loc, ~EEsProfile, initFeature);
         parseContext.profileRequires((yyvsp[-3].lex).loc, ~EEsProfile, 420, E_GL_ARB_shading_language_420pack, initFeature);
         (yyval.interm.intermTypedNode) = (yyvsp[-2].interm.intermTypedNode);
     }
-#line 12430 "MachineIndependent/glslang_tab.cpp"
+#line 12425 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 615: /* initializer: LEFT_BRACE RIGHT_BRACE  */
-#line 4057 "MachineIndependent/glslang.y"
+#line 4052 "MachineIndependent/glslang.y"
                              {
         const char* initFeature = "empty { } initializer";
         parseContext.profileRequires((yyvsp[-1].lex).loc, EEsProfile, 0, E_GL_EXT_null_initializer, initFeature);
         parseContext.profileRequires((yyvsp[-1].lex).loc, ~EEsProfile, 0, E_GL_EXT_null_initializer, initFeature);
         (yyval.interm.intermTypedNode) = parseContext.intermediate.makeAggregate((yyvsp[-1].lex).loc);
     }
-#line 12441 "MachineIndependent/glslang_tab.cpp"
+#line 12436 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 616: /* initializer_list: initializer  */
-#line 4066 "MachineIndependent/glslang.y"
+#line 4061 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermTypedNode) = parseContext.intermediate.growAggregate(0, (yyvsp[0].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode)->getLoc());
     }
-#line 12449 "MachineIndependent/glslang_tab.cpp"
+#line 12444 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 617: /* initializer_list: initializer_list COMMA initializer  */
-#line 4069 "MachineIndependent/glslang.y"
+#line 4064 "MachineIndependent/glslang.y"
                                          {
         (yyval.interm.intermTypedNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.intermTypedNode));
     }
-#line 12457 "MachineIndependent/glslang_tab.cpp"
+#line 12452 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 618: /* declaration_statement: declaration  */
-#line 4075 "MachineIndependent/glslang.y"
+#line 4070 "MachineIndependent/glslang.y"
                   { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12463 "MachineIndependent/glslang_tab.cpp"
+#line 12458 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 619: /* statement: compound_statement  */
-#line 4079 "MachineIndependent/glslang.y"
+#line 4074 "MachineIndependent/glslang.y"
                           { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12469 "MachineIndependent/glslang_tab.cpp"
+#line 12464 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 620: /* statement: simple_statement  */
-#line 4080 "MachineIndependent/glslang.y"
+#line 4075 "MachineIndependent/glslang.y"
                           { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12475 "MachineIndependent/glslang_tab.cpp"
+#line 12470 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 621: /* simple_statement: declaration_statement  */
-#line 4086 "MachineIndependent/glslang.y"
+#line 4081 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12481 "MachineIndependent/glslang_tab.cpp"
+#line 12476 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 622: /* simple_statement: expression_statement  */
-#line 4087 "MachineIndependent/glslang.y"
+#line 4082 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12487 "MachineIndependent/glslang_tab.cpp"
+#line 12482 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 623: /* simple_statement: selection_statement  */
-#line 4088 "MachineIndependent/glslang.y"
+#line 4083 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12493 "MachineIndependent/glslang_tab.cpp"
+#line 12488 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 624: /* simple_statement: switch_statement  */
-#line 4089 "MachineIndependent/glslang.y"
+#line 4084 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12499 "MachineIndependent/glslang_tab.cpp"
+#line 12494 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 625: /* simple_statement: case_label  */
-#line 4090 "MachineIndependent/glslang.y"
+#line 4085 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12505 "MachineIndependent/glslang_tab.cpp"
+#line 12500 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 626: /* simple_statement: iteration_statement  */
-#line 4091 "MachineIndependent/glslang.y"
+#line 4086 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12511 "MachineIndependent/glslang_tab.cpp"
+#line 12506 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 627: /* simple_statement: jump_statement  */
-#line 4092 "MachineIndependent/glslang.y"
+#line 4087 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12517 "MachineIndependent/glslang_tab.cpp"
+#line 12512 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 628: /* simple_statement: demote_statement  */
-#line 4093 "MachineIndependent/glslang.y"
+#line 4088 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12523 "MachineIndependent/glslang_tab.cpp"
+#line 12518 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 629: /* demote_statement: DEMOTE SEMICOLON  */
-#line 4097 "MachineIndependent/glslang.y"
+#line 4092 "MachineIndependent/glslang.y"
                        {
         parseContext.requireStage((yyvsp[-1].lex).loc, EShLangFragment, "demote");
         parseContext.requireExtensions((yyvsp[-1].lex).loc, 1, &E_GL_EXT_demote_to_helper_invocation, "demote");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpDemote, (yyvsp[-1].lex).loc);
     }
-#line 12533 "MachineIndependent/glslang_tab.cpp"
+#line 12528 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 630: /* compound_statement: LEFT_BRACE RIGHT_BRACE  */
-#line 4105 "MachineIndependent/glslang.y"
+#line 4100 "MachineIndependent/glslang.y"
                              { (yyval.interm.intermNode) = 0; }
-#line 12539 "MachineIndependent/glslang_tab.cpp"
+#line 12534 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 631: /* $@6: %empty  */
-#line 4106 "MachineIndependent/glslang.y"
+#line 4101 "MachineIndependent/glslang.y"
                  {
         parseContext.symbolTable.push();
         ++parseContext.statementNestingLevel;
     }
-#line 12548 "MachineIndependent/glslang_tab.cpp"
+#line 12543 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 632: /* $@7: %empty  */
-#line 4110 "MachineIndependent/glslang.y"
+#line 4105 "MachineIndependent/glslang.y"
                      {
         parseContext.symbolTable.pop(&parseContext.defaultPrecision[0]);
         --parseContext.statementNestingLevel;
     }
-#line 12557 "MachineIndependent/glslang_tab.cpp"
+#line 12552 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 633: /* compound_statement: LEFT_BRACE $@6 statement_list $@7 RIGHT_BRACE  */
-#line 4114 "MachineIndependent/glslang.y"
+#line 4109 "MachineIndependent/glslang.y"
                   {
         if ((yyvsp[-2].interm.intermNode) && (yyvsp[-2].interm.intermNode)->getAsAggregate()) {
             (yyvsp[-2].interm.intermNode)->getAsAggregate()->setOperator(parseContext.intermediate.getDebugInfo() ? EOpScope : EOpSequence);
@@ -12565,69 +12560,69 @@ yyreduce:
         }
         (yyval.interm.intermNode) = (yyvsp[-2].interm.intermNode);
     }
-#line 12569 "MachineIndependent/glslang_tab.cpp"
+#line 12564 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 634: /* statement_no_new_scope: compound_statement_no_new_scope  */
-#line 4124 "MachineIndependent/glslang.y"
+#line 4119 "MachineIndependent/glslang.y"
                                       { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12575 "MachineIndependent/glslang_tab.cpp"
+#line 12570 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 635: /* statement_no_new_scope: simple_statement  */
-#line 4125 "MachineIndependent/glslang.y"
+#line 4120 "MachineIndependent/glslang.y"
                                       { (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode); }
-#line 12581 "MachineIndependent/glslang_tab.cpp"
+#line 12576 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 636: /* $@8: %empty  */
-#line 4129 "MachineIndependent/glslang.y"
+#line 4124 "MachineIndependent/glslang.y"
       {
         ++parseContext.controlFlowNestingLevel;
     }
-#line 12589 "MachineIndependent/glslang_tab.cpp"
+#line 12584 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 637: /* statement_scoped: $@8 compound_statement  */
-#line 4132 "MachineIndependent/glslang.y"
+#line 4127 "MachineIndependent/glslang.y"
                           {
         --parseContext.controlFlowNestingLevel;
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12598 "MachineIndependent/glslang_tab.cpp"
+#line 12593 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 638: /* $@9: %empty  */
-#line 4136 "MachineIndependent/glslang.y"
+#line 4131 "MachineIndependent/glslang.y"
       {
         parseContext.symbolTable.push();
         ++parseContext.statementNestingLevel;
         ++parseContext.controlFlowNestingLevel;
     }
-#line 12608 "MachineIndependent/glslang_tab.cpp"
+#line 12603 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 639: /* statement_scoped: $@9 simple_statement  */
-#line 4141 "MachineIndependent/glslang.y"
+#line 4136 "MachineIndependent/glslang.y"
                        {
         parseContext.symbolTable.pop(&parseContext.defaultPrecision[0]);
         --parseContext.statementNestingLevel;
         --parseContext.controlFlowNestingLevel;
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12619 "MachineIndependent/glslang_tab.cpp"
+#line 12614 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 640: /* compound_statement_no_new_scope: LEFT_BRACE RIGHT_BRACE  */
-#line 4150 "MachineIndependent/glslang.y"
+#line 4145 "MachineIndependent/glslang.y"
                              {
         (yyval.interm.intermNode) = 0;
     }
-#line 12627 "MachineIndependent/glslang_tab.cpp"
+#line 12622 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 641: /* compound_statement_no_new_scope: LEFT_BRACE statement_list RIGHT_BRACE  */
-#line 4153 "MachineIndependent/glslang.y"
+#line 4148 "MachineIndependent/glslang.y"
                                             {
         if ((yyvsp[-1].interm.intermNode) && (yyvsp[-1].interm.intermNode)->getAsAggregate()) {
             (yyvsp[-1].interm.intermNode)->getAsAggregate()->setOperator(EOpSequence);
@@ -12635,11 +12630,11 @@ yyreduce:
         }
         (yyval.interm.intermNode) = (yyvsp[-1].interm.intermNode);
     }
-#line 12639 "MachineIndependent/glslang_tab.cpp"
+#line 12634 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 642: /* statement_list: statement  */
-#line 4163 "MachineIndependent/glslang.y"
+#line 4158 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[0].interm.intermNode));
         if ((yyvsp[0].interm.intermNode) && (yyvsp[0].interm.intermNode)->getAsBranchNode() && ((yyvsp[0].interm.intermNode)->getAsBranchNode()->getFlowOp() == EOpCase ||
@@ -12648,11 +12643,11 @@ yyreduce:
             (yyval.interm.intermNode) = 0;  // start a fresh subsequence for what's after this case
         }
     }
-#line 12652 "MachineIndependent/glslang_tab.cpp"
+#line 12647 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 643: /* statement_list: statement_list statement  */
-#line 4171 "MachineIndependent/glslang.y"
+#line 4166 "MachineIndependent/glslang.y"
                                {
         if ((yyvsp[0].interm.intermNode) && (yyvsp[0].interm.intermNode)->getAsBranchNode() && ((yyvsp[0].interm.intermNode)->getAsBranchNode()->getFlowOp() == EOpCase ||
                                             (yyvsp[0].interm.intermNode)->getAsBranchNode()->getFlowOp() == EOpDefault)) {
@@ -12661,106 +12656,106 @@ yyreduce:
         } else
             (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-1].interm.intermNode), (yyvsp[0].interm.intermNode));
     }
-#line 12665 "MachineIndependent/glslang_tab.cpp"
+#line 12660 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 644: /* expression_statement: SEMICOLON  */
-#line 4182 "MachineIndependent/glslang.y"
+#line 4177 "MachineIndependent/glslang.y"
                  { (yyval.interm.intermNode) = 0; }
-#line 12671 "MachineIndependent/glslang_tab.cpp"
+#line 12666 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 645: /* expression_statement: expression SEMICOLON  */
-#line 4183 "MachineIndependent/glslang.y"
+#line 4178 "MachineIndependent/glslang.y"
                             { (yyval.interm.intermNode) = static_cast<TIntermNode*>((yyvsp[-1].interm.intermTypedNode)); }
-#line 12677 "MachineIndependent/glslang_tab.cpp"
+#line 12672 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 646: /* selection_statement: selection_statement_nonattributed  */
-#line 4187 "MachineIndependent/glslang.y"
+#line 4182 "MachineIndependent/glslang.y"
                                         {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12685 "MachineIndependent/glslang_tab.cpp"
+#line 12680 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 647: /* selection_statement: attribute selection_statement_nonattributed  */
-#line 4190 "MachineIndependent/glslang.y"
+#line 4185 "MachineIndependent/glslang.y"
                                                   {
         parseContext.requireExtensions((yyvsp[0].interm.intermNode)->getLoc(), 1, &E_GL_EXT_control_flow_attributes, "attribute");
         parseContext.handleSelectionAttributes(*(yyvsp[-1].interm.attributes), (yyvsp[0].interm.intermNode));
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12695 "MachineIndependent/glslang_tab.cpp"
+#line 12690 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 648: /* selection_statement_nonattributed: IF LEFT_PAREN expression RIGHT_PAREN selection_rest_statement  */
-#line 4197 "MachineIndependent/glslang.y"
+#line 4192 "MachineIndependent/glslang.y"
                                                                     {
         parseContext.boolCheck((yyvsp[-4].lex).loc, (yyvsp[-2].interm.intermTypedNode));
         (yyval.interm.intermNode) = parseContext.intermediate.addSelection((yyvsp[-2].interm.intermTypedNode), (yyvsp[0].interm.nodePair), (yyvsp[-4].lex).loc);
     }
-#line 12704 "MachineIndependent/glslang_tab.cpp"
+#line 12699 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 649: /* selection_rest_statement: statement_scoped ELSE statement_scoped  */
-#line 4204 "MachineIndependent/glslang.y"
+#line 4199 "MachineIndependent/glslang.y"
                                              {
         (yyval.interm.nodePair).node1 = (yyvsp[-2].interm.intermNode);
         (yyval.interm.nodePair).node2 = (yyvsp[0].interm.intermNode);
     }
-#line 12713 "MachineIndependent/glslang_tab.cpp"
+#line 12708 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 650: /* selection_rest_statement: statement_scoped  */
-#line 4208 "MachineIndependent/glslang.y"
+#line 4203 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.nodePair).node1 = (yyvsp[0].interm.intermNode);
         (yyval.interm.nodePair).node2 = 0;
     }
-#line 12722 "MachineIndependent/glslang_tab.cpp"
+#line 12717 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 651: /* condition: expression  */
-#line 4216 "MachineIndependent/glslang.y"
+#line 4211 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermTypedNode);
         parseContext.boolCheck((yyvsp[0].interm.intermTypedNode)->getLoc(), (yyvsp[0].interm.intermTypedNode));
     }
-#line 12731 "MachineIndependent/glslang_tab.cpp"
+#line 12726 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 652: /* condition: fully_specified_type IDENTIFIER EQUAL initializer  */
-#line 4220 "MachineIndependent/glslang.y"
+#line 4215 "MachineIndependent/glslang.y"
                                                         {
         parseContext.boolCheck((yyvsp[-2].lex).loc, (yyvsp[-3].interm.type));
 
         TType type((yyvsp[-3].interm.type));
         (yyval.interm.intermNode) = parseContext.declareVariable((yyvsp[-2].lex).loc, *(yyvsp[-2].lex).string, (yyvsp[-3].interm.type), 0, (yyvsp[0].interm.intermTypedNode));
     }
-#line 12742 "MachineIndependent/glslang_tab.cpp"
+#line 12737 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 653: /* switch_statement: switch_statement_nonattributed  */
-#line 4229 "MachineIndependent/glslang.y"
+#line 4224 "MachineIndependent/glslang.y"
                                      {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12750 "MachineIndependent/glslang_tab.cpp"
+#line 12745 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 654: /* switch_statement: attribute switch_statement_nonattributed  */
-#line 4232 "MachineIndependent/glslang.y"
+#line 4227 "MachineIndependent/glslang.y"
                                                {
         parseContext.requireExtensions((yyvsp[0].interm.intermNode)->getLoc(), 1, &E_GL_EXT_control_flow_attributes, "attribute");
         parseContext.handleSwitchAttributes(*(yyvsp[-1].interm.attributes), (yyvsp[0].interm.intermNode));
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12760 "MachineIndependent/glslang_tab.cpp"
+#line 12755 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 655: /* $@10: %empty  */
-#line 4239 "MachineIndependent/glslang.y"
+#line 4234 "MachineIndependent/glslang.y"
                                                {
         // start new switch sequence on the switch stack
         ++parseContext.controlFlowNestingLevel;
@@ -12769,11 +12764,11 @@ yyreduce:
         parseContext.switchLevel.push_back(parseContext.statementNestingLevel);
         parseContext.symbolTable.push();
     }
-#line 12773 "MachineIndependent/glslang_tab.cpp"
+#line 12768 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 656: /* switch_statement_nonattributed: SWITCH LEFT_PAREN expression RIGHT_PAREN $@10 LEFT_BRACE switch_statement_list RIGHT_BRACE  */
-#line 4247 "MachineIndependent/glslang.y"
+#line 4242 "MachineIndependent/glslang.y"
                                                  {
         (yyval.interm.intermNode) = parseContext.addSwitch((yyvsp[-7].lex).loc, (yyvsp[-5].interm.intermTypedNode), (yyvsp[-1].interm.intermNode) ? (yyvsp[-1].interm.intermNode)->getAsAggregate() : 0);
         delete parseContext.switchSequenceStack.back();
@@ -12783,27 +12778,27 @@ yyreduce:
         --parseContext.statementNestingLevel;
         --parseContext.controlFlowNestingLevel;
     }
-#line 12787 "MachineIndependent/glslang_tab.cpp"
+#line 12782 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 657: /* switch_statement_list: %empty  */
-#line 4259 "MachineIndependent/glslang.y"
+#line 4254 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.intermNode) = 0;
     }
-#line 12795 "MachineIndependent/glslang_tab.cpp"
+#line 12790 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 658: /* switch_statement_list: statement_list  */
-#line 4262 "MachineIndependent/glslang.y"
+#line 4257 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12803 "MachineIndependent/glslang_tab.cpp"
+#line 12798 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 659: /* case_label: CASE expression COLON  */
-#line 4268 "MachineIndependent/glslang.y"
+#line 4263 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.intermNode) = 0;
         if (parseContext.switchLevel.size() == 0)
@@ -12816,11 +12811,11 @@ yyreduce:
             (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpCase, (yyvsp[-1].interm.intermTypedNode), (yyvsp[-2].lex).loc);
         }
     }
-#line 12820 "MachineIndependent/glslang_tab.cpp"
+#line 12815 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 660: /* case_label: DEFAULT COLON  */
-#line 4280 "MachineIndependent/glslang.y"
+#line 4275 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.intermNode) = 0;
         if (parseContext.switchLevel.size() == 0)
@@ -12830,30 +12825,30 @@ yyreduce:
         else
             (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpDefault, (yyvsp[-1].lex).loc);
     }
-#line 12834 "MachineIndependent/glslang_tab.cpp"
+#line 12829 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 661: /* iteration_statement: iteration_statement_nonattributed  */
-#line 4292 "MachineIndependent/glslang.y"
+#line 4287 "MachineIndependent/glslang.y"
                                         {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12842 "MachineIndependent/glslang_tab.cpp"
+#line 12837 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 662: /* iteration_statement: attribute iteration_statement_nonattributed  */
-#line 4295 "MachineIndependent/glslang.y"
+#line 4290 "MachineIndependent/glslang.y"
                                                   {
         const char * extensions[3] = { E_GL_EXT_control_flow_attributes, E_GL_EXT_control_flow_attributes2, E_GL_QCOM_multiple_wait_queues };
         parseContext.requireExtensions((yyvsp[0].interm.intermNode)->getLoc(), 3, extensions, "attribute");
         parseContext.handleLoopAttributes(*(yyvsp[-1].interm.attributes), (yyvsp[0].interm.intermNode));
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12853 "MachineIndependent/glslang_tab.cpp"
+#line 12848 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 663: /* $@11: %empty  */
-#line 4303 "MachineIndependent/glslang.y"
+#line 4298 "MachineIndependent/glslang.y"
                        {
         if (! parseContext.limits.whileLoops)
             parseContext.error((yyvsp[-1].lex).loc, "while loops not available", "limitation", "");
@@ -12862,11 +12857,11 @@ yyreduce:
         ++parseContext.statementNestingLevel;
         ++parseContext.controlFlowNestingLevel;
     }
-#line 12866 "MachineIndependent/glslang_tab.cpp"
+#line 12861 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 664: /* iteration_statement_nonattributed: WHILE LEFT_PAREN $@11 condition RIGHT_PAREN statement_no_new_scope  */
-#line 4311 "MachineIndependent/glslang.y"
+#line 4306 "MachineIndependent/glslang.y"
                                                    {
         parseContext.symbolTable.pop(&parseContext.defaultPrecision[0]);
         (yyval.interm.intermNode) = parseContext.intermediate.addLoop((yyvsp[0].interm.intermNode), (yyvsp[-2].interm.intermNode), 0, true, (yyvsp[-5].lex).loc);
@@ -12878,22 +12873,22 @@ yyreduce:
         --parseContext.statementNestingLevel;
         --parseContext.controlFlowNestingLevel;
     }
-#line 12882 "MachineIndependent/glslang_tab.cpp"
+#line 12877 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 665: /* $@12: %empty  */
-#line 4322 "MachineIndependent/glslang.y"
+#line 4317 "MachineIndependent/glslang.y"
          {
         parseContext.symbolTable.push();
         ++parseContext.loopNestingLevel;
         ++parseContext.statementNestingLevel;
         ++parseContext.controlFlowNestingLevel;
     }
-#line 12893 "MachineIndependent/glslang_tab.cpp"
+#line 12888 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 666: /* iteration_statement_nonattributed: DO $@12 statement WHILE LEFT_PAREN expression RIGHT_PAREN SEMICOLON  */
-#line 4328 "MachineIndependent/glslang.y"
+#line 4323 "MachineIndependent/glslang.y"
                                                                   {
         if (! parseContext.limits.whileLoops)
             parseContext.error((yyvsp[-7].lex).loc, "do-while loops not available", "limitation", "");
@@ -12910,22 +12905,22 @@ yyreduce:
         --parseContext.statementNestingLevel;
         --parseContext.controlFlowNestingLevel;
     }
-#line 12914 "MachineIndependent/glslang_tab.cpp"
+#line 12909 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 667: /* $@13: %empty  */
-#line 4344 "MachineIndependent/glslang.y"
+#line 4339 "MachineIndependent/glslang.y"
                      {
         parseContext.symbolTable.push();
         ++parseContext.loopNestingLevel;
         ++parseContext.statementNestingLevel;
         ++parseContext.controlFlowNestingLevel;
     }
-#line 12925 "MachineIndependent/glslang_tab.cpp"
+#line 12920 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 668: /* iteration_statement_nonattributed: FOR LEFT_PAREN $@13 for_init_statement for_rest_statement RIGHT_PAREN statement_no_new_scope  */
-#line 4350 "MachineIndependent/glslang.y"
+#line 4345 "MachineIndependent/glslang.y"
                                                                                {
         parseContext.symbolTable.pop(&parseContext.defaultPrecision[0]);
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[-3].interm.intermNode), (yyvsp[-5].lex).loc);
@@ -12938,81 +12933,81 @@ yyreduce:
         --parseContext.statementNestingLevel;
         --parseContext.controlFlowNestingLevel;
     }
-#line 12942 "MachineIndependent/glslang_tab.cpp"
+#line 12937 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 669: /* for_init_statement: expression_statement  */
-#line 4365 "MachineIndependent/glslang.y"
+#line 4360 "MachineIndependent/glslang.y"
                            {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12950 "MachineIndependent/glslang_tab.cpp"
+#line 12945 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 670: /* for_init_statement: declaration_statement  */
-#line 4368 "MachineIndependent/glslang.y"
+#line 4363 "MachineIndependent/glslang.y"
                             {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12958 "MachineIndependent/glslang_tab.cpp"
+#line 12953 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 671: /* conditionopt: condition  */
-#line 4374 "MachineIndependent/glslang.y"
+#line 4369 "MachineIndependent/glslang.y"
                 {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 12966 "MachineIndependent/glslang_tab.cpp"
+#line 12961 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 672: /* conditionopt: %empty  */
-#line 4377 "MachineIndependent/glslang.y"
+#line 4372 "MachineIndependent/glslang.y"
                         {
         (yyval.interm.intermNode) = 0;
     }
-#line 12974 "MachineIndependent/glslang_tab.cpp"
+#line 12969 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 673: /* for_rest_statement: conditionopt SEMICOLON  */
-#line 4383 "MachineIndependent/glslang.y"
+#line 4378 "MachineIndependent/glslang.y"
                              {
         (yyval.interm.nodePair).node1 = (yyvsp[-1].interm.intermNode);
         (yyval.interm.nodePair).node2 = 0;
     }
-#line 12983 "MachineIndependent/glslang_tab.cpp"
+#line 12978 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 674: /* for_rest_statement: conditionopt SEMICOLON expression  */
-#line 4387 "MachineIndependent/glslang.y"
+#line 4382 "MachineIndependent/glslang.y"
                                          {
         (yyval.interm.nodePair).node1 = (yyvsp[-2].interm.intermNode);
         (yyval.interm.nodePair).node2 = (yyvsp[0].interm.intermTypedNode);
     }
-#line 12992 "MachineIndependent/glslang_tab.cpp"
+#line 12987 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 675: /* jump_statement: CONTINUE SEMICOLON  */
-#line 4394 "MachineIndependent/glslang.y"
+#line 4389 "MachineIndependent/glslang.y"
                          {
         if (parseContext.loopNestingLevel <= 0)
             parseContext.error((yyvsp[-1].lex).loc, "continue statement only allowed in loops", "", "");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpContinue, (yyvsp[-1].lex).loc);
     }
-#line 13002 "MachineIndependent/glslang_tab.cpp"
+#line 12997 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 676: /* jump_statement: BREAK SEMICOLON  */
-#line 4399 "MachineIndependent/glslang.y"
+#line 4394 "MachineIndependent/glslang.y"
                       {
         if (parseContext.loopNestingLevel + parseContext.switchSequenceStack.size() <= 0)
             parseContext.error((yyvsp[-1].lex).loc, "break statement only allowed in switch and loops", "", "");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpBreak, (yyvsp[-1].lex).loc);
     }
-#line 13012 "MachineIndependent/glslang_tab.cpp"
+#line 13007 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 677: /* jump_statement: RETURN SEMICOLON  */
-#line 4404 "MachineIndependent/glslang.y"
+#line 4399 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpReturn, (yyvsp[-1].lex).loc);
         if (parseContext.currentFunctionType->getBasicType() != EbtVoid)
@@ -13020,101 +13015,101 @@ yyreduce:
         if (parseContext.inMain)
             parseContext.postEntryPointReturn = true;
     }
-#line 13024 "MachineIndependent/glslang_tab.cpp"
+#line 13019 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 678: /* jump_statement: RETURN expression SEMICOLON  */
-#line 4411 "MachineIndependent/glslang.y"
+#line 4406 "MachineIndependent/glslang.y"
                                   {
         (yyval.interm.intermNode) = parseContext.handleReturnValue((yyvsp[-2].lex).loc, (yyvsp[-1].interm.intermTypedNode));
     }
-#line 13032 "MachineIndependent/glslang_tab.cpp"
+#line 13027 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 679: /* jump_statement: DISCARD SEMICOLON  */
-#line 4414 "MachineIndependent/glslang.y"
+#line 4409 "MachineIndependent/glslang.y"
                         {
         parseContext.requireStage((yyvsp[-1].lex).loc, EShLangFragment, "discard");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpKill, (yyvsp[-1].lex).loc);
     }
-#line 13041 "MachineIndependent/glslang_tab.cpp"
+#line 13036 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 680: /* jump_statement: TERMINATE_INVOCATION SEMICOLON  */
-#line 4418 "MachineIndependent/glslang.y"
+#line 4413 "MachineIndependent/glslang.y"
                                      {
         parseContext.requireStage((yyvsp[-1].lex).loc, EShLangFragment, "terminateInvocation");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpTerminateInvocation, (yyvsp[-1].lex).loc);
     }
-#line 13050 "MachineIndependent/glslang_tab.cpp"
+#line 13045 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 681: /* jump_statement: TERMINATE_RAY SEMICOLON  */
-#line 4422 "MachineIndependent/glslang.y"
+#line 4417 "MachineIndependent/glslang.y"
                               {
         parseContext.requireStage((yyvsp[-1].lex).loc, EShLangAnyHit, "terminateRayEXT");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpTerminateRayKHR, (yyvsp[-1].lex).loc);
     }
-#line 13059 "MachineIndependent/glslang_tab.cpp"
+#line 13054 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 682: /* jump_statement: IGNORE_INTERSECTION SEMICOLON  */
-#line 4426 "MachineIndependent/glslang.y"
+#line 4421 "MachineIndependent/glslang.y"
                                     {
         parseContext.requireStage((yyvsp[-1].lex).loc, EShLangAnyHit, "ignoreIntersectionEXT");
         (yyval.interm.intermNode) = parseContext.intermediate.addBranch(EOpIgnoreIntersectionKHR, (yyvsp[-1].lex).loc);
     }
-#line 13068 "MachineIndependent/glslang_tab.cpp"
+#line 13063 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 683: /* translation_unit: external_declaration  */
-#line 4435 "MachineIndependent/glslang.y"
+#line 4430 "MachineIndependent/glslang.y"
                            {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
         parseContext.intermediate.setTreeRoot((yyval.interm.intermNode));
     }
-#line 13077 "MachineIndependent/glslang_tab.cpp"
+#line 13072 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 684: /* translation_unit: translation_unit external_declaration  */
-#line 4439 "MachineIndependent/glslang.y"
+#line 4434 "MachineIndependent/glslang.y"
                                             {
         if ((yyvsp[0].interm.intermNode) != nullptr) {
             (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-1].interm.intermNode), (yyvsp[0].interm.intermNode));
             parseContext.intermediate.setTreeRoot((yyval.interm.intermNode));
         }
     }
-#line 13088 "MachineIndependent/glslang_tab.cpp"
+#line 13083 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 685: /* external_declaration: function_definition  */
-#line 4448 "MachineIndependent/glslang.y"
+#line 4443 "MachineIndependent/glslang.y"
                           {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 13096 "MachineIndependent/glslang_tab.cpp"
+#line 13091 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 686: /* external_declaration: declaration  */
-#line 4451 "MachineIndependent/glslang.y"
+#line 4446 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermNode) = (yyvsp[0].interm.intermNode);
     }
-#line 13104 "MachineIndependent/glslang_tab.cpp"
+#line 13099 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 687: /* external_declaration: SEMICOLON  */
-#line 4454 "MachineIndependent/glslang.y"
+#line 4449 "MachineIndependent/glslang.y"
                 {
         parseContext.requireProfile((yyvsp[0].lex).loc, ~EEsProfile, "extraneous semicolon");
         parseContext.profileRequires((yyvsp[0].lex).loc, ~EEsProfile, 460, nullptr, "extraneous semicolon");
         (yyval.interm.intermNode) = nullptr;
     }
-#line 13114 "MachineIndependent/glslang_tab.cpp"
+#line 13109 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 688: /* $@14: %empty  */
-#line 4462 "MachineIndependent/glslang.y"
+#line 4457 "MachineIndependent/glslang.y"
                          {
         (yyvsp[0].interm).function = parseContext.handleFunctionDeclarator((yyvsp[0].interm).loc, *(yyvsp[0].interm).function, false /* not prototype */);
         (yyvsp[0].interm).intermNode = parseContext.handleFunctionDefinition((yyvsp[0].interm).loc, *(yyvsp[0].interm).function);
@@ -13127,11 +13122,11 @@ yyreduce:
             ++parseContext.statementNestingLevel;
         }
     }
-#line 13131 "MachineIndependent/glslang_tab.cpp"
+#line 13126 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 689: /* function_definition: function_prototype $@14 compound_statement_no_new_scope  */
-#line 4474 "MachineIndependent/glslang.y"
+#line 4469 "MachineIndependent/glslang.y"
                                     {
         //   May be best done as post process phase on intermediate code
         if (parseContext.currentFunctionType->getBasicType() != EbtVoid && ! parseContext.functionReturnsValue)
@@ -13160,244 +13155,244 @@ yyreduce:
             --parseContext.statementNestingLevel;
         }
     }
-#line 13164 "MachineIndependent/glslang_tab.cpp"
+#line 13159 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 690: /* attribute: LEFT_BRACKET LEFT_BRACKET attribute_list RIGHT_BRACKET RIGHT_BRACKET  */
-#line 4505 "MachineIndependent/glslang.y"
+#line 4500 "MachineIndependent/glslang.y"
                                                                            {
         (yyval.interm.attributes) = (yyvsp[-2].interm.attributes);
     }
-#line 13172 "MachineIndependent/glslang_tab.cpp"
+#line 13167 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 691: /* attribute_list: single_attribute  */
-#line 4510 "MachineIndependent/glslang.y"
+#line 4505 "MachineIndependent/glslang.y"
                        {
         (yyval.interm.attributes) = (yyvsp[0].interm.attributes);
     }
-#line 13180 "MachineIndependent/glslang_tab.cpp"
+#line 13175 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 692: /* attribute_list: attribute_list COMMA single_attribute  */
-#line 4513 "MachineIndependent/glslang.y"
+#line 4508 "MachineIndependent/glslang.y"
                                             {
         (yyval.interm.attributes) = parseContext.mergeAttributes((yyvsp[-2].interm.attributes), (yyvsp[0].interm.attributes));
     }
-#line 13188 "MachineIndependent/glslang_tab.cpp"
+#line 13183 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 693: /* single_attribute: IDENTIFIER  */
-#line 4518 "MachineIndependent/glslang.y"
+#line 4513 "MachineIndependent/glslang.y"
                  {
         (yyval.interm.attributes) = parseContext.makeAttributes(*(yyvsp[0].lex).string);
     }
-#line 13196 "MachineIndependent/glslang_tab.cpp"
+#line 13191 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 694: /* single_attribute: IDENTIFIER LEFT_PAREN constant_expression RIGHT_PAREN  */
-#line 4521 "MachineIndependent/glslang.y"
+#line 4516 "MachineIndependent/glslang.y"
                                                             {
         (yyval.interm.attributes) = parseContext.makeAttributes(*(yyvsp[-3].lex).string, (yyvsp[-1].interm.intermTypedNode));
     }
-#line 13204 "MachineIndependent/glslang_tab.cpp"
+#line 13199 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 695: /* single_attribute: INLINE  */
-#line 4524 "MachineIndependent/glslang.y"
+#line 4519 "MachineIndependent/glslang.y"
              {
         (yyval.interm.attributes) = parseContext.makeAttributes(TString("inline"));
     }
-#line 13212 "MachineIndependent/glslang_tab.cpp"
+#line 13207 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 696: /* single_attribute: NOINLINE  */
-#line 4527 "MachineIndependent/glslang.y"
+#line 4522 "MachineIndependent/glslang.y"
                {
         (yyval.interm.attributes) = parseContext.makeAttributes(TString("noinline"));
     }
-#line 13220 "MachineIndependent/glslang_tab.cpp"
+#line 13215 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 697: /* spirv_requirements_list: spirv_requirements_parameter  */
-#line 4532 "MachineIndependent/glslang.y"
+#line 4527 "MachineIndependent/glslang.y"
                                    {
         (yyval.interm.spirvReq) = (yyvsp[0].interm.spirvReq);
     }
-#line 13228 "MachineIndependent/glslang_tab.cpp"
+#line 13223 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 698: /* spirv_requirements_list: spirv_requirements_list COMMA spirv_requirements_parameter  */
-#line 4535 "MachineIndependent/glslang.y"
+#line 4530 "MachineIndependent/glslang.y"
                                                                  {
         (yyval.interm.spirvReq) = parseContext.mergeSpirvRequirements((yyvsp[-1].lex).loc, (yyvsp[-2].interm.spirvReq), (yyvsp[0].interm.spirvReq));
     }
-#line 13236 "MachineIndependent/glslang_tab.cpp"
+#line 13231 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 699: /* spirv_requirements_parameter: IDENTIFIER EQUAL LEFT_BRACKET spirv_extension_list RIGHT_BRACKET  */
-#line 4540 "MachineIndependent/glslang.y"
+#line 4535 "MachineIndependent/glslang.y"
                                                                        {
         (yyval.interm.spirvReq) = parseContext.makeSpirvRequirement((yyvsp[-3].lex).loc, *(yyvsp[-4].lex).string, (yyvsp[-1].interm.intermNode)->getAsAggregate(), nullptr);
     }
-#line 13244 "MachineIndependent/glslang_tab.cpp"
+#line 13239 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 700: /* spirv_requirements_parameter: IDENTIFIER EQUAL LEFT_BRACKET spirv_capability_list RIGHT_BRACKET  */
-#line 4543 "MachineIndependent/glslang.y"
+#line 4538 "MachineIndependent/glslang.y"
                                                                         {
         (yyval.interm.spirvReq) = parseContext.makeSpirvRequirement((yyvsp[-3].lex).loc, *(yyvsp[-4].lex).string, nullptr, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13252 "MachineIndependent/glslang_tab.cpp"
+#line 13247 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 701: /* spirv_extension_list: STRING_LITERAL  */
-#line 4548 "MachineIndependent/glslang.y"
+#line 4543 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate(parseContext.intermediate.addConstantUnion((yyvsp[0].lex).string, (yyvsp[0].lex).loc, true));
     }
-#line 13260 "MachineIndependent/glslang_tab.cpp"
+#line 13255 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 702: /* spirv_extension_list: spirv_extension_list COMMA STRING_LITERAL  */
-#line 4551 "MachineIndependent/glslang.y"
+#line 4546 "MachineIndependent/glslang.y"
                                                 {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), parseContext.intermediate.addConstantUnion((yyvsp[0].lex).string, (yyvsp[0].lex).loc, true));
     }
-#line 13268 "MachineIndependent/glslang_tab.cpp"
+#line 13263 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 703: /* spirv_capability_list: INTCONSTANT  */
-#line 4556 "MachineIndependent/glslang.y"
+#line 4551 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate(parseContext.intermediate.addConstantUnion((yyvsp[0].lex).i, (yyvsp[0].lex).loc, true));
     }
-#line 13276 "MachineIndependent/glslang_tab.cpp"
+#line 13271 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 704: /* spirv_capability_list: spirv_capability_list COMMA INTCONSTANT  */
-#line 4559 "MachineIndependent/glslang.y"
+#line 4554 "MachineIndependent/glslang.y"
                                               {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), parseContext.intermediate.addConstantUnion((yyvsp[0].lex).i, (yyvsp[0].lex).loc, true));
     }
-#line 13284 "MachineIndependent/glslang_tab.cpp"
+#line 13279 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 705: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE LEFT_PAREN INTCONSTANT RIGHT_PAREN  */
-#line 4564 "MachineIndependent/glslang.y"
+#line 4559 "MachineIndependent/glslang.y"
                                                               {
         parseContext.intermediate.insertSpirvExecutionMode((yyvsp[-1].lex).i);
         (yyval.interm.intermNode) = 0;
     }
-#line 13293 "MachineIndependent/glslang_tab.cpp"
+#line 13288 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 706: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT RIGHT_PAREN  */
-#line 4568 "MachineIndependent/glslang.y"
+#line 4563 "MachineIndependent/glslang.y"
                                                                                             {
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-3].interm.spirvReq));
         parseContext.intermediate.insertSpirvExecutionMode((yyvsp[-1].lex).i);
         (yyval.interm.intermNode) = 0;
     }
-#line 13303 "MachineIndependent/glslang_tab.cpp"
+#line 13298 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 707: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE LEFT_PAREN INTCONSTANT COMMA spirv_execution_mode_parameter_list RIGHT_PAREN  */
-#line 4573 "MachineIndependent/glslang.y"
+#line 4568 "MachineIndependent/glslang.y"
                                                                                                         {
         parseContext.intermediate.insertSpirvExecutionMode((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
         (yyval.interm.intermNode) = 0;
     }
-#line 13312 "MachineIndependent/glslang_tab.cpp"
+#line 13307 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 708: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT COMMA spirv_execution_mode_parameter_list RIGHT_PAREN  */
-#line 4577 "MachineIndependent/glslang.y"
+#line 4572 "MachineIndependent/glslang.y"
                                                                                                                                       {
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         parseContext.intermediate.insertSpirvExecutionMode((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
         (yyval.interm.intermNode) = 0;
     }
-#line 13322 "MachineIndependent/glslang_tab.cpp"
+#line 13317 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 709: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE_ID LEFT_PAREN INTCONSTANT COMMA spirv_execution_mode_id_parameter_list RIGHT_PAREN  */
-#line 4582 "MachineIndependent/glslang.y"
+#line 4577 "MachineIndependent/glslang.y"
                                                                                                               {
         parseContext.intermediate.insertSpirvExecutionModeId((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
         (yyval.interm.intermNode) = 0;
     }
-#line 13331 "MachineIndependent/glslang_tab.cpp"
+#line 13326 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 710: /* spirv_execution_mode_qualifier: SPIRV_EXECUTION_MODE_ID LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT COMMA spirv_execution_mode_id_parameter_list RIGHT_PAREN  */
-#line 4586 "MachineIndependent/glslang.y"
+#line 4581 "MachineIndependent/glslang.y"
                                                                                                                                             {
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         parseContext.intermediate.insertSpirvExecutionModeId((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
         (yyval.interm.intermNode) = 0;
     }
-#line 13341 "MachineIndependent/glslang_tab.cpp"
+#line 13336 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 711: /* spirv_execution_mode_parameter_list: spirv_execution_mode_parameter  */
-#line 4593 "MachineIndependent/glslang.y"
+#line 4588 "MachineIndependent/glslang.y"
                                      {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[0].interm.intermNode));
     }
-#line 13349 "MachineIndependent/glslang_tab.cpp"
+#line 13344 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 712: /* spirv_execution_mode_parameter_list: spirv_execution_mode_parameter_list COMMA spirv_execution_mode_parameter  */
-#line 4596 "MachineIndependent/glslang.y"
+#line 4591 "MachineIndependent/glslang.y"
                                                                                {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), (yyvsp[0].interm.intermNode));
     }
-#line 13357 "MachineIndependent/glslang_tab.cpp"
+#line 13352 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 713: /* spirv_execution_mode_parameter: FLOATCONSTANT  */
-#line 4601 "MachineIndependent/glslang.y"
+#line 4596 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).d, EbtFloat, (yyvsp[0].lex).loc, true);
     }
-#line 13365 "MachineIndependent/glslang_tab.cpp"
+#line 13360 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 714: /* spirv_execution_mode_parameter: INTCONSTANT  */
-#line 4604 "MachineIndependent/glslang.y"
+#line 4599 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).i, (yyvsp[0].lex).loc, true);
     }
-#line 13373 "MachineIndependent/glslang_tab.cpp"
+#line 13368 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 715: /* spirv_execution_mode_parameter: UINTCONSTANT  */
-#line 4607 "MachineIndependent/glslang.y"
+#line 4602 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).u, (yyvsp[0].lex).loc, true);
     }
-#line 13381 "MachineIndependent/glslang_tab.cpp"
+#line 13376 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 716: /* spirv_execution_mode_parameter: BOOLCONSTANT  */
-#line 4610 "MachineIndependent/glslang.y"
+#line 4605 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).b, (yyvsp[0].lex).loc, true);
     }
-#line 13389 "MachineIndependent/glslang_tab.cpp"
+#line 13384 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 717: /* spirv_execution_mode_parameter: STRING_LITERAL  */
-#line 4613 "MachineIndependent/glslang.y"
+#line 4608 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).string, (yyvsp[0].lex).loc, true);
     }
-#line 13397 "MachineIndependent/glslang_tab.cpp"
+#line 13392 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 718: /* spirv_execution_mode_id_parameter_list: constant_expression  */
-#line 4618 "MachineIndependent/glslang.y"
+#line 4613 "MachineIndependent/glslang.y"
                           {
         if ((yyvsp[0].interm.intermTypedNode)->getBasicType() != EbtFloat &&
             (yyvsp[0].interm.intermTypedNode)->getBasicType() != EbtInt &&
@@ -13407,11 +13402,11 @@ yyreduce:
             parseContext.error((yyvsp[0].interm.intermTypedNode)->getLoc(), "this type not allowed", (yyvsp[0].interm.intermTypedNode)->getType().getBasicString(), "");
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[0].interm.intermTypedNode));
     }
-#line 13411 "MachineIndependent/glslang_tab.cpp"
+#line 13406 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 719: /* spirv_execution_mode_id_parameter_list: spirv_execution_mode_id_parameter_list COMMA constant_expression  */
-#line 4627 "MachineIndependent/glslang.y"
+#line 4622 "MachineIndependent/glslang.y"
                                                                        {
         if ((yyvsp[0].interm.intermTypedNode)->getBasicType() != EbtFloat &&
             (yyvsp[0].interm.intermTypedNode)->getBasicType() != EbtInt &&
@@ -13421,351 +13416,351 @@ yyreduce:
             parseContext.error((yyvsp[0].interm.intermTypedNode)->getLoc(), "this type not allowed", (yyvsp[0].interm.intermTypedNode)->getType().getBasicString(), "");
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), (yyvsp[0].interm.intermTypedNode));
     }
-#line 13425 "MachineIndependent/glslang_tab.cpp"
+#line 13420 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 720: /* spirv_storage_class_qualifier: SPIRV_STORAGE_CLASS LEFT_PAREN INTCONSTANT RIGHT_PAREN  */
-#line 4638 "MachineIndependent/glslang.y"
+#line 4633 "MachineIndependent/glslang.y"
                                                              {
         (yyval.interm.type).init((yyvsp[-3].lex).loc);
         (yyval.interm.type).qualifier.storage = EvqSpirvStorageClass;
         (yyval.interm.type).qualifier.spirvStorageClass = (yyvsp[-1].lex).i;
     }
-#line 13435 "MachineIndependent/glslang_tab.cpp"
+#line 13430 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 721: /* spirv_storage_class_qualifier: SPIRV_STORAGE_CLASS LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT RIGHT_PAREN  */
-#line 4643 "MachineIndependent/glslang.y"
+#line 4638 "MachineIndependent/glslang.y"
                                                                                            {
         (yyval.interm.type).init((yyvsp[-5].lex).loc);
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-3].interm.spirvReq));
         (yyval.interm.type).qualifier.storage = EvqSpirvStorageClass;
         (yyval.interm.type).qualifier.spirvStorageClass = (yyvsp[-1].lex).i;
     }
-#line 13446 "MachineIndependent/glslang_tab.cpp"
+#line 13441 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 722: /* spirv_decorate_qualifier: SPIRV_DECORATE LEFT_PAREN INTCONSTANT RIGHT_PAREN  */
-#line 4651 "MachineIndependent/glslang.y"
+#line 4646 "MachineIndependent/glslang.y"
                                                        {
         (yyval.interm.type).init((yyvsp[-3].lex).loc);
         (yyval.interm.type).qualifier.setSpirvDecorate((yyvsp[-1].lex).i);
     }
-#line 13455 "MachineIndependent/glslang_tab.cpp"
+#line 13450 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 723: /* spirv_decorate_qualifier: SPIRV_DECORATE LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT RIGHT_PAREN  */
-#line 4655 "MachineIndependent/glslang.y"
+#line 4650 "MachineIndependent/glslang.y"
                                                                                      {
         (yyval.interm.type).init((yyvsp[-5].lex).loc);
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-3].interm.spirvReq));
         (yyval.interm.type).qualifier.setSpirvDecorate((yyvsp[-1].lex).i);
     }
-#line 13465 "MachineIndependent/glslang_tab.cpp"
+#line 13460 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 724: /* spirv_decorate_qualifier: SPIRV_DECORATE LEFT_PAREN INTCONSTANT COMMA spirv_decorate_parameter_list RIGHT_PAREN  */
-#line 4660 "MachineIndependent/glslang.y"
+#line 4655 "MachineIndependent/glslang.y"
                                                                                             {
         (yyval.interm.type).init((yyvsp[-5].lex).loc);
         (yyval.interm.type).qualifier.setSpirvDecorate((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13474 "MachineIndependent/glslang_tab.cpp"
+#line 13469 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 725: /* spirv_decorate_qualifier: SPIRV_DECORATE LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT COMMA spirv_decorate_parameter_list RIGHT_PAREN  */
-#line 4664 "MachineIndependent/glslang.y"
+#line 4659 "MachineIndependent/glslang.y"
                                                                                                                           {
         (yyval.interm.type).init((yyvsp[-7].lex).loc);
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         (yyval.interm.type).qualifier.setSpirvDecorate((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13484 "MachineIndependent/glslang_tab.cpp"
+#line 13479 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 726: /* spirv_decorate_qualifier: SPIRV_DECORATE_ID LEFT_PAREN INTCONSTANT COMMA spirv_decorate_id_parameter_list RIGHT_PAREN  */
-#line 4669 "MachineIndependent/glslang.y"
+#line 4664 "MachineIndependent/glslang.y"
                                                                                                   {
         (yyval.interm.type).init((yyvsp[-5].lex).loc);
         (yyval.interm.type).qualifier.setSpirvDecorateId((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13493 "MachineIndependent/glslang_tab.cpp"
+#line 13488 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 727: /* spirv_decorate_qualifier: SPIRV_DECORATE_ID LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT COMMA spirv_decorate_id_parameter_list RIGHT_PAREN  */
-#line 4673 "MachineIndependent/glslang.y"
+#line 4668 "MachineIndependent/glslang.y"
                                                                                                                                 {
         (yyval.interm.type).init((yyvsp[-7].lex).loc);
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         (yyval.interm.type).qualifier.setSpirvDecorateId((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13503 "MachineIndependent/glslang_tab.cpp"
+#line 13498 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 728: /* spirv_decorate_qualifier: SPIRV_DECORATE_STRING LEFT_PAREN INTCONSTANT COMMA spirv_decorate_string_parameter_list RIGHT_PAREN  */
-#line 4678 "MachineIndependent/glslang.y"
+#line 4673 "MachineIndependent/glslang.y"
                                                                                                           {
         (yyval.interm.type).init((yyvsp[-5].lex).loc);
         (yyval.interm.type).qualifier.setSpirvDecorateString((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13512 "MachineIndependent/glslang_tab.cpp"
+#line 13507 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 729: /* spirv_decorate_qualifier: SPIRV_DECORATE_STRING LEFT_PAREN spirv_requirements_list COMMA INTCONSTANT COMMA spirv_decorate_string_parameter_list RIGHT_PAREN  */
-#line 4682 "MachineIndependent/glslang.y"
+#line 4677 "MachineIndependent/glslang.y"
                                                                                                                                         {
         (yyval.interm.type).init((yyvsp[-7].lex).loc);
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         (yyval.interm.type).qualifier.setSpirvDecorateString((yyvsp[-3].lex).i, (yyvsp[-1].interm.intermNode)->getAsAggregate());
     }
-#line 13522 "MachineIndependent/glslang_tab.cpp"
+#line 13517 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 730: /* spirv_decorate_parameter_list: spirv_decorate_parameter  */
-#line 4689 "MachineIndependent/glslang.y"
+#line 4684 "MachineIndependent/glslang.y"
                                {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[0].interm.intermNode));
     }
-#line 13530 "MachineIndependent/glslang_tab.cpp"
+#line 13525 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 731: /* spirv_decorate_parameter_list: spirv_decorate_parameter_list COMMA spirv_decorate_parameter  */
-#line 4692 "MachineIndependent/glslang.y"
+#line 4687 "MachineIndependent/glslang.y"
                                                                    {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), (yyvsp[0].interm.intermNode));
     }
-#line 13538 "MachineIndependent/glslang_tab.cpp"
+#line 13533 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 732: /* spirv_decorate_parameter: FLOATCONSTANT  */
-#line 4697 "MachineIndependent/glslang.y"
+#line 4692 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).d, EbtFloat, (yyvsp[0].lex).loc, true);
     }
-#line 13546 "MachineIndependent/glslang_tab.cpp"
+#line 13541 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 733: /* spirv_decorate_parameter: INTCONSTANT  */
-#line 4700 "MachineIndependent/glslang.y"
+#line 4695 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).i, (yyvsp[0].lex).loc, true);
     }
-#line 13554 "MachineIndependent/glslang_tab.cpp"
+#line 13549 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 734: /* spirv_decorate_parameter: UINTCONSTANT  */
-#line 4703 "MachineIndependent/glslang.y"
+#line 4698 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).u, (yyvsp[0].lex).loc, true);
     }
-#line 13562 "MachineIndependent/glslang_tab.cpp"
+#line 13557 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 735: /* spirv_decorate_parameter: BOOLCONSTANT  */
-#line 4706 "MachineIndependent/glslang.y"
+#line 4701 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).b, (yyvsp[0].lex).loc, true);
     }
-#line 13570 "MachineIndependent/glslang_tab.cpp"
+#line 13565 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 736: /* spirv_decorate_id_parameter_list: spirv_decorate_id_parameter  */
-#line 4711 "MachineIndependent/glslang.y"
+#line 4706 "MachineIndependent/glslang.y"
                                   {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate((yyvsp[0].interm.intermNode));
     }
-#line 13578 "MachineIndependent/glslang_tab.cpp"
+#line 13573 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 737: /* spirv_decorate_id_parameter_list: spirv_decorate_id_parameter_list COMMA spirv_decorate_id_parameter  */
-#line 4714 "MachineIndependent/glslang.y"
+#line 4709 "MachineIndependent/glslang.y"
                                                                          {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), (yyvsp[0].interm.intermNode));
     }
-#line 13586 "MachineIndependent/glslang_tab.cpp"
+#line 13581 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 738: /* spirv_decorate_id_parameter: variable_identifier  */
-#line 4719 "MachineIndependent/glslang.y"
+#line 4714 "MachineIndependent/glslang.y"
                           {
         if ((yyvsp[0].interm.intermTypedNode)->getAsConstantUnion() || (yyvsp[0].interm.intermTypedNode)->getAsSymbolNode())
             (yyval.interm.intermNode) = (yyvsp[0].interm.intermTypedNode);
         else
             parseContext.error((yyvsp[0].interm.intermTypedNode)->getLoc(), "only allow constants or variables which are not elements of a composite", "", "");
     }
-#line 13597 "MachineIndependent/glslang_tab.cpp"
+#line 13592 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 739: /* spirv_decorate_id_parameter: FLOATCONSTANT  */
-#line 4725 "MachineIndependent/glslang.y"
+#line 4720 "MachineIndependent/glslang.y"
                     {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).d, EbtFloat, (yyvsp[0].lex).loc, true);
     }
-#line 13605 "MachineIndependent/glslang_tab.cpp"
+#line 13600 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 740: /* spirv_decorate_id_parameter: INTCONSTANT  */
-#line 4728 "MachineIndependent/glslang.y"
+#line 4723 "MachineIndependent/glslang.y"
                   {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).i, (yyvsp[0].lex).loc, true);
     }
-#line 13613 "MachineIndependent/glslang_tab.cpp"
+#line 13608 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 741: /* spirv_decorate_id_parameter: UINTCONSTANT  */
-#line 4731 "MachineIndependent/glslang.y"
+#line 4726 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).u, (yyvsp[0].lex).loc, true);
     }
-#line 13621 "MachineIndependent/glslang_tab.cpp"
+#line 13616 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 742: /* spirv_decorate_id_parameter: BOOLCONSTANT  */
-#line 4734 "MachineIndependent/glslang.y"
+#line 4729 "MachineIndependent/glslang.y"
                    {
         (yyval.interm.intermNode) = parseContext.intermediate.addConstantUnion((yyvsp[0].lex).b, (yyvsp[0].lex).loc, true);
     }
-#line 13629 "MachineIndependent/glslang_tab.cpp"
+#line 13624 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 743: /* spirv_decorate_string_parameter_list: STRING_LITERAL  */
-#line 4739 "MachineIndependent/glslang.y"
+#line 4734 "MachineIndependent/glslang.y"
                      {
         (yyval.interm.intermNode) = parseContext.intermediate.makeAggregate(
             parseContext.intermediate.addConstantUnion((yyvsp[0].lex).string, (yyvsp[0].lex).loc, true));
     }
-#line 13638 "MachineIndependent/glslang_tab.cpp"
+#line 13633 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 744: /* spirv_decorate_string_parameter_list: spirv_decorate_string_parameter_list COMMA STRING_LITERAL  */
-#line 4743 "MachineIndependent/glslang.y"
+#line 4738 "MachineIndependent/glslang.y"
                                                                 {
         (yyval.interm.intermNode) = parseContext.intermediate.growAggregate((yyvsp[-2].interm.intermNode), parseContext.intermediate.addConstantUnion((yyvsp[0].lex).string, (yyvsp[0].lex).loc, true));
     }
-#line 13646 "MachineIndependent/glslang_tab.cpp"
+#line 13641 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 745: /* spirv_type_specifier: SPIRV_TYPE LEFT_PAREN spirv_instruction_qualifier_list COMMA spirv_type_parameter_list RIGHT_PAREN  */
-#line 4748 "MachineIndependent/glslang.y"
+#line 4743 "MachineIndependent/glslang.y"
                                                                                                          {
         (yyval.interm.type).init((yyvsp[-5].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).setSpirvType(*(yyvsp[-3].interm.spirvInst), (yyvsp[-1].interm.spirvTypeParams));
     }
-#line 13655 "MachineIndependent/glslang_tab.cpp"
+#line 13650 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 746: /* spirv_type_specifier: SPIRV_TYPE LEFT_PAREN spirv_requirements_list COMMA spirv_instruction_qualifier_list COMMA spirv_type_parameter_list RIGHT_PAREN  */
-#line 4752 "MachineIndependent/glslang.y"
+#line 4747 "MachineIndependent/glslang.y"
                                                                                                                                        {
         (yyval.interm.type).init((yyvsp[-7].lex).loc, parseContext.symbolTable.atGlobalLevel());
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-5].interm.spirvReq));
         (yyval.interm.type).setSpirvType(*(yyvsp[-3].interm.spirvInst), (yyvsp[-1].interm.spirvTypeParams));
     }
-#line 13665 "MachineIndependent/glslang_tab.cpp"
+#line 13660 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 747: /* spirv_type_specifier: SPIRV_TYPE LEFT_PAREN spirv_instruction_qualifier_list RIGHT_PAREN  */
-#line 4757 "MachineIndependent/glslang.y"
+#line 4752 "MachineIndependent/glslang.y"
                                                                          {
         (yyval.interm.type).init((yyvsp[-3].lex).loc, parseContext.symbolTable.atGlobalLevel());
         (yyval.interm.type).setSpirvType(*(yyvsp[-1].interm.spirvInst));
     }
-#line 13674 "MachineIndependent/glslang_tab.cpp"
+#line 13669 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 748: /* spirv_type_specifier: SPIRV_TYPE LEFT_PAREN spirv_requirements_list COMMA spirv_instruction_qualifier_list RIGHT_PAREN  */
-#line 4761 "MachineIndependent/glslang.y"
+#line 4756 "MachineIndependent/glslang.y"
                                                                                                        {
         (yyval.interm.type).init((yyvsp[-5].lex).loc, parseContext.symbolTable.atGlobalLevel());
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-3].interm.spirvReq));
         (yyval.interm.type).setSpirvType(*(yyvsp[-1].interm.spirvInst));
     }
-#line 13684 "MachineIndependent/glslang_tab.cpp"
+#line 13679 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 749: /* spirv_type_parameter_list: spirv_type_parameter  */
-#line 4768 "MachineIndependent/glslang.y"
+#line 4763 "MachineIndependent/glslang.y"
                            {
         (yyval.interm.spirvTypeParams) = (yyvsp[0].interm.spirvTypeParams);
     }
-#line 13692 "MachineIndependent/glslang_tab.cpp"
+#line 13687 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 750: /* spirv_type_parameter_list: spirv_type_parameter_list COMMA spirv_type_parameter  */
-#line 4771 "MachineIndependent/glslang.y"
+#line 4766 "MachineIndependent/glslang.y"
                                                            {
         (yyval.interm.spirvTypeParams) = parseContext.mergeSpirvTypeParameters((yyvsp[-2].interm.spirvTypeParams), (yyvsp[0].interm.spirvTypeParams));
     }
-#line 13700 "MachineIndependent/glslang_tab.cpp"
+#line 13695 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 751: /* spirv_type_parameter: constant_expression  */
-#line 4776 "MachineIndependent/glslang.y"
+#line 4771 "MachineIndependent/glslang.y"
                           {
         (yyval.interm.spirvTypeParams) = parseContext.makeSpirvTypeParameters((yyvsp[0].interm.intermTypedNode)->getLoc(), (yyvsp[0].interm.intermTypedNode)->getAsConstantUnion());
     }
-#line 13708 "MachineIndependent/glslang_tab.cpp"
+#line 13703 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 752: /* spirv_type_parameter: type_specifier_nonarray  */
-#line 4779 "MachineIndependent/glslang.y"
+#line 4774 "MachineIndependent/glslang.y"
                               {
         (yyval.interm.spirvTypeParams) = parseContext.makeSpirvTypeParameters((yyvsp[0].interm.type).loc, (yyvsp[0].interm.type));
     }
-#line 13716 "MachineIndependent/glslang_tab.cpp"
+#line 13711 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 753: /* spirv_instruction_qualifier: SPIRV_INSTRUCTION LEFT_PAREN spirv_instruction_qualifier_list RIGHT_PAREN  */
-#line 4784 "MachineIndependent/glslang.y"
+#line 4779 "MachineIndependent/glslang.y"
                                                                                 {
         (yyval.interm.spirvInst) = (yyvsp[-1].interm.spirvInst);
     }
-#line 13724 "MachineIndependent/glslang_tab.cpp"
+#line 13719 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 754: /* spirv_instruction_qualifier: SPIRV_INSTRUCTION LEFT_PAREN spirv_requirements_list COMMA spirv_instruction_qualifier_list RIGHT_PAREN  */
-#line 4787 "MachineIndependent/glslang.y"
+#line 4782 "MachineIndependent/glslang.y"
                                                                                                               {
         parseContext.intermediate.insertSpirvRequirement((yyvsp[-3].interm.spirvReq));
         (yyval.interm.spirvInst) = (yyvsp[-1].interm.spirvInst);
     }
-#line 13733 "MachineIndependent/glslang_tab.cpp"
+#line 13728 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 755: /* spirv_instruction_qualifier_list: spirv_instruction_qualifier_id  */
-#line 4793 "MachineIndependent/glslang.y"
+#line 4788 "MachineIndependent/glslang.y"
                                      {
         (yyval.interm.spirvInst) = (yyvsp[0].interm.spirvInst);
     }
-#line 13741 "MachineIndependent/glslang_tab.cpp"
+#line 13736 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 756: /* spirv_instruction_qualifier_list: spirv_instruction_qualifier_list COMMA spirv_instruction_qualifier_id  */
-#line 4796 "MachineIndependent/glslang.y"
+#line 4791 "MachineIndependent/glslang.y"
                                                                             {
         (yyval.interm.spirvInst) = parseContext.mergeSpirvInstruction((yyvsp[-1].lex).loc, (yyvsp[-2].interm.spirvInst), (yyvsp[0].interm.spirvInst));
     }
-#line 13749 "MachineIndependent/glslang_tab.cpp"
+#line 13744 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 757: /* spirv_instruction_qualifier_id: IDENTIFIER EQUAL STRING_LITERAL  */
-#line 4801 "MachineIndependent/glslang.y"
+#line 4796 "MachineIndependent/glslang.y"
                                       {
         (yyval.interm.spirvInst) = parseContext.makeSpirvInstruction((yyvsp[-1].lex).loc, *(yyvsp[-2].lex).string, *(yyvsp[0].lex).string);
     }
-#line 13757 "MachineIndependent/glslang_tab.cpp"
+#line 13752 "MachineIndependent/glslang_tab.cpp"
     break;
 
   case 758: /* spirv_instruction_qualifier_id: IDENTIFIER EQUAL INTCONSTANT  */
-#line 4804 "MachineIndependent/glslang.y"
+#line 4799 "MachineIndependent/glslang.y"
                                    {
         (yyval.interm.spirvInst) = parseContext.makeSpirvInstruction((yyvsp[-1].lex).loc, *(yyvsp[-2].lex).string, (yyvsp[0].lex).i);
     }
-#line 13765 "MachineIndependent/glslang_tab.cpp"
+#line 13760 "MachineIndependent/glslang_tab.cpp"
     break;
 
 
-#line 13769 "MachineIndependent/glslang_tab.cpp"
+#line 13764 "MachineIndependent/glslang_tab.cpp"
 
       default: break;
     }
@@ -13989,5 +13984,5 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 4808 "MachineIndependent/glslang.y"
+#line 4803 "MachineIndependent/glslang.y"
 
