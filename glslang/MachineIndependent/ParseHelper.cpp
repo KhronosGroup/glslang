@@ -933,6 +933,14 @@ void TParseContext::checkIoArrayConsistency(const TSourceLoc& loc, int requiredS
     }
 }
 
+bool TParseContext::arithmeticAllowed(const TType& type)
+{
+    return (!type.contains16BitFloat() || float16Arithmetic()) &&
+           (!type.contains16BitInt() || int16Arithmetic()) &&
+           (!type.contains8BitInt() || int8Arithmetic()) &&
+           !type.containsBFloat16() && !type.contains8BitFloat() && !type.containsOcpMicroscalingFloat();
+}
+
 // Handle seeing a binary node with a math operation.
 // Returns nullptr if not semantically allowed.
 TIntermTyped* TParseContext::handleBinaryMath(const TSourceLoc& loc, const char* str, TOperator op, TIntermTyped* left, TIntermTyped* right)
@@ -955,17 +963,8 @@ TIntermTyped* TParseContext::handleBinaryMath(const TSourceLoc& loc, const char*
         break;
     }
 
-    if (((left->getType().contains16BitFloat() || right->getType().contains16BitFloat()) && !float16Arithmetic()) ||
-        ((left->getType().contains16BitInt() || right->getType().contains16BitInt()) && !int16Arithmetic()) ||
-        ((left->getType().contains8BitInt() || right->getType().contains8BitInt()) && !int8Arithmetic()) ||
-        (left->getType().containsBFloat16() || right->getType().containsBFloat16()) ||
-        (left->getType().contains8BitFloat() || right->getType().contains8BitFloat()) ||
-        (left->getType().containsOcpMicroscalingFloat() || right->getType().containsOcpMicroscalingFloat())) {
-        allowed = false;
-    }
-
     TIntermTyped* result = nullptr;
-    if (allowed) {
+    if (allowed && arithmeticAllowed(left->getType()) && arithmeticAllowed(right->getType())) {
         if ((left->isReference() || right->isReference()))
             requireExtensions(loc, 1, &E_GL_EXT_buffer_reference2, "buffer reference math");
         result = intermediate.addBinaryMath(op, left, right, loc);
@@ -984,19 +983,15 @@ TIntermTyped* TParseContext::handleUnaryMath(const TSourceLoc& loc, const char* 
 {
     rValueErrorCheck(loc, str, childNode);
 
-    bool allowed = true;
-    if ((childNode->getType().contains16BitFloat() && !float16Arithmetic()) ||
-        (childNode->getType().contains16BitInt() && !int16Arithmetic()) ||
-        (childNode->getType().contains8BitInt() && !int8Arithmetic()) ||
-        (childNode->getType().containsBFloat16()) ||
-        (childNode->getType().contains8BitFloat()) ||
-        (childNode->getType().containsOcpMicroscalingFloat())) {
-        allowed = false;
-    }
-
     TIntermTyped* result = nullptr;
-    if (allowed)
+    if (arithmeticAllowed(childNode->getType())) {
+        if (op == EOpNull) { // Unary plus
+            if (childNode->getAsConstantUnion())
+                childNode->getAsConstantUnion()->setExpression();
+            return childNode;
+        }
         result = intermediate.addUnaryMath(op, childNode, loc);
+    }
 
     if (result)
         return result;

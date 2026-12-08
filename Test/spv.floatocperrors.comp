@@ -52,6 +52,7 @@ shared float inputValue;
 layout(constant_id = 0) const float specValue = 1.0;
 void badOperations(floatue8m0_t value)
 {
+    value = +value;
     int i = int(value);
     i = int(1.0fue8m0);
     value = (floatue8m0_t) inputValue;
