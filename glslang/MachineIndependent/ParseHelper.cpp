@@ -2889,6 +2889,9 @@ TIntermTyped* TParseContext::addOutputArgumentConversions(const TFunction& funct
 
 TIntermTyped* TParseContext::addAssign(const TSourceLoc& loc, TOperator op, TIntermTyped* left, TIntermTyped* right)
 {
+    if (op != EOpAssign && (!arithmeticAllowed(left->getType()) || !arithmeticAllowed(right->getType())))
+        return nullptr;
+
     if ((op == EOpAddAssign || op == EOpSubAssign) && left->isReference())
         requireExtensions(loc, 1, &E_GL_EXT_buffer_reference2, "+= and -= on a buffer reference");
 
