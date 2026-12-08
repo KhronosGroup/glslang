@@ -1188,6 +1188,10 @@ TIntermTyped* TParseContext::handleTypeCast(const TSourceLoc& loc, TType *castTy
             warn(loc, "typecast is unary operator and takes only a single expression","","");
         }
         result = addConstructor(loc, base, *castType);
+        if (result == nullptr) {
+            error(loc, "cannot construct with this argument", "typecast", "");
+            return base;
+        }
     }
     else
         error(loc, "type cast has to be either scalar, vector, matrix or buffer reference", "", "");
