@@ -11148,7 +11148,8 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
             }
         }
         if (type.getBasicType() != node->getType().getBasicType()) {
-            intermediate.buildConvertOp(type.getBasicType(), node->getType().getBasicType(), op);
+            if (!intermediate.buildConvertOp(type.getBasicType(), node->getBasicType(), op))
+                return nullptr;
             node = intermediate.addUnaryNode(op, node, node->getLoc(), type);
             return node;
         }
@@ -11177,7 +11178,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
             node = intermediate.setAggregateOperator(node, op, type, node->getLoc());
         } else {
             TOperator op = EOpConvNumeric;
-
+            if (type.getBasicType() != node->getBasicType() &&
+                !intermediate.buildConvertOp(type.getBasicType(), node->getBasicType(), op))
+                return nullptr;
             node = intermediate.addUnaryNode(op, node, node->getLoc(), type);
             // If it's a (non-specialization) constant, it must be folded.
             if (node->getAsUnaryNode()->getOperand()->getAsConstantUnion())
