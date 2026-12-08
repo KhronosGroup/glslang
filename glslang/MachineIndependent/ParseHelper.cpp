@@ -7076,6 +7076,18 @@ void TParseContext::referenceCheck(const TSourceLoc& loc, const TType& type, con
         error(loc, "can't use with reference types", op, "");
 }
 
+void TParseContext::smallFloatStageIoCheck(const TSourceLoc& loc, const TType& type)
+{
+    if (type.getQualifier().storage != EvqVaryingIn && type.getQualifier().storage != EvqVaryingOut)
+        return;
+    if (type.containsBFloat16())
+        error(loc, "qualifier", "bfloat16 types not allowed as input/output", "");
+    if (type.contains8BitFloat())
+        error(loc, "qualifier", "fp8 types not allowed as input/output", "");
+    if (type.containsOcpMicroscalingFloat())
+        error(loc, "qualifier", "microscaling types not allowed as input/output", "");
+}
+
 void TParseContext::storage16BitAssignmentCheck(const TSourceLoc& loc, const TType& type, const char* op)
 {
     if (type.getBasicType() == EbtStruct && containsFieldWithBasicType(type, EbtFloat16))
@@ -10210,17 +10222,7 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
         if (type.contains8BitInt())
             requireInt8Arithmetic(loc, "qualifier", "(u)int8 types can only be in uniform block or buffer storage");
     }
-    if (type.getBasicType() == EbtBFloat16 &&
-        (type.getQualifier().storage == EvqVaryingIn || type.getQualifier().storage == EvqVaryingOut))
-        error(loc, "qualifier", "bfloat16 types not allowed as input/output", "");
-
-    if ((type.getBasicType() == EbtFloatE5M2 || type.getBasicType() == EbtFloatE4M3) &&
-        (type.getQualifier().storage == EvqVaryingIn || type.getQualifier().storage == EvqVaryingOut))
-        error(loc, "qualifier", "fp8 types not allowed as input/output", "");
-
-    if (type.containsOcpMicroscalingFloat() &&
-        (type.getQualifier().storage == EvqVaryingIn || type.getQualifier().storage == EvqVaryingOut))
-        error(loc, "qualifier", "microscaling types not allowed as input/output", "");
+    smallFloatStageIoCheck(loc, type);
 
     if (type.containsOcpMicroscalingNonByteFloat() &&
         (type.getQualifier().storage == EvqUniform || type.getQualifier().storage == EvqBuffer || type.getQualifier().storage == EvqShared))
@@ -11444,6 +11446,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
         if (!heapBufferTypeMember)
             memberQualifier.storage = currentBlockQualifier.storage;
         globalQualifierFixCheck(memberLoc, memberQualifier);
+        smallFloatStageIoCheck(memberLoc, memberType);
         inheritMemoryQualifiers(currentBlockQualifier, memberQualifier);
         if (currentBlockQualifier.perPrimitiveNV)
             memberQualifier.perPrimitiveNV = currentBlockQualifier.perPrimitiveNV;
