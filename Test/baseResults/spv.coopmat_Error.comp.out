@@ -1,7 +1,7 @@
 spv.coopmat_Error.comp
 ERROR: 0:8: 'ftemplate16' : unexpected type parameters 
 ERROR: 0:10: 'fnoparams' : expected four type parameters 
-ERROR: 0:12: 'fbadbits' : expected 16, 32, or 64 bits for first type parameter 
+ERROR: 0:12: 'fbadbits' : expected 8, 16, 32, or 64 bits for first type parameter 
 ERROR: 0:14: 'fbadnumparams' : expected four type parameters 
 ERROR: 0:18: '' : type parameter must be a constant integer expression
 ERROR: 0:20: 'constant_id' : can only be applied to 'const'-qualified scalar 

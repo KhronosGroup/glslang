@@ -10044,10 +10044,11 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
             error(loc, "expected four type parameters", identifier.c_str(), "");
         } else {
             if (isTypeFloat(publicType.basicType) &&
+                publicType.typeParameters->arraySizes->getDimSize(0) != 8 &&
                 publicType.typeParameters->arraySizes->getDimSize(0) != 16 &&
                 publicType.typeParameters->arraySizes->getDimSize(0) != 32 &&
                 publicType.typeParameters->arraySizes->getDimSize(0) != 64) {
-                error(loc, "expected 16, 32, or 64 bits for first type parameter", identifier.c_str(), "");
+                error(loc, "expected 8, 16, 32, or 64 bits for first type parameter", identifier.c_str(), "");
             }
             if (isTypeInt(publicType.basicType) &&
                 publicType.typeParameters->arraySizes->getDimSize(0) != 8 &&
