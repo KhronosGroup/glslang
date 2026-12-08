@@ -54,6 +54,7 @@
 #include <limits>
 #include <utility>
 #include <tuple>
+#include <type_traits>
 
 namespace glslang {
 
@@ -584,6 +585,12 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
             node->getAsOperator() != nullptr && node->getAsOperator()->getOp() == EOpConstructTextureSampler)
             break;
 
+        // ARB_bindless_texture makes samplers and images l-values, so they can be
+        // initialized and assigned, which is what carries them in and out of functions.
+        if (op == EOpAssign && node->getBasicType() == EbtSampler &&
+            IsRequestedExtension(E_GL_ARB_bindless_texture))
+            break;
+
         // otherwise, opaque types can't even be operated on, let alone converted
         return false;
     default:
@@ -866,6 +873,12 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
 
     // If one's an array, then no conversions.
     if (type.isArray() || node->getType().isArray())
+        return nullptr;
+
+    // A sampler or image converts to nothing but its own type, and identical types have
+    // already returned above. Only in bindless mode, so HLSL keeps its own rules.
+    if ((type.getBasicType() == EbtSampler || node->getBasicType() == EbtSampler) &&
+        IsRequestedExtension(E_GL_ARB_bindless_texture))
         return nullptr;
 
     // Reject implicit conversions to cooperative matrix types
@@ -1558,7 +1571,7 @@ bool TIntermediate::canImplicitlyPromote(TBasicType from, TBasicType to, TOperat
                 }
             default:
                 return false;
-        }        
+        }
     } else {
         switch (to) {
         case EbtDouble:
@@ -1572,11 +1585,11 @@ bool TIntermediate::canImplicitlyPromote(TBasicType from, TBasicType to, TOperat
             case EbtInt16:
             case EbtUint16:
                 return (version >= 400 || numericFeatures.contains(TNumericFeatures::gpu_shader_fp64)) &&
-                                         (numericFeatures.contains(TNumericFeatures::nv_gpu_shader5_types) || 
+                                         (numericFeatures.contains(TNumericFeatures::nv_gpu_shader5_types) ||
                                           numericFeatures.contains(TNumericFeatures::gpu_shader_int16));
             case EbtFloat16:
                 return (version >= 400 || numericFeatures.contains(TNumericFeatures::gpu_shader_fp64)) &&
-                                        (numericFeatures.contains(TNumericFeatures::nv_gpu_shader5_types) || 
+                                        (numericFeatures.contains(TNumericFeatures::nv_gpu_shader5_types) ||
                                         numericFeatures.contains(TNumericFeatures::gpu_shader_half_float));
             case EbtBFloat16:
             case EbtFloatE5M2:
@@ -1624,7 +1637,7 @@ bool TIntermediate::canImplicitlyPromote(TBasicType from, TBasicType to, TOperat
         case EbtUint:
             switch (from) {
             case EbtInt:
-                return version >= 400 || getSource() == EShSourceHlsl || 
+                return version >= 400 || getSource() == EShSourceHlsl ||
 						IsRequestedExtension(E_GL_ARB_gpu_shader5) ||
 						numericFeatures.contains(TNumericFeatures::nv_gpu_shader5_types);
             case EbtBool:
@@ -1843,8 +1856,8 @@ std::tuple<TBasicType, TBasicType> TIntermediate::getConversionDestinationType(T
     TBasicType res0 = EbtNumTypes;
     TBasicType res1 = EbtNumTypes;
 
-    if ((isEsProfile() && 
-        (version < 310 || !numericFeatures.contains(TNumericFeatures::shader_implicit_conversions))) || 
+    if ((isEsProfile() &&
+        (version < 310 || !numericFeatures.contains(TNumericFeatures::shader_implicit_conversions))) ||
         version == 110)
         return std::make_tuple(res0, res1);
 
@@ -3783,6 +3796,13 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
     if (left->getType().isLongVector() && right->getType().isLongVector() && !left->getType().sameLongVectorShape(right->getType()))
         return false;
 
+    // Finish handling the case, for all ops, where a long vector is mixed with a vector or matrix of a
+    // different shape. A long vector is not isVector(), so it would otherwise be treated as a scalar below.
+    if (((left->getType().isLongVector() && (right->isVector() || right->isMatrix())) ||
+         (right->getType().isLongVector() && (left->isVector() || left->isMatrix()))) &&
+        !vectorAndLongVectorMatch)
+        return false;
+
     //
     // We now have a mix of scalars, vectors, or matrices, for non-relational operations.
     //
@@ -3816,7 +3836,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
             node.setOp(op = EOpMatrixTimesMatrix);
             node.setType(TType(basicType, EvqTemporary, 0, right->getMatrixCols(), left->getMatrixRows()));
         } else if (! left->isMatrix() && ! right->isMatrix()) {
-            if (left->isVector() && right->isVector()) {
+            if ((left->isVector() && right->isVector()) || vectorAndLongVectorMatch) {
                 ; // leave as component product
             } else if (left->isVector() || right->isVector()) {
                 node.setOp(op = EOpVectorTimesScalar);
@@ -3847,7 +3867,7 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
                 return false;
             node.setOp(op = EOpMatrixTimesMatrixAssign);
         } else if (!left->isMatrix() && !right->isMatrix()) {
-            if (left->isVector() && right->isVector()) {
+            if ((left->isVector() && right->isVector()) || vectorAndLongVectorMatch) {
                 // leave as component product
             } else if (left->isVector() || right->isVector()) {
                 if (! left->isVector())
@@ -4097,6 +4117,22 @@ void TIntermTyped::propagatePrecision(TPrecisionQualifier newPrecision)
     }
 }
 
+// Converting a floating-point value that is out of range of the integer
+// type (or NaN) is undefined behavior in C++, so saturate instead.
+template<typename IntType, typename SrcType>
+static IntType ConvertConstant(SrcType value)
+{
+    if constexpr (std::is_floating_point_v<SrcType> && std::is_integral_v<IntType>) {
+        if (std::isnan(value))
+            return 0;
+        if (value <= static_cast<SrcType>(std::numeric_limits<IntType>::min()))
+            return std::numeric_limits<IntType>::min();
+        if (value >= static_cast<SrcType>(std::numeric_limits<IntType>::max()))
+            return std::numeric_limits<IntType>::max();
+    }
+    return static_cast<IntType>(value);
+}
+
 TIntermTyped* TIntermediate::promoteConstantUnion(TBasicType promoteTo, TIntermConstantUnion* node) const
 {
     const TConstUnionArray& rightUnionArray = node->getConstArray();
@@ -4106,7 +4142,7 @@ TIntermTyped* TIntermediate::promoteConstantUnion(TBasicType promoteTo, TIntermC
 
     for (int i=0; i < size; i++) {
 
-#define PROMOTE(Set, CType, Get) leftUnionArray[i].Set(static_cast<CType>(rightUnionArray[i].Get()))
+#define PROMOTE(Set, CType, Get) leftUnionArray[i].Set(ConvertConstant<CType>(rightUnionArray[i].Get()))
 // Float targets carry the type through so the value is rounded to the precision
 // it is being promoted to, and the union records which float type it holds.
 #define PROMOTE_FLOAT(Get) leftUnionArray[i].setDConst(static_cast<double>(rightUnionArray[i].Get()), promoteTo)

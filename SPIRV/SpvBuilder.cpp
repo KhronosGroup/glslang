@@ -175,7 +175,7 @@ Id Builder::makePointer(StorageClass storageClass, Id pointee)
     return type->getResultId();
 }
 
-Id Builder::makeForwardPointer(StorageClass storageClass)
+Id Builder::makeForwardPointer(StorageClass storageClass, Id debugType)
 {
     // Caching/uniquifying doesn't work here, because we don't know the
     // pointee type and there can be multiple forward pointers of the same
@@ -186,8 +186,9 @@ Id Builder::makeForwardPointer(StorageClass storageClass)
     module.mapInstruction(type);
 
     if (emitNonSemanticShaderDebugInfo) {
-        const Id debugResultId = makeForwardPointerDebugType(storageClass);
-        debugTypeIdLookup[type->getResultId()] = debugResultId;
+        if (debugType == NoType)
+            debugType = makeForwardPointerDebugType(storageClass);
+        debugTypeIdLookup[type->getResultId()] = debugType;
     }
     return type->getResultId();
 }
@@ -210,6 +211,12 @@ Id Builder::makeUntypedPointer(StorageClass storageClass, bool setBufferPointer)
     groupedTypes[enumCast(typeOp)].push_back(type);
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
+
+    // A buffer descriptor is opaque, but arrays and structs containing it still
+    // need a valid debug type for their element/member type operands.
+    if (setBufferPointer && emitNonSemanticShaderDebugInfo)
+        debugTypeIdLookup[type->getResultId()] = makeOpaqueDebugType("buffer");
+
     return type->getResultId();
 }
 
@@ -236,9 +243,7 @@ Id Builder::makePointerFromForwardPointer(StorageClass storageClass, Id forwardP
     // that was emitted alongside the forward pointer, now that we have a pointee debug
     // type for it to point to.
     if (emitNonSemanticShaderDebugInfo) {
-        Instruction *debugForwardPointer = module.getInstruction(getDebugType(forwardPointerType));
-        assert(getDebugType(pointee));
-        debugForwardPointer->setIdOperand(2, getDebugType(pointee));
+        setDebugPointerPointee(getDebugType(forwardPointerType), getDebugType(pointee));
     }
 
     return type->getResultId();
@@ -491,7 +496,7 @@ Id Builder::makeFloatMXINT8Type()
 // check for duplicates.
 // For compiler-generated structs, debug info is ignored.
 Id Builder::makeStructType(const std::vector<Id>& members, const std::vector<spv::StructMemberDebugInfo>& memberDebugInfo,
-                           const char* name, bool const compilerGenerated)
+                           const char* name, bool const compilerGenerated, Id debugType)
 {
     // Don't look for previous one, because in the general case,
     // structs can be duplicated except for decorations.
@@ -507,9 +512,14 @@ Id Builder::makeStructType(const std::vector<Id>& members, const std::vector<spv
 
     if (emitNonSemanticShaderDebugInfo && !compilerGenerated) {
         assert(members.size() == memberDebugInfo.size());
-        auto const debugResultId =
-            makeCompositeDebugType(members, memberDebugInfo, name, NonSemanticShaderDebugInfoStructure);
-        debugTypeIdLookup[type->getResultId()] = debugResultId;
+        if (debugType == NoType) {
+            std::vector<Id> memberDebugTypes;
+            for (Id member : members)
+                memberDebugTypes.push_back(getDebugType(member));
+            debugType =
+                makeCompositeDebugType(memberDebugTypes, memberDebugInfo, name, NonSemanticShaderDebugInfoStructure);
+        }
+        debugTypeIdLookup[type->getResultId()] = debugType;
     }
 
     return type->getResultId();
@@ -594,7 +604,7 @@ Id Builder::makeMatrixType(Id component, int cols, int rows)
 
     if (emitNonSemanticShaderDebugInfo)
     {
-        auto const debugResultId = makeMatrixDebugType(column, cols);
+        auto const debugResultId = makeMatrixDebugType(getDebugType(column), cols);
         debugTypeIdLookup[type->getResultId()] = debugResultId;
     }
 
@@ -628,7 +638,7 @@ Id Builder::makeCooperativeMatrixTypeKHR(Id component, Id scope, Id rows, Id col
     module.mapInstruction(type);
 
     if (emitNonSemanticShaderDebugInfo) {
-        auto const debugResultId = makeCooperativeMatrixDebugTypeKHR(component, scope, rows, cols, use);
+        auto const debugResultId = makeCooperativeMatrixDebugTypeKHR(getDebugType(component), scope, rows, cols, use);
         debugTypeIdLookup[type->getResultId()] = debugResultId;
     }
 
@@ -691,7 +701,7 @@ Id Builder::makeCooperativeVectorTypeNV(Id componentType, Id components)
     module.mapInstruction(type);
 
     if (emitNonSemanticShaderDebugInfo) {
-        auto const debugResultId = makeVectorIdDebugType(componentType, components);
+        auto const debugResultId = makeVectorIdDebugType(getDebugType(componentType), components);
         debugTypeIdLookup[type->getResultId()] = debugResultId;
     }
 
@@ -715,10 +725,37 @@ Id Builder::makeTensorTypeARM(Id elementType, Id rank)
     module.mapInstruction(type.get());
     Id resultID = type->getResultId();
     constantsTypesGlobals.push_back(std::move(type));
+    if (emitNonSemanticShaderDebugInfo)
+        debugTypeIdLookup[resultID] = makeOpaqueDebugType("tensorARM");
     return resultID;
 }
 
-Id Builder::makeGenericType(spv::Op opcode, std::vector<spv::IdImmediate>& operands)
+Id Builder::makeTensorLayoutNVType(Id dim, Id clampMode)
+{
+    const Id type = makeGenericType(Op::OpTypeTensorLayoutNV, {{true, dim}, {true, clampMode}});
+    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+        debugTypeIdLookup[type] = makeOpaqueDebugType("tensorLayoutNV");
+    }
+    return type;
+}
+
+Id Builder::makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>& permutation)
+{
+    std::vector<IdImmediate> operands;
+    operands.reserve(2 + permutation.size());
+    operands.emplace_back(true, dim);
+    operands.emplace_back(true, hasDimensions);
+    for (Id index : permutation) {
+        operands.emplace_back(true, index);
+    }
+    const Id type = makeGenericType(Op::OpTypeTensorViewNV, operands);
+    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+        debugTypeIdLookup[type] = makeOpaqueDebugType("tensorViewNV");
+    }
+    return type;
+}
+
+Id Builder::makeGenericType(spv::Op opcode, const std::vector<spv::IdImmediate>& operands)
 {
     // try to find it
     Instruction* type;
@@ -1020,12 +1057,14 @@ Id Builder::makeDebugInfoNone()
 Id Builder::makeBoolDebugType(int const size)
 {
     // try to find it
+    // DebugTypeBasic operands follow the extended instruction set and opcode.
+    // Size and encoding are constant ids, not literal values.
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic][t];
-        if (type->getIdOperand(0) == getStringId("bool") &&
-            type->getIdOperand(1) == static_cast<unsigned int>(size) &&
-            type->getIdOperand(2) == NonSemanticShaderDebugInfoBoolean)
+        if (type->getIdOperand(2) == getStringId("bool") &&
+            type->getIdOperand(3) == makeUintConstant(size) &&
+            type->getIdOperand(4) == makeUintConstant(NonSemanticShaderDebugInfoBoolean))
             return type->getResultId();
     }
 
@@ -1060,9 +1099,10 @@ Id Builder::makeIntegerDebugType(int const width, bool const hasSign)
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic][t];
-        if (type->getIdOperand(0) == nameId &&
-            type->getIdOperand(1) == static_cast<unsigned int>(width) &&
-            type->getIdOperand(2) == (hasSign ? NonSemanticShaderDebugInfoSigned : NonSemanticShaderDebugInfoUnsigned))
+        if (type->getIdOperand(2) == nameId &&
+            type->getIdOperand(3) == makeUintConstant(width) &&
+            type->getIdOperand(4) ==
+                makeUintConstant(hasSign ? NonSemanticShaderDebugInfoSigned : NonSemanticShaderDebugInfoUnsigned))
             return type->getResultId();
     }
 
@@ -1126,9 +1166,9 @@ Id Builder::makeFloatDebugType(int const width, Id const fpEncoding)
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeBasic][t];
-        if (type->getIdOperand(0) == nameId &&
-            type->getIdOperand(1) == static_cast<unsigned int>(width) &&
-            type->getIdOperand(2) == NonSemanticShaderDebugInfoFloat) {
+        if (type->getIdOperand(2) == nameId &&
+            type->getIdOperand(3) == makeUintConstant(width) &&
+            type->getIdOperand(4) == makeUintConstant(NonSemanticShaderDebugInfoFloat)) {
             if (fpEncoding == NoType) {
                 if (type->getNumOperands() == 6)
                     return type->getResultId();
@@ -1158,17 +1198,19 @@ Id Builder::makeFloatDebugType(int const width, Id const fpEncoding)
     return type->getResultId();
 }
 
-Id Builder::makeSequentialDebugType(Id const baseType, Id const componentCount, NonSemanticShaderDebugInfoInstructions const sequenceType)
+Id Builder::makeSequentialDebugType(Id const baseDebugType, Id const componentCount, NonSemanticShaderDebugInfoInstructions const sequenceType)
 {
     assert(sequenceType == NonSemanticShaderDebugInfoDebugTypeArray ||
         sequenceType == NonSemanticShaderDebugInfoDebugTypeVector);
 
     // try to find it
+    // Operands are: [0] ext inst set, [1] sequence type (immediate),
+    // [2] base debug type, [3] component count.
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[sequenceType].size(); ++t) {
         type = groupedDebugTypes[sequenceType][t];
-        if (type->getIdOperand(0) == baseType &&
-            type->getIdOperand(1) == makeUintConstant(componentCount))
+        if (type->getIdOperand(2) == baseDebugType &&
+            type->getIdOperand(3) == componentCount)
             return type->getResultId();
     }
 
@@ -1177,7 +1219,7 @@ Id Builder::makeSequentialDebugType(Id const baseType, Id const componentCount, 
     type->reserveOperands(4);
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(sequenceType);
-    type->addIdOperand(getDebugType(baseType)); // base type
+    type->addIdOperand(baseDebugType); // base type
     type->addIdOperand(componentCount); // component count
 
     groupedDebugTypes[sequenceType].push_back(type);
@@ -1189,22 +1231,23 @@ Id Builder::makeSequentialDebugType(Id const baseType, Id const componentCount, 
 
 Id Builder::makeArrayDebugType(Id const baseType, Id const componentCount)
 {
-    return makeSequentialDebugType(baseType, componentCount, NonSemanticShaderDebugInfoDebugTypeArray);
+    return makeSequentialDebugType(getDebugType(baseType), componentCount, NonSemanticShaderDebugInfoDebugTypeArray);
 }
 
 Id Builder::makeVectorDebugType(Id const baseType, int const componentCount)
 {
-    return makeSequentialDebugType(baseType, makeUintConstant(componentCount), NonSemanticShaderDebugInfoDebugTypeVector);
+    return makeSequentialDebugType(getDebugType(baseType), makeUintConstant(componentCount), NonSemanticShaderDebugInfoDebugTypeVector);
 }
 
-Id Builder::makeMatrixDebugType(Id const vectorType, int const vectorCount, bool columnMajor)
+Id Builder::makeMatrixDebugType(Id const vectorDebugType, int const vectorCount, bool columnMajor)
 {
     // try to find it
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeMatrix].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeMatrix][t];
-        if (type->getIdOperand(0) == vectorType &&
-            type->getIdOperand(1) == makeUintConstant(vectorCount))
+        if (type->getIdOperand(2) == vectorDebugType &&
+            type->getIdOperand(3) == makeUintConstant(vectorCount) &&
+            type->getIdOperand(4) == makeBoolConstant(columnMajor))
             return type->getResultId();
     }
 
@@ -1213,7 +1256,7 @@ Id Builder::makeMatrixDebugType(Id const vectorType, int const vectorCount, bool
     type->reserveOperands(5);
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeMatrix);
-    type->addIdOperand(getDebugType(vectorType)); // vector type id
+    type->addIdOperand(vectorDebugType); // vector debug type id
     type->addIdOperand(makeUintConstant(vectorCount)); // component count id
     type->addIdOperand(makeBoolConstant(columnMajor)); // column-major id
 
@@ -1227,14 +1270,14 @@ Id Builder::makeMatrixDebugType(Id const vectorType, int const vectorCount, bool
 // DebugTypeVectorIdEXT (NSDI.101 opcode 109): describes OpTypeVectorIdEXT and
 // OpTypeCooperativeVectorNV types whose component count is a SPIR-V Id (not a
 // literal), including specialization-constant component counts.
-Id Builder::makeVectorIdDebugType(Id const componentType, Id const componentCount)
+Id Builder::makeVectorIdDebugType(Id const componentDebugType, Id const componentCount)
 {
     requireNonSemanticShaderDebugInfoVersion(101);
     // try to find it
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeVectorIdEXT].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeVectorIdEXT][t];
-        if (type->getIdOperand(2) == getDebugType(componentType) &&
+        if (type->getIdOperand(2) == componentDebugType &&
             type->getIdOperand(3) == componentCount)
             return type->getResultId();
     }
@@ -1244,7 +1287,7 @@ Id Builder::makeVectorIdDebugType(Id const componentType, Id const componentCoun
     type->reserveOperands(4);
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeVectorIdEXT);
-    type->addIdOperand(getDebugType(componentType)); // component debug type
+    type->addIdOperand(componentDebugType); // component debug type
     type->addIdOperand(componentCount); // component count (constant instruction Id)
 
     groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeVectorIdEXT].push_back(type);
@@ -1256,7 +1299,7 @@ Id Builder::makeVectorIdDebugType(Id const componentType, Id const componentCoun
 
 // DebugTypeCooperativeMatrixKHR (NSDI.101 opcode 110): describes
 // OpTypeCooperativeMatrixKHR types.
-Id Builder::makeCooperativeMatrixDebugTypeKHR(Id const componentType, Id const scope,
+Id Builder::makeCooperativeMatrixDebugTypeKHR(Id const componentDebugType, Id const scope,
                                               Id const rows, Id const cols, Id const use)
 {
     requireNonSemanticShaderDebugInfoVersion(101);
@@ -1264,7 +1307,7 @@ Id Builder::makeCooperativeMatrixDebugTypeKHR(Id const componentType, Id const s
     Instruction* type;
     for (int t = 0; t < (int)groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeCooperativeMatrixKHR].size(); ++t) {
         type = groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeCooperativeMatrixKHR][t];
-        if (type->getIdOperand(2) == getDebugType(componentType) &&
+        if (type->getIdOperand(2) == componentDebugType &&
             type->getIdOperand(3) == scope &&
             type->getIdOperand(4) == rows &&
             type->getIdOperand(5) == cols &&
@@ -1277,7 +1320,7 @@ Id Builder::makeCooperativeMatrixDebugTypeKHR(Id const componentType, Id const s
     type->reserveOperands(7);
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeCooperativeMatrixKHR);
-    type->addIdOperand(getDebugType(componentType)); // component debug type
+    type->addIdOperand(componentDebugType); // component debug type
     type->addIdOperand(scope); // scope
     type->addIdOperand(rows); // rows
     type->addIdOperand(cols); // columns
@@ -1290,9 +1333,9 @@ Id Builder::makeCooperativeMatrixDebugTypeKHR(Id const componentType, Id const s
     return type->getResultId();
 }
 
-Id Builder::makeMemberDebugType(Id const memberType, StructMemberDebugInfo const& debugTypeLoc)
+Id Builder::makeMemberDebugType(Id const memberDebugType, StructMemberDebugInfo const& debugTypeLoc)
 {
-    assert(getDebugType(memberType) != NoType);
+    assert(memberDebugType != NoType);
 
     Instruction* type = new Instruction(getUniqueId(), makeVoidType(), Op::OpExtInst);
     type->reserveOperands(10);
@@ -1300,7 +1343,7 @@ Id Builder::makeMemberDebugType(Id const memberType, StructMemberDebugInfo const
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeMember);
     type->addIdOperand(getStringId(debugTypeLoc.name)); // name id
     type->addIdOperand(debugTypeLoc.debugTypeOverride != 0 ? debugTypeLoc.debugTypeOverride
-                                                           : getDebugType(memberType)); // type id
+                                                           : memberDebugType); // type id
     type->addIdOperand(makeDebugSource(currentFileId));                            // source id
     type->addIdOperand(makeUintConstant(debugTypeLoc.line));   // line id TODO: currentLine is always zero
     type->addIdOperand(makeUintConstant(debugTypeLoc.column)); // TODO: column id
@@ -1322,7 +1365,7 @@ Id Builder::makeCompositeDebugType(std::vector<Id> const& memberTypes, std::vect
     std::vector<Id> memberDebugTypes;
     assert(memberTypes.size() == memberDebugInfo.size());
     for (size_t i = 0; i < memberTypes.size(); i++) {
-        if (getDebugType(memberTypes[i]) != NoType) {
+        if (memberTypes[i] != NoType) {
             memberDebugTypes.emplace_back(makeMemberDebugType(memberTypes[i], memberDebugInfo[i]));
         }
     }
@@ -1357,6 +1400,9 @@ Id Builder::makeCompositeDebugType(std::vector<Id> const& memberTypes, std::vect
 // DebugInfoNone, and Name must start with @ to avoid clashes with user defined names.
 Id Builder::makeOpaqueDebugType(char const* const name)
 {
+    if (auto it = opaqueDebugTypeIds.find(name); it != opaqueDebugTypeIds.end())
+        return it->second;
+
     // Create The structure debug type.
     Instruction* type = new Instruction(getUniqueId(), makeVoidType(), Op::OpExtInst);
     type->reserveOperands(11);
@@ -1376,6 +1422,7 @@ Id Builder::makeOpaqueDebugType(char const* const name)
     groupedDebugTypes[NonSemanticShaderDebugInfoDebugTypeComposite].push_back(type);
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
+    opaqueDebugTypeIds.emplace(name, type->getResultId());
 
     return type->getResultId();
 }
@@ -1409,19 +1456,20 @@ Id Builder::makePointerDebugType(StorageClass storageClass, Id const baseType)
     return type->getResultId();
 }
 
-// Emit a OpExtInstWithForwardRefsKHR nonsemantic instruction for a pointer debug type
-// where we don't have the pointee yet. Since we don't have the pointee yet, it just
-// points to itself and we rely on patching it later.
-Id Builder::makeForwardPointerDebugType(StorageClass storageClass)
+// Use a forward reference only while the pointee is unknown. A source composite
+// reused from an earlier declaration must instead use an ordinary OpExtInst.
+Id Builder::makeForwardPointerDebugType(StorageClass storageClass, Id pointeeDebugType)
 {
     const Id scID = makeUintConstant(storageClass);
 
-    this->addExtension(spv::E_SPV_KHR_relaxed_extended_instruction);
+    if (pointeeDebugType == NoType)
+        this->addExtension(spv::E_SPV_KHR_relaxed_extended_instruction);
 
-    Instruction *type = new Instruction(getUniqueId(), makeVoidType(), Op::OpExtInstWithForwardRefsKHR);
+    const Op opcode = pointeeDebugType == NoType ? Op::OpExtInstWithForwardRefsKHR : Op::OpExtInst;
+    Instruction *type = new Instruction(getUniqueId(), makeVoidType(), opcode);
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypePointer);
-    type->addIdOperand(type->getResultId());
+    type->addIdOperand(pointeeDebugType == NoType ? type->getResultId() : pointeeDebugType);
     type->addIdOperand(scID);
     type->addIdOperand(makeUintConstant(0));
 
@@ -1430,6 +1478,12 @@ Id Builder::makeForwardPointerDebugType(StorageClass storageClass)
     module.mapInstruction(type);
 
     return type->getResultId();
+}
+
+void Builder::setDebugPointerPointee(Id pointerDebugType, Id pointeeDebugType)
+{
+    assert(pointeeDebugType != NoType);
+    module.getInstruction(pointerDebugType)->setIdOperand(2, pointeeDebugType);
 }
 
 Id Builder::makeDebugSource(const Id fileName) {
@@ -1805,10 +1859,17 @@ Id Builder::getContainedTypeId(Id typeId, int member) const
 Id Builder::getResultingAccessChainType() const
 {
     assert(accessChain.base != NoResult);
-    Id typeId = getTypeId(accessChain.base);
+    Id typeId;
 
-    assert(isPointerType(typeId));
-    typeId = getContainedTypeId(typeId);
+    // A descriptor heap base is an untyped pointer; the index chain walks the
+    // descriptor type, as in createDescHeapAccessChain().
+    if (accessChain.descHeapInfo.descTy != NoResult)
+        typeId = accessChain.descHeapInfo.descTy;
+    else {
+        typeId = getTypeId(accessChain.base);
+        assert(isPointerType(typeId));
+        typeId = getContainedTypeId(typeId);
+    }
 
     for (int i = 0; i < (int)accessChain.indexChain.size(); ++i) {
         if (isStructType(typeId)) {
@@ -1888,7 +1949,7 @@ Id Builder::findScalarConstant(Op typeClass, Op opcode, Id typeId, unsigned valu
 {
     ScalarConstantKey key{ enumCast(typeClass), enumCast(opcode), typeId, value, 0 };
     auto it = groupedScalarConstantResultIDs.find(key);
-    return (it != groupedScalarConstantResultIDs.end()) ? it->second : 0;
+    return (it != groupedScalarConstantResultIDs.end()) ? it->second : NoResult;
 }
 
 // Version of findScalarConstant (see above) for scalars that take two operands (e.g. a 'double' or 'int64').
@@ -1896,7 +1957,7 @@ Id Builder::findScalarConstant(Op typeClass, Op opcode, Id typeId, unsigned v1, 
 {
     ScalarConstantKey key{ enumCast(typeClass), enumCast(opcode), typeId, v1, v2 };
     auto it = groupedScalarConstantResultIDs.find(key);
-    return (it != groupedScalarConstantResultIDs.end()) ? it->second : 0;
+    return (it != groupedScalarConstantResultIDs.end()) ? it->second : NoResult;
 }
 
 // Return true if consuming 'opcode' means consuming a constant.
@@ -2827,7 +2888,7 @@ Function* Builder::makeFunctionEntry(Decoration precision, Id returnType, const 
 {
     // Make the function and initial instructions in it
     Id typeId = makeFunctionType(returnType, paramTypes);
-    Id firstParamId = paramTypes.size() == 0 ? 0 : getUniqueIds((int)paramTypes.size());
+    Id firstParamId = paramTypes.size() == 0 ? NoType : getUniqueIds((int)paramTypes.size());
     Id funcId = getUniqueId();
     Function* function = new Function(funcId, returnType, typeId, firstParamId, linkType, name, module);
 
@@ -2935,6 +2996,35 @@ Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
     return funcId;
+}
+
+Id Builder::makeDebugEntryPoint(Function* function, const char* compilerSignature, const char* commandLineArguments,
+                                const char* currentWorkingDirectory)
+{
+    assert(function != nullptr);
+    assert(compilerSignature != nullptr);
+    assert(commandLineArguments != nullptr);
+
+    const Id debugFunction = getDebugFunction(function->getId());
+    assert(debugFunction != NoResult);
+
+    if (currentWorkingDirectory != nullptr)
+        requireNonSemanticShaderDebugInfoVersion(NonSemanticShaderDebugInfoVersion);
+
+    const Id entryPointId = getUniqueId();
+    auto entryPoint = new Instruction(entryPointId, makeVoidType(), Op::OpExtInst);
+    entryPoint->reserveOperands(currentWorkingDirectory == nullptr ? 6 : 7);
+    entryPoint->addIdOperand(nonSemanticShaderDebugInfo);
+    entryPoint->addImmediateOperand(NonSemanticShaderDebugInfoDebugEntryPoint);
+    entryPoint->addIdOperand(debugFunction);
+    entryPoint->addIdOperand(makeDebugCompilationUnit());
+    entryPoint->addIdOperand(getStringId(compilerSignature));
+    entryPoint->addIdOperand(getStringId(commandLineArguments));
+    if (currentWorkingDirectory != nullptr)
+        entryPoint->addIdOperand(getStringId(currentWorkingDirectory));
+    constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(entryPoint));
+    module.mapInstruction(entryPoint);
+    return entryPointId;
 }
 
 Id Builder::makeDebugLexicalBlock(uint32_t line, uint32_t column) {
@@ -3318,6 +3408,8 @@ Id Builder::createDescHeapAccessChain()
 
     // First descriptor heap access chain
     Id chain = createUntypedAccessChain(heapBaseTy, heapBase, heapOffsets);
+    if (!accessChain.descHeapInfo.sourceName.empty())
+        addName(chain, accessChain.descHeapInfo.sourceName.c_str());
 
     // Create OpBufferPointer for loading target buffer descriptor
     if (storageClass == spv::StorageClass::Uniform || storageClass == spv::StorageClass::StorageBuffer) {
@@ -3685,9 +3777,63 @@ Id Builder::createOp(Op opCode, Id typeId, const std::vector<IdImmediate>& opera
     return op->getResultId();
 }
 
+Id Builder::tryFoldSpecConstantOp(Op opCode, Id typeId, const std::vector<Id>& operands,
+    const std::vector<unsigned>& literals)
+{
+    // Fold the scalar 32-bit arithmetic used for descriptor heap layouts. Only
+    // OpConstant operands have known values here; specialization constants and
+    // OpConstantSizeOfEXT must retain their specialization-time dependencies.
+    const auto isInt32Constant = [this](Id id) {
+        return isConstantScalar(id) && getTypeClass(getTypeId(id)) == Op::OpTypeInt &&
+               getScalarTypeWidth(getTypeId(id)) == 32;
+    };
+    if (literals.empty() && operands.size() == 2 &&
+        isInt32Constant(operands[0]) && isInt32Constant(operands[1])) {
+        const uint32_t left = getConstantScalar(operands[0]);
+        const uint32_t right = getConstantScalar(operands[1]);
+        if (opCode == Op::OpUGreaterThan && isBoolType(typeId))
+            return makeBoolConstant(left > right);
+
+        if (getTypeClass(typeId) == Op::OpTypeInt && getScalarTypeWidth(typeId) == 32) {
+            // Unsigned arithmetic preserves SPIR-V's wraparound semantics for
+            // both signed and unsigned integer result types.
+            switch (opCode) {
+            case Op::OpIAdd:
+                return makeIntConstant(typeId, left + right, false);
+            case Op::OpISub:
+                return makeIntConstant(typeId, left - right, false);
+            case Op::OpIMul:
+                return makeIntConstant(typeId, left * right, false);
+            case Op::OpUMod:
+                if (right != 0)
+                    return makeIntConstant(typeId, left % right, false);
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    // Selecting the maximum alignment uses a boolean comparison followed by an
+    // integer select. Fold both so subsequent layout arithmetic stays constant.
+    if (literals.empty() && opCode == Op::OpSelect && operands.size() == 3 &&
+        isInt32Constant(operands[1]) && isInt32Constant(operands[2]) &&
+        getTypeId(operands[1]) == typeId && getTypeId(operands[2]) == typeId) {
+        if (getOpCode(operands[0]) == Op::OpConstantTrue)
+            return operands[1];
+        if (getOpCode(operands[0]) == Op::OpConstantFalse)
+            return operands[2];
+    }
+
+    return NoResult;
+}
+
 Id Builder::createSpecConstantOp(Op opCode, Id typeId, const std::vector<Id>& operands,
     const std::vector<unsigned>& literals)
 {
+    const Id folded = tryFoldSpecConstantOp(opCode, typeId, operands, literals);
+    if (folded != NoResult)
+        return folded;
+
     Instruction* op = new Instruction(getUniqueId(), typeId, Op::OpSpecConstantOp);
     op->reserveOperands(operands.size() + literals.size() + 1);
     op->addImmediateOperand((unsigned) opCode);
@@ -3868,6 +4014,25 @@ Id Builder::createBuiltinCall(Id resultType, Id builtins, int entryPoint, const 
     inst->addImmediateOperand(entryPoint);
     for (int arg = 0; arg < (int)args.size(); ++arg)
         inst->addIdOperand(args[arg]);
+
+    addInstruction(std::unique_ptr<Instruction>(inst));
+
+    return inst->getResultId();
+}
+
+// Comments in header
+Id Builder::createBuiltinCall(Id resultType, Id builtins, int entryPoint, const std::vector<IdImmediate>& args)
+{
+    Instruction* inst = new Instruction(getUniqueId(), resultType, Op::OpExtInst);
+    inst->reserveOperands(args.size() + 2);
+    inst->addIdOperand(builtins);
+    inst->addImmediateOperand(entryPoint);
+    for (auto it = args.cbegin(); it != args.cend(); ++it) {
+        if (it->isId)
+            inst->addIdOperand(it->word);
+        else
+            inst->addImmediateOperand(it->word);
+    }
 
     addInstruction(std::unique_ptr<Instruction>(inst));
 
@@ -4472,8 +4637,17 @@ Id Builder::createMatrixConstructor(Decoration precision, const std::vector<Id>&
 
     // initialize the array to the identity matrix
     Id ids[maxMatrixSize][maxMatrixSize];
-    Id  one = (bitCount == 64 ? makeDoubleConstant(1.0) : makeFloatConstant(1.0));
-    Id zero = (bitCount == 64 ? makeDoubleConstant(0.0) : makeFloatConstant(0.0));
+    Id one, zero;
+    if (bitCount == 64) {
+        one = makeDoubleConstant(1.0);
+        zero = makeDoubleConstant(0.0);
+    } else if (bitCount == 16) {
+        one = makeFloat16Constant(1.0);
+        zero = makeFloat16Constant(0.0);
+    } else {
+        one = makeFloatConstant(1.0);
+        zero = makeFloatConstant(0.0);
+    }
     for (int col = 0; col < 4; ++col) {
         for (int row = 0; row < 4; ++row) {
             if (col == row)
@@ -4726,6 +4900,7 @@ void Builder::clearAccessChain()
     accessChain.coherentFlags.clear();
     accessChain.alignment = 0;
     accessChain.descHeapInfo.descHeapBaseTy = NoResult;
+    accessChain.descHeapInfo.sourceName.clear();
     accessChain.descHeapInfo.descHeapBaseOffset = NoResult;
     accessChain.descHeapInfo.descHeapIndexChain.clear();
     accessChain.descHeapInfo.descTy = NoResult;
@@ -4809,17 +4984,23 @@ void Builder::accessChainStore(Id rvalue, Decoration nonUniform, spv::MemoryAcce
         // dynamic component should be gone
         assert(accessChain.component == NoResult);
 
-        // If swizzle still exists, it may be out-of-order, we must load the target vector,
-        // extract and insert elements to perform writeMask and/or swizzle.
-        if (accessChain.swizzle.size() > 0) {
-            Id tempBaseId = createLoad(base, spv::NoPrecision);
-            source = createLvalueSwizzle(getTypeId(tempBaseId), tempBaseId, source, accessChain.swizzle);
-        }
-
         // take LSB of alignment
         alignment = alignment & ~(alignment & (alignment-1));
         if (getStorageClass(base) == StorageClass::PhysicalStorageBufferEXT) {
             memoryAccess = (spv::MemoryAccessMask)(memoryAccess | spv::MemoryAccessMask::Aligned);
+        }
+
+        // If swizzle still exists, it may be out-of-order, we must load the target vector,
+        // extract and insert elements to perform writeMask and/or swizzle.
+        if (accessChain.swizzle.size() > 0) {
+            // The read-modify-write load hits the same pointer as the store, so it needs the
+            // same memory operands (while flipping MakePointerAvailable to Visible).
+            // In particular a PhysicalStorageBuffer access must carry Aligned.
+            auto loadAccess = memoryAccess & ~spv::MemoryAccessMask::MakePointerAvailableKHR;
+            if (anySet(memoryAccess, spv::MemoryAccessMask::MakePointerAvailableKHR))
+                loadAccess = loadAccess | spv::MemoryAccessMask::MakePointerVisibleKHR;
+            Id tempBaseId = createLoad(base, spv::NoPrecision, loadAccess, scope, alignment);
+            source = createLvalueSwizzle(getTypeId(tempBaseId), tempBaseId, source, accessChain.swizzle);
         }
 
         createStore(source, base, memoryAccess, scope, alignment);

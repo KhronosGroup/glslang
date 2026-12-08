@@ -105,6 +105,7 @@ public:
     virtual const TFunction* getAsFunction() const { return nullptr; }
     virtual TVariable* getAsVariable() { return nullptr; }
     virtual const TVariable* getAsVariable() const { return nullptr; }
+    virtual TAnonMember* getAsAnonMember() { return nullptr; }
     virtual const TAnonMember* getAsAnonMember() const { return nullptr; }
     virtual const TType& getType() const = 0;
     virtual TType& getWritableType() = 0;
@@ -195,11 +196,17 @@ public:
             (*memberExtensions)[member].push_back(exts[e]);
     }
     virtual bool hasMemberExtensions() const { return memberExtensions != nullptr; }
-    virtual int getNumMemberExtensions(int member) const 
+    virtual int getNumMemberExtensions(int member) const
     {
         return memberExtensions == nullptr ? 0 : (int)(*memberExtensions)[member].size();
     }
     virtual const char** getMemberExtensions(int member) const { return (*memberExtensions)[member].data(); }
+    // Keep the per-member lists aligned with the members when one is erased.
+    virtual void eraseMemberExtensions(int member)
+    {
+        if (memberExtensions != nullptr)
+            memberExtensions->erase(memberExtensions->begin() + member);
+    }
 
     virtual void dump(TInfoSink& infoSink, bool complete = false) const;
 
@@ -398,7 +405,9 @@ public:
     virtual TAnonMember* clone() const override;
     virtual ~TAnonMember() { }
 
+    virtual TAnonMember* getAsAnonMember() override { return this; }
     virtual const TAnonMember* getAsAnonMember() const override { return this; }
+    virtual TVariable& getAnonContainer() { return anonContainer; }
     virtual const TVariable& getAnonContainer() const { return anonContainer; }
     virtual unsigned int getMemberNumber() const { return memberNumber; }
 
@@ -763,7 +772,7 @@ public:
     void amendSymbolIdLevel(TSymbol& symbol)
     {
         // clamp level to avoid overflow
-        uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? MaxLevelInUniqueID : currentLevel();
+        uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? (uint64_t)MaxLevelInUniqueID : (uint64_t)currentLevel();
         uint64_t symbolId = symbol.getUniqueId();
         symbolId &= uniqueIdMask;
         symbolId |= (level << LevelFlagBitOffset);
@@ -912,55 +921,18 @@ public:
         } while (level >= 0);
     }
 
-    void relateToOperator(const char* name, TOperator op)
-    {
-        for (unsigned int level = 0; level < table.size(); ++level)
-            table[level]->relateToOperator(name, op);
-    }
+    void relateToOperator(const char* name, TOperator op);
 
-    void setFunctionExtensions(const char* name, int num, const char* const extensions[])
-    {
-        for (unsigned int level = 0; level < table.size(); ++level)
-            table[level]->setFunctionExtensions(name, num, extensions);
-    }
+    void setFunctionExtensions(const char* name, int num, const char* const extensions[]);
 
-    void setFunctionExtensionsCallback(const char* name, std::function<std::vector<const char *>(const char *)> const &func)
-    {
-        for (unsigned int level = 0; level < table.size(); ++level)
-            table[level]->setFunctionExtensionsCallback(name, func);
-    }
+    void setFunctionExtensionsCallback(const char* name,
+                                       std::function<std::vector<const char*>(const char*)> const& func);
 
-    void setSingleFunctionExtensions(const char* name, int num, const char* const extensions[])
-    {
-        for (unsigned int level = 0; level < table.size(); ++level)
-            table[level]->setSingleFunctionExtensions(name, num, extensions);
-    }
+    void setSingleFunctionExtensions(const char* name, int num, const char* const extensions[]);
 
-    void setVariableExtensions(const char* name, int numExts, const char* const extensions[])
-    {
-        TSymbol* symbol = find(TString(name));
-        if (symbol == nullptr)
-            return;
+    void setVariableExtensions(const char* name, int numExts, const char* const extensions[]);
 
-        symbol->setExtensions(numExts, extensions);
-    }
-
-    void setVariableExtensions(const char* blockName, const char* name, int numExts, const char* const extensions[])
-    {
-        TSymbol* symbol = find(TString(blockName));
-        if (symbol == nullptr)
-            return;
-        TVariable* variable = symbol->getAsVariable();
-        assert(variable != nullptr);
-
-        const TTypeList& structure = *variable->getAsVariable()->getType().getStruct();
-        for (int member = 0; member < (int)structure.size(); ++member) {
-            if (structure[member].type->getFieldName().compare(name) == 0) {
-                variable->setMemberExtensions(member, numExts, extensions);
-                return;
-            }
-        }
-    }
+    void setVariableExtensions(const char* blockName, const char* name, int numExts, const char* const extensions[]);
 
     long long getMaxSymbolId() { return uniqueId; }
     void dump(TInfoSink& infoSink, bool complete = false) const;
@@ -977,7 +949,7 @@ public:
     // Add current level in the high-bits of unique id
     void updateUniqueIdLevelFlag() {
         // clamp level to avoid overflow
-        uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? MaxLevelInUniqueID : currentLevel();
+        uint64_t level = (uint32_t)currentLevel() > MaxLevelInUniqueID ? (uint64_t)MaxLevelInUniqueID : (uint64_t)currentLevel();
         uniqueId &= uniqueIdMask;
         uniqueId |= (level << LevelFlagBitOffset);
     }

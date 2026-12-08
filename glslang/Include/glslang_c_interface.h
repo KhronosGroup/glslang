@@ -240,6 +240,11 @@ typedef struct glslang_spv_options_s {
     bool emit_nonsemantic_shader_debug_source;
     bool compile_only;
     bool optimize_allow_expanded_id_bound;
+    /* Optional metadata overrides for reproducing compilation */
+    const char* compiler_signature;
+    const char* command_line_arguments;
+    const char* current_working_directory;
+    bool emit_source_file_name;
 } glslang_spv_options_t;
 
 #ifdef __cplusplus
@@ -254,7 +259,13 @@ GLSLANG_EXPORT void glslang_finalize_process(void);
 GLSLANG_EXPORT glslang_shader_t* glslang_shader_create(const glslang_input_t* input);
 GLSLANG_EXPORT void glslang_shader_delete(glslang_shader_t* shader);
 GLSLANG_EXPORT void glslang_shader_set_preamble(glslang_shader_t* shader, const char* s);
+// Set a different entry point than main in GLSL that will be renamed to value set by glslang_shader_set_entry_point (SPIRV only).
+GLSLANG_EXPORT void glslang_shader_set_source_entry_point(glslang_shader_t* shader, const char* s);
+// Set a different entry point than main in output target (SPIRV only).
 GLSLANG_EXPORT void glslang_shader_set_entry_point(glslang_shader_t* shader, const char* s);
+// Invert the Y component of the position output (pos.y = -pos.y).
+// Applies to GLSL and HLSL vertex, geometry, and tessellation evaluation shaders.
+// Disabled by default; call before glslang_shader_parse().
 GLSLANG_EXPORT void glslang_shader_set_invert_y(glslang_shader_t* shader, bool y);
 GLSLANG_EXPORT void glslang_shader_shift_binding(glslang_shader_t* shader, glslang_resource_type_t res, unsigned int base);
 GLSLANG_EXPORT void glslang_shader_shift_binding_for_set(glslang_shader_t* shader, glslang_resource_type_t res, unsigned int base, unsigned int set);

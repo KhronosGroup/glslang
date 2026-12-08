@@ -212,7 +212,7 @@ bool TParseContext::parseShaderStrings(TPpContext& ppContext, TInputScanner& inp
 void TParseContext::parserError(const char* s)
 {
     if (! getScanner()->atEndOfInput() || numErrors == 0)
-        error(getCurrentLoc(), "", "", s, "");
+        error(getCurrentLoc(), "", "", "%s", s);
     else
         error(getCurrentLoc(), "compilation terminated", "", "");
 }
@@ -323,9 +323,12 @@ void TParseContext::setInvariant(const TSourceLoc& loc, const char* builtin) {
     TSymbol* symbol = symbolTable.find(builtin);
     if (symbol && symbol->getType().getQualifier().isPipeOutput()) {
         if (intermediate.inIoAccessed(builtin))
-            warn(loc, "changing qualification after use", "invariant", builtin);
+            warn(loc, "changing qualification after use", "invariant", "%s", builtin);
         TSymbol* csymbol = symbolTable.copyUp(symbol);
-        csymbol->getWritableType().getQualifier().invariant = true;
+        if (csymbol)
+            csymbol->getWritableType().getQualifier().invariant = true;
+        else
+            warn(loc, "cannot make invariant after another member of its block was declared", builtin, "");
     }
 }
 
@@ -419,31 +422,47 @@ void TParseContext::handlePragma(const TSourceLoc& loc, const TVector<TString>& 
         warn(loc, "not implemented", "#pragma once", "");
     } else if (tokens[0].compare("glslang_binary_double_output") == 0) {
         intermediate.setBinaryDoubleOutput();
-    } else if (spvVersion.spv > 0 && tokens[0].compare("STDGL") == 0 &&
-               tokens.size() >= 4 &&
-               tokens[1].compare("invariant") == 0 && tokens[3].compare("all") == 0) {
-        intermediate.setInvariantAll();
-        // Set all builtin out variables invariant if declared
-        setInvariant(loc, "gl_Position");
-        setInvariant(loc, "gl_PointSize");
-        setInvariant(loc, "gl_ClipDistance");
-        setInvariant(loc, "gl_CullDistance");
-        setInvariant(loc, "gl_TessLevelOuter");
-        setInvariant(loc, "gl_TessLevelInner");
-        setInvariant(loc, "gl_PrimitiveID");
-        setInvariant(loc, "gl_Layer");
-        setInvariant(loc, "gl_ViewportIndex");
-        setInvariant(loc, "gl_FragDepth");
-        setInvariant(loc, "gl_SampleMask");
-        setInvariant(loc, "gl_ClipVertex");
-        setInvariant(loc, "gl_FrontColor");
-        setInvariant(loc, "gl_BackColor");
-        setInvariant(loc, "gl_FrontSecondaryColor");
-        setInvariant(loc, "gl_BackSecondaryColor");
-        setInvariant(loc, "gl_TexCoord");
-        setInvariant(loc, "gl_FogFragCoord");
-        setInvariant(loc, "gl_FragColor");
-        setInvariant(loc, "gl_FragData");
+    } else if (spvVersion.spv > 0 && tokens[0].compare("STDGL") == 0) {
+        // The only valid STDGL pragma is #pragma STDGL invariant(all)
+        if (tokens.size() > 5)
+            error(loc, "extra tokens", "#pragma", "");
+
+        if (tokens.size() < 5) {
+            error(loc, "truncated STDGL declaration", "#pragma", "");
+            return;
+        }
+        if (tokens[2].compare("(") != 0
+            && tokens[4].compare(")") != 0)
+            error(loc, "Invalid STDGL declaration", "#pragma", "");
+        if (tokens[1].compare("invariant") == 0) {
+            if(tokens[3].compare("all") != 0)
+                error(loc, "Invalid STDGL invariant declaration:", "#pragma", "'%s' (expected 'all')", tokens[3].c_str());
+
+            intermediate.setInvariantAll();
+            // Set all builtin out variables invariant if declared
+            setInvariant(loc, "gl_Position");
+            setInvariant(loc, "gl_PointSize");
+            setInvariant(loc, "gl_ClipDistance");
+            setInvariant(loc, "gl_CullDistance");
+            setInvariant(loc, "gl_TessLevelOuter");
+            setInvariant(loc, "gl_TessLevelInner");
+            setInvariant(loc, "gl_PrimitiveID");
+            setInvariant(loc, "gl_Layer");
+            setInvariant(loc, "gl_ViewportIndex");
+            setInvariant(loc, "gl_FragDepth");
+            setInvariant(loc, "gl_SampleMask");
+            setInvariant(loc, "gl_ClipVertex");
+            setInvariant(loc, "gl_FrontColor");
+            setInvariant(loc, "gl_BackColor");
+            setInvariant(loc, "gl_FrontSecondaryColor");
+            setInvariant(loc, "gl_BackSecondaryColor");
+            setInvariant(loc, "gl_TexCoord");
+            setInvariant(loc, "gl_FogFragCoord");
+            setInvariant(loc, "gl_FragColor");
+            setInvariant(loc, "gl_FragData");
+        } else {
+            error(loc, "Unknown STDGL declaration:", "#pragma", "%s", tokens[1].c_str());
+        }
     }
 }
 
@@ -633,15 +652,15 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
             base->getWritableType().setImplicitlySized(true);
             if (base->getQualifier().builtIn == EbvClipDistance &&
                 indexValue >= resources.maxClipDistances) {
-                error(loc, "gl_ClipDistance", "[", "array index out of range '%d'", indexValue);
+                error(loc, "gl_ClipDistance", "[", "array index out of range '%lld'", (long long)indexValue);
             }
             else if (base->getQualifier().builtIn == EbvCullDistance &&
                 indexValue >= resources.maxCullDistances) {
-                error(loc, "gl_CullDistance", "[", "array index out of range '%d'", indexValue);
+                error(loc, "gl_CullDistance", "[", "array index out of range '%lld'", (long long)indexValue);
             }
             else if (base->getQualifier().builtIn == EbvSampleMask &&
                 indexValue >= (resources.maxSamples + 31) / 32) {
-                error(loc, "gl_SampleMask", "[", "array index out of range '%d'", indexValue);
+                error(loc, "gl_SampleMask", "[", "array index out of range '%lld'", (long long)indexValue);
             }
             // For 2D per-view builtin arrays, update the inner dimension size in parent type
             if (base->getQualifier().isPerView() && base->getQualifier().builtIn != EbvNone) {
@@ -747,7 +766,7 @@ void TParseContext::makeEditable(TSymbol*& symbol)
     TParseContextBase::makeEditable(symbol);
 
     // See if it's tied to IO resizing
-    if (isIoResizeArray(symbol->getType()))
+    if (symbol && isIoResizeArray(symbol->getType()))
         ioArraySymbolResizeList.push_back(symbol);
 }
 
@@ -792,7 +811,7 @@ void TParseContext::ioArrayCheck(const TSourceLoc& loc, const TType& type, const
 {
     if (! type.isArray() && ! symbolTable.atBuiltInLevel()) {
         if (type.getQualifier().isArrayedIo(language) && !type.getQualifier().layoutPassthrough)
-            error(loc, "type must be an array:", type.getStorageQualifierString(), identifier.c_str());
+            error(loc, "type must be an array:", type.getStorageQualifierString(), "%s", identifier.c_str());
     }
 }
 
@@ -900,15 +919,15 @@ void TParseContext::checkIoArrayConsistency(const TSourceLoc& loc, int requiredS
         type.changeOuterArraySize(requiredSize);
     else if (type.getOuterArraySize() != requiredSize) {
         if (language == EShLangGeometry)
-            error(loc, "inconsistent input primitive for array size of", feature, name.c_str());
+            error(loc, "inconsistent input primitive for array size of", feature, "%s", name.c_str());
         else if (language == EShLangTessControl)
-            error(loc, "inconsistent output number of vertices for array size of", feature, name.c_str());
+            error(loc, "inconsistent output number of vertices for array size of", feature, "%s", name.c_str());
         else if (language == EShLangFragment) {
             if (type.getOuterArraySize() > requiredSize)
-                error(loc, " cannot be greater than 3 for pervertexEXT", feature, name.c_str());
+                error(loc, " cannot be greater than 3 for pervertexEXT", feature, "%s", name.c_str());
         }
         else if (language == EShLangMesh)
-            error(loc, "inconsistent output array size of", feature, name.c_str());
+            error(loc, "inconsistent output array size of", feature, "%s", name.c_str());
         else
             assert(0);
     }
@@ -1011,7 +1030,7 @@ TIntermTyped* TParseContext::handleDotDereference(const TSourceLoc& loc, TInterm
             profileRequires(loc, ~EEsProfile, 420, E_GL_ARB_shading_language_420pack, feature);
         } else if (!base->getType().isCoopMat() && !base->getType().isCoopVecOrLongVector()) {
             bool enhanced = intermediate.getEnhancedMsgs();
-            error(loc, "does not operate on this type:", field.c_str(), base->getType().getCompleteString(enhanced).c_str());
+            error(loc, "does not operate on this type:", field.c_str(), "%s", base->getType().getCompleteString(enhanced).c_str());
             return base;
         }
 
@@ -1026,13 +1045,13 @@ TIntermTyped* TParseContext::handleDotDereference(const TSourceLoc& loc, TInterm
     // It's not .length() if we get to here.
 
     if (base->isArray()) {
-        error(loc, "cannot apply to an array:", ".", field.c_str());
+        error(loc, "cannot apply to an array:", ".", "%s", field.c_str());
 
         return base;
     }
 
     if (base->getType().isCoopMat()) {
-        error(loc, "cannot apply to a cooperative matrix type:", ".", field.c_str());
+        error(loc, "cannot apply to a cooperative matrix type:", ".", "%s", field.c_str());
         return base;
     }
 
@@ -1085,14 +1104,14 @@ TIntermTyped* TParseContext::handleDotDereference(const TSourceLoc& loc, TInterm
             if (baseSymbol->getAsSymbolNode() != nullptr) {
                 TString structName;
                 structName.append("\'").append(baseSymbol->getAsSymbolNode()->getName().c_str()).append("\'");
-                error(loc, "no such field in structure", field.c_str(), structName.c_str());
+                error(loc, "no such field in structure", field.c_str(), "%s", structName.c_str());
             } else {
                 error(loc, "no such field in structure", field.c_str(), "");
             }
         }
     } else
         error(loc, "does not apply to this type:", field.c_str(),
-          base->getType().getCompleteString(intermediate.getEnhancedMsgs()).c_str());
+          "%s", base->getType().getCompleteString(intermediate.getEnhancedMsgs()).c_str());
 
     // Propagate noContraction up the dereference chain
     if (base->getQualifier().isNoContraction())
@@ -1549,7 +1568,7 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                         i == 1) {
                         TStorageQualifier storage = arg->getAsTyped()->getType().getQualifier().storage;
                         if (storage != EvqBuffer && storage != EvqShared) {
-                            error(arguments->getLoc(), "buffer argument must be in buffer or shared storage", 
+                            error(arguments->getLoc(), "buffer argument must be in buffer or shared storage",
                                   fnCandidate->getName().c_str(), "");
                         }
                     }
@@ -1604,6 +1623,10 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                 TType longVectorResultType(EbtVoid);
                 handleLongVectorBuiltin(loc, fnCandidate, &longVectorResultType, arguments);
                 result->setType(longVectorResultType);
+                // The type was copied from an argument; a const argument must not make
+                // an unfolded call look like a constant.
+                if (result->getAsConstantUnion() == nullptr)
+                    result->getWritableType().getQualifier().makeTemporary();
             }
 
             // Convert 'out' arguments.  If it was a constant folded built-in, it won't be an aggregate anymore.
@@ -1624,15 +1647,26 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
 
             if (result->getAsTyped()->getType().isCoopVecOrLongVector() &&
                !result->getAsTyped()->getType().isParameterized()) {
-                if (auto unaryNode = result->getAsUnaryNode())
-                    result->setType(unaryNode->getOperand()->getAsTyped()->getType());
-                else
-                    result->setType(result->getAsAggregate()->getSequence()[0]->getAsTyped()->getType());
+                // Take the type parameters from the first argument. The result may already
+                // be a folded constant rather than an aggregate, and a const argument must
+                // not make an unfolded call look like a constant.
+                const TIntermTyped* firstArg = fnCandidate->getParamCount() == 1 || !arguments->getAsAggregate()
+                                                   ? arguments->getAsTyped()
+                                                   : arguments->getAsAggregate()->getSequence()[0]->getAsTyped();
+                result->setType(firstArg->getType());
+                if (result->getAsConstantUnion() == nullptr)
+                    result->getWritableType().getQualifier().makeTemporary();
             }
 
             if (fnCandidate->getBuiltInOp() == EOpConstructSaturated) {
                 // result type is taken from the first parameter
-                result->setType(result->getAsAggregate()->getSequence()[0]->getAsTyped()->getType());
+                TIntermAggregate* aggregate = result->getAsAggregate();
+                if (aggregate != nullptr && aggregate->getSequence().size() == 2)
+                    result->setType(aggregate->getSequence()[0]->getAsTyped()->getType());
+                else if (aggregate == nullptr)
+                    // a call with the wrong argument count folds away from an aggregate and
+                    // never reaches builtInOpCheck; reject it here before SPIR-V generation
+                    error(loc, "requires exactly two parameters", "", "");
             }
         }
     }
@@ -1647,8 +1681,87 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
 
 void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFunction* fnCandidate, TIntermTyped* result, TIntermNode* arguments)
 {
+    // coopMatPerElementNV/EXT are declared with an empty prototype, so overload
+    // resolution accepts any argument list. Fewer than the required (result matrix,
+    // input matrix, per-element function) arguments is not passed as an aggregate,
+    // skips the validation below, and reaches SPIR-V generation, which dereferences
+    // operands[0] as the result matrix.
+    if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixPerElementOpNV) {
+        const TIntermAggregate* aggregate = arguments ? arguments->getAsAggregate() : nullptr;
+        if (aggregate == nullptr || aggregate->getSequence().size() < 3) {
+            error(loc, "expected a result matrix, an input matrix, and a per-element function",
+                  fnCandidate->getName().c_str(), "");
+            return;
+        }
+    }
+
     if (arguments && arguments->getAsAggregate()) {
         auto &sequence = arguments->getAsAggregate()->getSequence();
+
+        if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixReduceNV && sequence.size() == 4) {
+            static constexpr int CM_UseAcc = 2; // == gl_MatrixUseAccumulator
+            static constexpr int CM_ReduceRow = 1;
+            static constexpr int CM_ReduceColumn = 2;
+            static constexpr int CM_ReduceRowAndColumn = 3;
+            static constexpr int CM_Reduce2x2 = 4;
+
+            const TType& resultType = sequence[0]->getAsTyped()->getType();
+            const TType& matrixType = sequence[1]->getAsTyped()->getType();
+
+            if (resultType.getBasicType() != matrixType.getBasicType()) {
+                error(loc, "input and result component types must match", fnCandidate->getName().c_str(), "");
+            }
+            if (resultType.getCoopMatKHRuse() != CM_UseAcc || matrixType.getCoopMatKHRuse() != CM_UseAcc) {
+                error(loc, "input and result Use must be Accumulator", fnCandidate->getName().c_str(), "");
+            }
+
+            const TTypeParameters* resultParameters = resultType.getTypeParameters();
+            const TTypeParameters* matrixParameters = matrixType.getTypeParameters();
+            const TArraySizes* resultSizes = resultParameters ? resultParameters->arraySizes : nullptr;
+            const TArraySizes* matrixSizes = matrixParameters ? matrixParameters->arraySizes : nullptr;
+            const bool completeTypes = resultSizes && resultSizes->getNumDims() == 4 &&
+                                       matrixSizes && matrixSizes->getNumDims() == 4;
+            const auto knownDimensionMismatch = [](const TArraySizes& result, int resultIndex,
+                                                   const TArraySizes& matrix, int matrixIndex) {
+                return !result.elementEqual(matrix, resultIndex, matrixIndex) &&
+                       result.getDimNode(resultIndex) == nullptr && matrix.getDimNode(matrixIndex) == nullptr;
+            };
+            if (!completeTypes) {
+                error(loc, "incomplete cooperative matrix type parameters", fnCandidate->getName().c_str(), "");
+            } else if (knownDimensionMismatch(*resultSizes, 0, *matrixSizes, 0)) {
+                error(loc, "input and result scopes must match", fnCandidate->getName().c_str(), "");
+            }
+
+            const TIntermConstantUnion* maskConstant = sequence[2]->getAsConstantUnion();
+            if (maskConstant == nullptr) {
+                error(loc, "reduceMask must be a constant expression", fnCandidate->getName().c_str(), "");
+            } else {
+                const int mask = maskConstant->getConstArray()[0].getIConst();
+                if (mask != CM_ReduceRow && mask != CM_ReduceColumn &&
+                    mask != CM_ReduceRowAndColumn && mask != CM_Reduce2x2) {
+                    error(loc, "reduceMask must be a valid cooperative matrix reduction value",
+                          fnCandidate->getName().c_str(), "");
+                } else if (completeTypes) {
+                    if (mask == CM_ReduceRow && knownDimensionMismatch(*resultSizes, 1, *matrixSizes, 1)) {
+                        error(loc, "result rows must match input rows for a row reduction",
+                              fnCandidate->getName().c_str(), "");
+                    } else if (mask == CM_ReduceColumn && knownDimensionMismatch(*resultSizes, 2, *matrixSizes, 2)) {
+                        error(loc, "result columns must match input columns for a column reduction",
+                              fnCandidate->getName().c_str(), "");
+                    } else if (mask == CM_Reduce2x2 &&
+                               resultSizes->getDimNode(1) == nullptr && resultSizes->getDimNode(2) == nullptr &&
+                               matrixSizes->getDimNode(1) == nullptr && matrixSizes->getDimNode(2) == nullptr &&
+                               (static_cast<uint64_t>(resultSizes->getDimSize(1)) * 2 !=
+                                    static_cast<uint64_t>(matrixSizes->getDimSize(1)) ||
+                                static_cast<uint64_t>(resultSizes->getDimSize(2)) * 2 !=
+                                    static_cast<uint64_t>(matrixSizes->getDimSize(2)))) {
+                        error(loc, "result rows and columns must be half the input rows and columns for a 2x2 reduction",
+                              fnCandidate->getName().c_str(), "");
+                    }
+                }
+            }
+        }
+
         for (uint32_t i = 0; i < sequence.size(); ++i) {
             auto param = sequence[i];
             if (param->getAsTyped()->getBasicType() == EbtFunction) {
@@ -1673,6 +1786,10 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                 // error checking reduce function has matching parameters
                 if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixReduceNV) {
                     const TFunction* combineOp = symbolTable.find(param->getAsSymbolNode()->getMangledName())->getAsFunction();
+                    const TType& matrixType = sequence[1]->getAsTyped()->getType();
+                    const auto isMatrixComponentType = [&matrixType](const TType& type) {
+                        return type.getBasicType() == matrixType.getBasicType() && type.isScalar() && !type.isCoopMat();
+                    };
 
                     if (combineOp->getParamCount() != 2) {
                         error(loc, "must have two parameters", param->getAsSymbolNode()->getMangledName().c_str(), "");
@@ -1680,11 +1797,11 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
 
                     for (int i = 0; i < combineOp->getParamCount(); ++i) {
                         const TParameter& arg = (*combineOp)[i];
-                        if (sequence[1]->getAsTyped()->getType().getBasicType() != arg.type->getBasicType()) {
+                        if (!isMatrixComponentType(*arg.type)) {
                             error(loc, "parameter types must match cooperative matrix component type", param->getAsSymbolNode()->getMangledName().c_str(), "");
                         }
                     }
-                    if (sequence[1]->getAsTyped()->getType().getBasicType() != combineOp->getType().getBasicType()) {
+                    if (!isMatrixComponentType(combineOp->getType())) {
                         error(loc, "return type must match cooperative matrix component type", param->getAsSymbolNode()->getMangledName().c_str(), "");
                     }
                 }
@@ -1692,32 +1809,49 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                 // error checking perelement op has correct parameters
                 if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixPerElementOpNV) {
                     const TFunction* elemOp = symbolTable.find(param->getAsSymbolNode()->getMangledName())->getAsFunction();
+                    const TType& matrixType = sequence[1]->getAsTyped()->getType();
+                    const auto isMatrixComponentType = [&matrixType](const TType& type) {
+                        return type.getBasicType() == matrixType.getBasicType() && type.isScalar() && !type.isCoopMat();
+                    };
 
-                    if (sequence[1]->getAsTyped()->getType() != sequence[0]->getAsTyped()->getType()) {
+                    if (matrixType != sequence[0]->getAsTyped()->getType()) {
                         error(loc, "cooperative matrix input and result types must match", "", "");
                     }
 
                     if (elemOp->getParamCount() < 3) {
                         error(loc, "not enough parameters", param->getAsSymbolNode()->getMangledName().c_str(), "");
                     } else if (elemOp->getParamCount() != (int)sequence.size()) {
-                        error(loc, "number of parameters must match call to coopMatPerElementNV", param->getAsSymbolNode()->getMangledName().c_str(), "");
+                        error(loc, "number of parameters must match call to cooperative matrix per-element operation", param->getAsSymbolNode()->getMangledName().c_str(), "");
                     } else {
-                        if ((*elemOp)[0].type->getBasicType() != EbtUint || (*elemOp)[1].type->getBasicType() != EbtUint) {
+                        if ((*elemOp)[0].type->getBasicType() != EbtUint || !(*elemOp)[0].type->isScalar() ||
+                            (*elemOp)[0].type->isCoopMat() ||
+                            (*elemOp)[1].type->getBasicType() != EbtUint || !(*elemOp)[1].type->isScalar() ||
+                            (*elemOp)[1].type->isCoopMat()) {
                             error(loc, "row/column parameters must be uint32_t", param->getAsSymbolNode()->getMangledName().c_str(), "");
                         }
 
                         const TParameter& matArg = (*elemOp)[2];
-                        if (sequence[1]->getAsTyped()->getType().getBasicType() != matArg.type->getBasicType()) {
+                        if (!isMatrixComponentType(*matArg.type)) {
                             error(loc, "third parameter must match cooperative matrix component type", param->getAsSymbolNode()->getMangledName().c_str(), "");
                         }
 
                         for (int i = 3; i < elemOp->getParamCount(); ++i) {
                             const TParameter& arg = (*elemOp)[i];
-                            if (sequence[i]->getAsTyped()->getType().getBasicType() != arg.type->getBasicType()) {
+                            const TType& operandType = sequence[i]->getAsTyped()->getType();
+                            if (operandType.isCoopMat()) {
+                                if (operandType != matrixType) {
+                                    error(loc, "optional cooperative matrix types must match the input matrix type",
+                                          param->getAsSymbolNode()->getMangledName().c_str(), "");
+                                }
+                                if (!isMatrixComponentType(*arg.type)) {
+                                    error(loc, "parameters corresponding to cooperative matrices must match the matrix component type",
+                                          param->getAsSymbolNode()->getMangledName().c_str(), "");
+                                }
+                            } else if (operandType != *arg.type) {
                                 error(loc, "parameter types must match or be cooperative matrix component type", param->getAsSymbolNode()->getMangledName().c_str(), "");
                             }
                         }
-                        if (sequence[1]->getAsTyped()->getType().getBasicType() != elemOp->getType().getBasicType()) {
+                        if (!isMatrixComponentType(elemOp->getType())) {
                             error(loc, "return type must match cooperative matrix component type", param->getAsSymbolNode()->getMangledName().c_str(), "");
                         }
                     }
@@ -1819,6 +1953,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                fnCandidate->getBuiltInOp() == EOpCooperativeMatrixReduceNV ||
                fnCandidate->getBuiltInOp() == EOpCooperativeMatrixPerElementOpNV ||
                fnCandidate->getBuiltInOp() == EOpCooperativeMatrixTransposeNV ||
+               fnCandidate->getBuiltInOp() == EOpCooperativeMatrixGetCoordinateEXT ||
                fnCandidate->getBuiltInOp() == EOpCreateTensorLayoutNV ||
                fnCandidate->getBuiltInOp() == EOpTensorLayoutSetDimensionNV ||
                fnCandidate->getBuiltInOp() == EOpTensorLayoutSetBlockSizeNV ||
@@ -1836,7 +1971,8 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
             TArraySizes *arraySizes = new TArraySizes;
             for (uint32_t i = 0; i < 2; ++i) {
                 TIntermNode *param {};
-                if (arguments->getAsConstantUnion()) {
+                if (fnCandidate->getParamCount() == 1) {
+                    // a single argument is not wrapped in an aggregate
                     if (i == 0) {
                         param = arguments;
                     }
@@ -1848,13 +1984,11 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                     }
                 }
                 if (param) {
-                    if (param->getAsTyped()->getType().getQualifier().isSpecConstant()) {
-                        uint32_t value = param->getAsSymbolNode()->getConstArray()[0].getIConst();
-                        arraySizes->addInnerSize(value, param->getAsTyped());
-                    } else {
-                        uint32_t value = param->getAsConstantUnion()->getConstArray()[0].getIConst();
-                        arraySizes->addInnerSize(value);
-                    }
+                    // the arguments become the type parameters of the result, so
+                    // they must be constants or specialization constants
+                    TArraySize size;
+                    arraySizeCheck(loc, param->getAsTyped(), size, "type parameter", true);
+                    arraySizes->addInnerSize(size);
                 } else {
                     // gl_CooperativeMatrixClampModeUndefined
                     arraySizes->addInnerSize(0);
@@ -1874,7 +2008,8 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
             TArraySizes *arraySizes = new TArraySizes;
             for (uint32_t i = 0; i < 7; ++i) {
                 TIntermNode *param {};
-                if (arguments->getAsConstantUnion()) {
+                if (fnCandidate->getParamCount() == 1) {
+                    // a single argument is not wrapped in an aggregate
                     if (i == 0) {
                         param = arguments;
                     }
@@ -1886,13 +2021,11 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                     }
                 }
                 if (param) {
-                    if (param->getAsTyped()->getType().getQualifier().isSpecConstant()) {
-                        uint32_t value = param->getAsSymbolNode()->getConstArray()[0].getIConst();
-                        arraySizes->addInnerSize(value, param->getAsTyped());
-                    } else {
-                        uint32_t value = param->getAsConstantUnion()->getConstArray()[0].getIConst();
-                        arraySizes->addInnerSize(value);
-                    }
+                    // the arguments become the type parameters of the result, so
+                    // they must be constants or specialization constants
+                    TArraySize size;
+                    arraySizeCheck(loc, param->getAsTyped(), size, "type parameter", true);
+                    arraySizes->addInnerSize(size);
                 } else {
                     uint32_t value = 0;
                     if (i >= 2) {
@@ -1913,6 +2046,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
         } else if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixReduceNV ||
                    fnCandidate->getBuiltInOp() == EOpCooperativeMatrixPerElementOpNV ||
                    fnCandidate->getBuiltInOp() == EOpCooperativeMatrixTransposeNV ||
+                   fnCandidate->getBuiltInOp() == EOpCooperativeMatrixGetCoordinateEXT ||
                    fnCandidate->getBuiltInOp() == EOpTensorLayoutSetDimensionNV ||
                    fnCandidate->getBuiltInOp() == EOpTensorLayoutSetBlockSizeNV ||
                    fnCandidate->getBuiltInOp() == EOpTensorLayoutSetStrideNV ||
@@ -1960,13 +2094,20 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                 return buf.str();
             };
 
+            // A coop matrix operand can be a non-symbol expression (e.g. a nested
+            // coopMatMulAdd result), so getAsSymbolNode() may be null here.
+            auto operandName = [](TIntermNode* node) -> const char* {
+                const TIntermSymbol* symbol = node->getAsSymbolNode();
+                return symbol ? symbol->getMangledName().c_str() : "";
+            };
+
             if (aCols != bRows) {
                 auto aRowsStr = toString(aRows);
                 auto aColsStr = toString(aCols);
                 auto bRowsStr = toString(bRows);
                 auto bColsStr = toString(bCols);
                 error(loc, "cannot multiply coop matrices with incompatible sizes",
-                      sequence[0]->getAsSymbolNode()->getMangledName().c_str(),
+                      operandName(sequence[0]),
                       "%s x %s with %s x %s",
                       aRowsStr.c_str(),
                       aColsStr.c_str(),
@@ -1978,7 +2119,7 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                 auto cRowsStr = toString(cRows);
                 auto cColsStr = toString(cCols);
                 error(loc, "cannot add coop matrices with incompatible sizes",
-                      sequence[2]->getAsSymbolNode()->getMangledName().c_str(),
+                      operandName(sequence[2]),
                       "%s x %s with %s x %s",
                       aRowsStr.c_str(),
                       bColsStr.c_str(),
@@ -1986,15 +2127,15 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
                       cColsStr.c_str());
             } else if (aUse != 0) {
                 error(loc, "coop matrix A in MulAdd operation has incompatible usage property,",
-                      sequence[0]->getAsSymbolNode()->getMangledName().c_str(),
+                      operandName(sequence[0]),
                       "found %d, but needed 0", aUse);
             } else if (bUse != 1) {
                 error(loc, "coop matrix B in MulAdd operation has incompatible usage property,",
-                      sequence[1]->getAsSymbolNode()->getMangledName().c_str(),
+                      operandName(sequence[1]),
                       "found %d, but needed 1", bUse);
             } else if (cUse != 2) {
                 error(loc, "coop matrix C in MulAdd operation has incompatible usage property,",
-                      sequence[2]->getAsSymbolNode()->getMangledName().c_str(),
+                      operandName(sequence[2]),
                       "found %d, but needed 2", cUse);
             }
 
@@ -2786,6 +2927,63 @@ void TParseContext::memorySemanticsCheck(const TSourceLoc& loc, const TFunction&
     const TIntermTyped* arg0 = (*argp)[0]->getAsTyped();
     const bool isMS = arg0->getBasicType() == EbtSampler && arg0->getType().getSampler().isMultiSample();
 
+    // The Scope, storage-class-semantics and semantics operands must be
+    // compile-time constants. The extraction below reads them as constants, and
+    // SPIR-V generation folds the Scope to a literal, so a non-constant operand
+    // would otherwise deref a null TIntermConstantUnion here and trip an
+    // id/immediate assert in the back end. Locate the first constant operand and
+    // reject anything from there on that is not a compile-time constant.
+    int firstConstArg = -1;
+    switch (callNode.getOp()) {
+    case EOpAtomicAdd:
+    case EOpAtomicSubtract:
+    case EOpAtomicMin:
+    case EOpAtomicMax:
+    case EOpAtomicAnd:
+    case EOpAtomicOr:
+    case EOpAtomicXor:
+    case EOpAtomicExchange:
+    case EOpAtomicStore:
+        firstConstArg = 2;
+        break;
+    case EOpAtomicLoad:
+        firstConstArg = 1;
+        break;
+    case EOpAtomicCompSwap:
+        firstConstArg = 3;
+        break;
+    case EOpImageAtomicAdd:
+    case EOpImageAtomicMin:
+    case EOpImageAtomicMax:
+    case EOpImageAtomicAnd:
+    case EOpImageAtomicOr:
+    case EOpImageAtomicXor:
+    case EOpImageAtomicExchange:
+    case EOpImageAtomicStore:
+        firstConstArg = isMS ? 4 : 3;
+        break;
+    case EOpImageAtomicLoad:
+        firstConstArg = isMS ? 3 : 2;
+        break;
+    case EOpImageAtomicCompSwap:
+        firstConstArg = isMS ? 5 : 4;
+        break;
+    case EOpBarrier:
+    case EOpControlBarrierArriveEXT:
+    case EOpControlBarrierWaitEXT:
+    case EOpMemoryBarrier:
+        firstConstArg = 0;
+        break;
+    default:
+        break;
+    }
+    for (int i = firstConstArg; i >= 0 && i < (int)argp->size(); ++i) {
+        if ((*argp)[i]->getAsConstantUnion() == nullptr) {
+            error(loc, "argument must be a compile-time constant", fnCandidate.getName().c_str(), "");
+            return;
+        }
+    }
+
     // Grab the semantics and storage class semantics from the operands, based on opcode
     switch (callNode.getOp()) {
     case EOpAtomicAdd:
@@ -3062,6 +3260,39 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
                 error(loc, "with layout(location =", errMsg, "%d)", location);
         }
     };
+
+    // Built-in functions that also require an interacting extension to be enabled
+    switch (callNode.getOp()) {
+    case EOpHitObjectTraceRayMotionNV:
+    case EOpHitObjectRecordHitMotionNV:
+    case EOpHitObjectRecordHitWithIndexMotionNV:
+    case EOpHitObjectRecordMissMotionNV:
+    case EOpHitObjectGetCurrentTimeNV:
+    case EOpHitObjectTraceRayMotionEXT:
+    case EOpHitObjectRecordMissMotionEXT:
+    case EOpHitObjectGetCurrentTimeEXT:
+    case EOpHitObjectTraceMotionReorderExecuteEXT:
+        requireExtensions(loc, 1, &E_GL_NV_ray_tracing_motion_blur, fnCandidate.getName().c_str());
+        break;
+    case EOpHitObjectGetIntersectionTriangleVertexPositionsEXT:
+        requireExtensions(loc, 1, &E_GL_EXT_ray_tracing_position_fetch, fnCandidate.getName().c_str());
+        break;
+    case EOpGetInstanceCustomIndexAtLevelAMDX:
+    case EOpGetInstanceIdAtLevelAMDX:
+    case EOpGetObjectToWorldAtLevelAMDX:
+    case EOpGetWorldToObjectAtLevelAMDX:
+        requireExtensions(loc, 1, &E_GL_EXT_ray_tracing, fnCandidate.getName().c_str());
+        break;
+    case EOpRayQueryGetIntersectionInstanceLevelAMDX:
+    case EOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX:
+    case EOpRayQueryGetIntersectionInstanceIdAtLevelAMDX:
+    case EOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX:
+    case EOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX:
+        requireExtensions(loc, 1, &E_GL_EXT_ray_query, fnCandidate.getName().c_str());
+        break;
+    default:
+        break;
+    }
 
     switch (callNode.getOp()) {
     case EOpDPdx:
@@ -3366,10 +3597,10 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
             if (f16ShadowCompare)
                 ++arg;
             // Allow non-constant offsets for certain texture ops
-            bool variableOffsetSupport = extensionTurnedOn(E_GL_NV_gpu_shader5) && 
-                (callNode.getOp() == EOpTextureOffset || 
+            bool variableOffsetSupport = extensionTurnedOn(E_GL_NV_gpu_shader5) &&
+                (callNode.getOp() == EOpTextureOffset ||
                  callNode.getOp() == EOpTextureFetchOffset ||
-                 callNode.getOp() == EOpTextureProjOffset || 
+                 callNode.getOp() == EOpTextureProjOffset ||
                  callNode.getOp() == EOpTextureLodOffset ||
                  callNode.getOp() == EOpTextureProjLodOffset);
             if (! (*argp)[arg]->getAsTyped()->getQualifier().isConstant()) {
@@ -3434,7 +3665,7 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
         checkConstantArgWithLocation(10, "payload number", nullptr, -1);
         break;
     case EOpTraceRayMotionNV:
-        checkConstantArgWithLocation(11, "payload number", nullptr, -1);
+        checkConstantArgWithLocation(11, "payload number", "no rayPayloadEXT/rayPayloadInEXT declared", 0);
         break;
     case EOpTraceKHR:
         checkConstantArgWithLocation(10, "payload number", "no rayPayloadEXT/rayPayloadInEXT declared", 0);
@@ -3484,6 +3715,11 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
     case EOpRayQueryGetIntersectionObjectRayOrigin:
     case EOpRayQueryGetIntersectionObjectToWorld:
     case EOpRayQueryGetIntersectionWorldToObject:
+    case EOpRayQueryGetIntersectionInstanceLevelAMDX:
+    case EOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX:
+    case EOpRayQueryGetIntersectionInstanceIdAtLevelAMDX:
+    case EOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX:
+    case EOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX:
     case EOpRayQueryGetIntersectionTriangleVertexPositionsEXT:
     case EOpRayQueryGetIntersectionClusterIdNV:
     case EOpRayQueryGetIntersectionSpherePositionNV:
@@ -3491,6 +3727,8 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
     case EOpRayQueryGetIntersectionLSSHitValueNV:
     case EOpRayQueryGetIntersectionLSSPositionsNV:
     case EOpRayQueryGetIntersectionLSSRadiiNV:
+    case EOpRayQueryIsSphereHitNV:
+    case EOpRayQueryIsLSSHitNV:
         if (!(*argp)[1]->getAsConstantUnion())
             error(loc, "argument must be compile-time constant", "committed", "");
         break;
@@ -3772,7 +4010,7 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
     case EOpEqual:
     case EOpNotEqual:
         if (profile != EEsProfile && version >= 150 && version < 450) {
-            if ((*argp)[1]->getAsTyped()->getBasicType() == EbtInt64 ||                 
+            if ((*argp)[1]->getAsTyped()->getBasicType() == EbtInt64 ||
                 (*argp)[1]->getAsTyped()->getBasicType() == EbtUint64)
                 requireExtensions(loc, 1, &E_GL_NV_gpu_shader5, fnCandidate.getName().c_str());
         }
@@ -3843,6 +4081,52 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
         } else {
             error(loc, errMsg, fnCandidate.getName().c_str(), "");
         }
+        if ((callNode.getOp() == EOpCooperativeMatrixLoad || callNode.getOp() == EOpCooperativeMatrixStore) &&
+            !(*argp)[4]->getAsTyped()->getType().getQualifier().isConstant())
+            error(loc, "argument must be compile-time constant", "matrixLayout", "");
+    }
+    break;
+    case EOpCooperativeMatrixTransposeNV:
+    {
+        static constexpr int CM_UseB = 1;   // == gl_MatrixUseB
+        static constexpr int CM_UseAcc = 2; // == gl_MatrixUseAccumulator
+
+        auto &dstType = (*argp)[0]->getAsTyped()->getType();
+        auto &srcType = (*argp)[1]->getAsTyped()->getType();
+        int dstUse = dstType.getCoopMatKHRuse();
+        int srcUse = srcType.getCoopMatKHRuse();
+
+        const TTypeParameters* dstTypeParameters = dstType.getTypeParameters();
+        const TTypeParameters* srcTypeParameters = srcType.getTypeParameters();
+        if (dstTypeParameters->arraySizes == nullptr || dstTypeParameters->arraySizes->getNumDims() != 4 ||
+            srcTypeParameters->arraySizes == nullptr || srcTypeParameters->arraySizes->getNumDims() != 4) {
+            error(loc, "incomplete type parameters", fnCandidate.getName().c_str(), "");
+        } else {
+            const auto knownDimensionMismatch = [](const TArraySizes& dst, int dstIndex,
+                                                   const TArraySizes& src, int srcIndex) {
+                return !dst.elementEqual(src, dstIndex, srcIndex) && dst.getDimNode(dstIndex) == nullptr &&
+                       src.getDimNode(srcIndex) == nullptr;
+            };
+            if (knownDimensionMismatch(*dstTypeParameters->arraySizes, 0, *srcTypeParameters->arraySizes, 0)) {
+                error(loc, "scope must match", fnCandidate.getName().c_str(), "");
+            }
+            if (knownDimensionMismatch(*dstTypeParameters->arraySizes, 1, *srcTypeParameters->arraySizes, 2) ||
+                knownDimensionMismatch(*dstTypeParameters->arraySizes, 2, *srcTypeParameters->arraySizes, 1)) {
+                error(loc, "rows/columns must be swapped", fnCandidate.getName().c_str(), "");
+            }
+        }
+        if (srcUse != CM_UseAcc) {
+            error(loc, "Cooperative matrix source Use must be Accumulator", fnCandidate.getName().c_str(), "");
+        }
+        if (extensionTurnedOn(E_GL_EXT_cooperative_matrix_maintenance1)) {
+            if (dstUse == CM_UseAcc) {
+                error(loc, "Cooperative matrix result Use must not be Accumulator", fnCandidate.getName().c_str(), "");
+            }
+        } else {
+            if (dstUse != CM_UseB) {
+                error(loc, "Cooperative matrix result Use must be B", fnCandidate.getName().c_str(), "");
+            }
+        }
     }
     break;
 
@@ -3873,10 +4157,12 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
 
     case EOpConstructSaturated:
     {
-        auto &sequence = callNode.getAsAggregate()->getSequence();
-        if (sequence.size() != 2) {
+        const TIntermAggregate* aggregate = callNode.getAsAggregate();
+        if (aggregate == nullptr || aggregate->getSequence().size() != 2) {
             error(loc, "requires exactly two parameters", "", "");
+            break;
         }
+        auto &sequence = aggregate->getSequence();
         auto &op0Type = sequence[0]->getAsTyped()->getType();
         auto &op1Type = sequence[1]->getAsTyped()->getType();
         if (op0Type.getBasicType() != EbtFloatE5M2 && op0Type.getBasicType() != EbtFloatE4M3) {
@@ -3924,7 +4210,7 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
             if (!opArg) {
                 error(loc, "tensor operands argument must be a constant integral expression", "tensorOps", "");
             }
-            const unsigned int ops = opArg ? opArg->getConstArray()[0].getUConst() : 0;
+            const unsigned int ops = opArg ? opArg->getConstArray()[0].getUConst() : 0u;
             const int gl_TensorOperandsOutOfBoundsValueARM = 0x2;
             if (ops & gl_TensorOperandsOutOfBoundsValueARM) {
                 // Out-of-bounds values can only be used with reads.
@@ -3964,6 +4250,47 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
         } else {
             error(loc, "dimension argument must be constant", "dim", "");
         }
+        break;
+    }
+
+    case EOpAbortEXT:
+        // GL_EXT_abort allows abortEXT() with no arguments at all. Otherwise the message
+        // must be a string literal, not merely an expression of string type: isLiteral()
+        // is false for e.g. ("msg"). createAbortEXT() assumes this.
+        if (arg0 != nullptr) {
+            const TIntermConstantUnion* message = arg0->getAsConstantUnion();
+            if (message == nullptr || message->getBasicType() != EbtString || ! message->isLiteral())
+                error(loc, "first argument must be a string literal", fnCandidate.getName().c_str(), "");
+        }
+        // The message string and the remaining arguments are packed into an explicitly laid
+        // out structure type, so every argument has to be something that can be laid out in memory.
+        if (argp != nullptr) {
+            for (int arg = 1; arg < (int)argp->size(); ++arg) {
+                const TIntermTyped* argNode = (*argp)[arg]->getAsTyped();
+                if (argNode == nullptr)
+                    continue;
+                const TType& argType = argNode->getType();
+                if (argType.getBasicType() == EbtString) {
+                    error(loc, "argument cannot be a string, only the message may be a string",
+                          fnCandidate.getName().c_str(), "");
+                } else if (argType.containsOpaque()) {
+                    error(loc, "argument cannot be an opaque type", fnCandidate.getName().c_str(), "");
+                } else if (argType.containsUnsizedArray()) {
+                    error(loc, "argument cannot be a run-time sized array", fnCandidate.getName().c_str(), "");
+                } else if (argType.containsBasicType(EbtBool) && ! argType.isScalar() && ! argType.isVector()) {
+                    error(loc, "argument cannot be an aggregate containing a bool",
+                          fnCandidate.getName().c_str(), "");
+                }
+            }
+        }
+        break;
+    case EOpDebugPrintf:
+    {
+        // GL_EXT_debug_printf requires the format to be a string literal, not just
+        // an expression of string type: isLiteral() is false for e.g. ("fmt").
+        const TIntermConstantUnion* format = arg0 ? arg0->getAsConstantUnion() : nullptr;
+        if (format == nullptr || format->getBasicType() != EbtString || ! format->isLiteral())
+            error(loc, "first argument must be a string literal", fnCandidate.getName().c_str(), "");
         break;
     }
 
@@ -4174,7 +4501,7 @@ TFunction* TParseContext::handleConstructorCall(const TSourceLoc& loc, const TPu
     TOperator op = intermediate.mapTypeToConstructorOp(type);
 
     if (op == EOpNull) {
-      if (intermediate.getEnhancedMsgs() && type.getBasicType() == EbtSampler)
+        if (intermediate.getEnhancedMsgs() && type.getBasicType() == EbtSampler)
             error(loc, "function not supported in this version; use texture() instead", "texture*D*", "");
         else
             error(loc, "cannot construct this type", type.getBasicString(), "");
@@ -4254,7 +4581,7 @@ void TParseContext::variableCheck(TIntermTyped*& nodePtr)
         } else if (spvVersion.vulkan != 0 && symbol->getName() == "gl_InstanceID") {
           extraInfoFormat = "(Did you mean gl_InstanceIndex?)";
         }
-        error(symbol->getLoc(), "undeclared identifier", symbol->getName().c_str(), extraInfoFormat);
+        error(symbol->getLoc(), "undeclared identifier", symbol->getName().c_str(), "%s", extraInfoFormat);
 
         // Add to symbol table to prevent future error messages on the same name
         if (symbol->getName().size() > 0) {
@@ -4265,6 +4592,9 @@ void TParseContext::variableCheck(TIntermTyped*& nodePtr)
             nodePtr = intermediate.addSymbol(*fakeVariable, symbol->getLoc());
         }
     } else {
+        if (symbol->getQualifier().builtIn == EbvHitInstanceLevelAMDX)
+            requireExtensions(symbol->getLoc(), 1, &E_GL_EXT_ray_tracing, symbol->getName().c_str());
+
         switch (symbol->getQualifier().storage) {
         case EvqPointCoord:
             profileRequires(symbol->getLoc(), ENoProfile, 120, nullptr, "gl_PointCoord");
@@ -4317,7 +4647,7 @@ bool TParseContext::lValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
                     int value = (*p)->getAsTyped()->getAsConstantUnion()->getConstArray()[0].getIConst();
                     offset[value]++;
                     if (offset[value] > 1) {
-                        error(loc, " l-value of swizzle cannot have duplicate components", op, "", "");
+                        error(loc, " l-value of swizzle cannot have duplicate components", op, "");
 
                         return true;
                     }
@@ -4330,7 +4660,7 @@ bool TParseContext::lValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
         }
 
         if (errorReturn) {
-            error(loc, " l-value required", op, "", "");
+            error(loc, " l-value required", op, "");
             return true;
         }
     }
@@ -4377,7 +4707,7 @@ bool TParseContext::lValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
     }
 
     if (message == nullptr && binaryNode == nullptr && symNode == nullptr) {
-        error(loc, " l-value required", op, "", "");
+        error(loc, " l-value required", op, "");
 
         return true;
     }
@@ -4408,7 +4738,7 @@ void TParseContext::rValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
     TIntermSymbol* symNode = node->getAsSymbolNode();
     if (!(symNode && symNode->getQualifier().isWriteOnly())) // base class checks
         if (symNode && symNode->getQualifier().isExplicitInterpolation())
-            error(loc, "can't read from explicitly-interpolated object: ", op, symNode->getName().c_str());
+            error(loc, "can't read from explicitly-interpolated object: ", op, "%s", symNode->getName().c_str());
 
     // local_size_{xyz} must be assigned or specialized before gl_WorkGroupSize can be assigned.
     if(node->getQualifier().builtIn == EbvWorkGroupSize &&
@@ -4511,24 +4841,24 @@ void TParseContext::reservedPpErrorCheck(const TSourceLoc& loc, const char* iden
     // however, before that, ES tests required an error.
     if (strncmp(identifier, "GL_", 3) == 0 && !extensionTurnedOn(E_GL_EXT_spirv_intrinsics))
         // The extension GL_EXT_spirv_intrinsics allows us to declare macros prefixed with "GL_".
-        ppError(loc, "names beginning with \"GL_\" can't be (un)defined:", op,  identifier);
+        ppError(loc, "names beginning with \"GL_\" can't be (un)defined:", op,  "%s", identifier);
     else if (strncmp(identifier, "defined", 8) == 0)
         if (relaxedErrors())
-            ppWarn(loc, "\"defined\" is (un)defined:", op,  identifier);
+            ppWarn(loc, "\"defined\" is (un)defined:", op,  "%s", identifier);
         else
-            ppError(loc, "\"defined\" can't be (un)defined:", op,  identifier);
+            ppError(loc, "\"defined\" can't be (un)defined:", op,  "%s", identifier);
     else if (strstr(identifier, "__") != nullptr && !extensionTurnedOn(E_GL_EXT_spirv_intrinsics)) {
         // The extension GL_EXT_spirv_intrinsics allows us to declare macros prefixed with "__".
         if (isEsProfile() && version >= 300 &&
             (strcmp(identifier, "__LINE__") == 0 ||
              strcmp(identifier, "__FILE__") == 0 ||
              strcmp(identifier, "__VERSION__") == 0))
-            ppError(loc, "predefined names can't be (un)defined:", op,  identifier);
+            ppError(loc, "predefined names can't be (un)defined:", op,  "%s", identifier);
         else {
             if (isEsProfile() && version < 300 && !relaxedErrors())
-                ppError(loc, "names containing consecutive underscores are reserved, and an error if version < 300:", op, identifier);
+                ppError(loc, "names containing consecutive underscores are reserved, and an error if version < 300:", op, "%s", identifier);
             else
-                ppWarn(loc, "names containing consecutive underscores are reserved:", op, identifier);
+                ppWarn(loc, "names containing consecutive underscores are reserved:", op, "%s", identifier);
         }
     }
 }
@@ -4955,17 +5285,42 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
     }
 
     TIntermTyped* typed = node->getAsTyped();
-    if (type.isCoopMat() && typed->getType().isCoopMat() &&
-        ((extensionTurnedOn(E_GL_NV_cooperative_matrix2) && !type.sameCoopMatShape(typed->getType())) ||
-         (!extensionTurnedOn(E_GL_NV_cooperative_matrix2) && !type.sameCoopMatShapeAndUse(typed->getType())))) {
-        error(loc, "Cooperative matrix type parameters mismatch", constructorString.c_str(), "");
-        return true;
-    }
-
     if (typed == nullptr) {
         error(loc, "constructor argument does not have a type", constructorString.c_str(), "");
         return true;
     }
+
+    if (type.isCoopMat() && typed->getType().isCoopMat()) {
+        static constexpr int CM_UseA = 0;   // == gl_MatrixUseA
+        static constexpr int CM_UseB = 1;   // == gl_MatrixUseB
+        static constexpr int CM_UseAcc = 2; // == gl_MatrixUseAccumulator
+
+        int dstUse = type.getCoopMatKHRuse();
+        int srcUse = typed->getType().getCoopMatKHRuse();
+
+        if (extensionTurnedOn(E_GL_EXT_cooperative_matrix_maintenance1)) {
+            bool allowedConversion = srcUse == dstUse ||
+                                    (srcUse == CM_UseAcc && (dstUse == CM_UseA || dstUse == CM_UseB)) ||
+                                    (dstUse == CM_UseAcc && (srcUse == CM_UseA || srcUse == CM_UseB));
+            if (!type.sameCoopMatShape(typed->getType()) || !allowedConversion) {
+                error(loc, "Cooperative matrix type parameters mismatch", constructorString.c_str(), "");
+                return true;
+            }
+        } else if (extensionTurnedOn(E_GL_NV_cooperative_matrix2)) {
+            bool allowedConversion = srcUse == dstUse ||
+                                    (srcUse == CM_UseAcc && (dstUse == CM_UseA || dstUse == CM_UseB));
+            if (!type.sameCoopMatShape(typed->getType()) || !allowedConversion) {
+                error(loc, "Cooperative matrix type parameters mismatch", constructorString.c_str(), "");
+                return true;
+            }
+        } else {
+            if (!type.sameCoopMatShapeAndUse(typed->getType())) {
+                error(loc, "Cooperative matrix type parameters mismatch", constructorString.c_str(), "");
+                return true;
+            }
+        }
+    }
+
     if (op != EOpConstructStruct && op != EOpConstructNonuniform && typed->getBasicType() == EbtSampler) {
         if (op == EOpConstructUVec2 && extensionTurnedOn(E_GL_ARB_bindless_texture)) {
             intermediate.setBindlessTextureMode(currentCaller, AstRefTypeFunc);
@@ -5123,7 +5478,7 @@ void TParseContext::samplerCheck(const TSourceLoc& loc, const TType& type, const
                 intermediate.setBindlessTextureMode(currentCaller, AstRefTypeVar);
         }
         else {
-            error(loc, "non-uniform struct contains a sampler or image:", type.getBasicTypeString().c_str(), identifier.c_str());
+            error(loc, "non-uniform struct contains a sampler or image:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
         }
     }
     else if (type.getBasicType() == EbtSampler && type.getQualifier().storage != EvqUniform) {
@@ -5139,13 +5494,13 @@ void TParseContext::samplerCheck(const TSourceLoc& loc, const TType& type, const
             // not yet:  okay if it has an initializer
             // if (! initializer)
             if (type.getSampler().isAttachmentEXT() && type.getQualifier().storage != EvqTileImageEXT)
-                 error(loc, "can only be used in tileImageEXT variables or function parameters:", type.getBasicTypeString().c_str(), identifier.c_str());
+                 error(loc, "can only be used in tileImageEXT variables or function parameters:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
             else if (type.getQualifier().storage != EvqTileImageEXT)
-                 error(loc, "sampler/image types can only be used in uniform variables or function parameters:", type.getBasicTypeString().c_str(), identifier.c_str());
+                 error(loc, "sampler/image types can only be used in uniform variables or function parameters:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
         }
     }
     else if (type.isTensorARM() && type.getQualifier().storage != EvqUniform) {
-        error(loc, "tensorARM types can only be used in uniform variables or function parameters:", "tensorARM", identifier.c_str());
+        error(loc, "tensorARM types can only be used in uniform variables or function parameters:", "tensorARM", "%s", identifier.c_str());
     }
 }
 
@@ -5155,9 +5510,9 @@ void TParseContext::atomicUintCheck(const TSourceLoc& loc, const TType& type, co
         return;
 
     if (type.getBasicType() == EbtStruct && containsFieldWithBasicType(type, EbtAtomicUint))
-        error(loc, "non-uniform struct contains an atomic_uint:", type.getBasicTypeString().c_str(), identifier.c_str());
+        error(loc, "non-uniform struct contains an atomic_uint:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
     else if (type.getBasicType() == EbtAtomicUint && type.getQualifier().storage != EvqUniform)
-        error(loc, "atomic_uints can only be used in uniform variables or function parameters:", type.getBasicTypeString().c_str(), identifier.c_str());
+        error(loc, "atomic_uints can only be used in uniform variables or function parameters:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
 }
 
 void TParseContext::accStructCheck(const TSourceLoc& loc, const TType& type, const TString& identifier)
@@ -5166,32 +5521,32 @@ void TParseContext::accStructCheck(const TSourceLoc& loc, const TType& type, con
         return;
 
     if (type.getBasicType() == EbtStruct && containsFieldWithBasicType(type, EbtAccStruct))
-        error(loc, "non-uniform struct contains an accelerationStructureNV:", type.getBasicTypeString().c_str(), identifier.c_str());
+        error(loc, "non-uniform struct contains an accelerationStructureNV:", type.getBasicTypeString().c_str(), "%s", identifier.c_str());
     else if (type.getBasicType() == EbtAccStruct && type.getQualifier().storage != EvqUniform)
         error(loc, "accelerationStructureNV can only be used in uniform variables or function parameters:",
-            type.getBasicTypeString().c_str(), identifier.c_str());
+            type.getBasicTypeString().c_str(), "%s", identifier.c_str());
 
 }
 
 void TParseContext::hitObjectEXTCheck(const TSourceLoc & loc, const TType & type, const TString & identifier)
 {
     if (type.getBasicType() == EbtStruct && containsFieldWithBasicType(type, EbtHitObjectEXT)) {
-        error(loc, "struct is not allowed to contain hitObjectEXT:", type.getTypeName().c_str(), identifier.c_str());
+        error(loc, "struct is not allowed to contain hitObjectEXT:", type.getTypeName().c_str(), "%s", identifier.c_str());
     } else if (type.getBasicType() == EbtHitObjectEXT) {
         TStorageQualifier qualifier = type.getQualifier().storage;
         if (qualifier != EvqGlobal && qualifier != EvqTemporary) {
-            error(loc, "hitObjectEXT can only be declared in global or function scope with no storage qualifier:", "hitObjectEXT", identifier.c_str());
+            error(loc, "hitObjectEXT can only be declared in global or function scope with no storage qualifier:", "hitObjectEXT", "%s", identifier.c_str());
         }
     }
 }
 void TParseContext::hitObjectNVCheck(const TSourceLoc & loc, const TType & type, const TString & identifier)
 {
     if (type.getBasicType() == EbtStruct && ( containsFieldWithBasicType(type, EbtHitObjectNV))) {
-        error(loc, "struct is not allowed to contain hitObjectNV:", type.getTypeName().c_str(), identifier.c_str());
+        error(loc, "struct is not allowed to contain hitObjectNV:", type.getTypeName().c_str(), "%s", identifier.c_str());
     } else if ((type.getBasicType() == EbtHitObjectNV)) {
         TStorageQualifier qualifier = type.getQualifier().storage;
         if (qualifier != EvqGlobal && qualifier != EvqTemporary) {
-            error(loc, "hitObjectNV can only be declared in global or function scope with no storage qualifier:", "hitObjectNV", identifier.c_str());
+            error(loc, "hitObjectNV can only be declared in global or function scope with no storage qualifier:", "hitObjectNV", "%s", identifier.c_str());
         }
     }
 }
@@ -5356,9 +5711,9 @@ void TParseContext::globalQualifierTypeCheck(const TSourceLoc& loc, const TQuali
                                     || publicType.userDef->contains64BitInt()
                                     || publicType.userDef->containsDouble()))) {
             if (qualifier.storage == EvqVaryingIn && language == EShLangFragment)
-                error(loc, "must be qualified as flat", TType::getBasicString(publicType.basicType), GetStorageQualifierString(qualifier.storage));
+                error(loc, "must be qualified as flat", TType::getBasicString(publicType.basicType), "%s", GetStorageQualifierString(qualifier.storage));
             else if (qualifier.storage == EvqVaryingOut && language == EShLangVertex && version == 300)
-                error(loc, "must be qualified as flat", TType::getBasicString(publicType.basicType), GetStorageQualifierString(qualifier.storage));
+                error(loc, "must be qualified as flat", TType::getBasicString(publicType.basicType), "%s", GetStorageQualifierString(qualifier.storage));
         }
     }
 
@@ -5366,7 +5721,7 @@ void TParseContext::globalQualifierTypeCheck(const TSourceLoc& loc, const TQuali
         error(loc, "cannot use interpolation qualifiers with patch", "patch", "");
 
     // Only "patch in" is supported via GL_NV_gpu_shader5
-    if (! symbolTable.atBuiltInLevel() && qualifier.isPatch() && 
+    if (! symbolTable.atBuiltInLevel() && qualifier.isPatch() &&
         (language == EShLangGeometry) && qualifier.storage != EvqVaryingIn &&
         extensionTurnedOn(E_GL_NV_gpu_shader5))
             error(loc, "only 'patch in' is supported in this stage:", "patch", "geometry");
@@ -5390,7 +5745,7 @@ void TParseContext::globalQualifierTypeCheck(const TSourceLoc& loc, const TQuali
             }
             if (publicType.basicType == EbtDouble) {
             	const char* const float64_attrib[] = {E_GL_NV_gpu_shader5, E_GL_ARB_vertex_attrib_64bit};
-                const int Num_float64_attrib = sizeof(float64_attrib) / sizeof(float64_attrib[0]);        
+                const int Num_float64_attrib = sizeof(float64_attrib) / sizeof(float64_attrib[0]);
                 profileRequires(loc, ~EEsProfile, 410, Num_float64_attrib, float64_attrib, "vertex-shader `double` type input");
 			}
             if (qualifier.isAuxiliary() || qualifier.isInterpolation() || qualifier.isMemory() || qualifier.invariant)
@@ -5689,7 +6044,11 @@ void TParseContext::precisionQualifierCheck(const TSourceLoc& loc, TBasicType ba
 
 void TParseContext::parameterTypeCheck(const TSourceLoc& loc, TStorageQualifier qualifier, const TType& type)
 {
-    if ((qualifier == EvqOut || qualifier == EvqInOut) && type.isOpaque() && !intermediate.getBindlessMode())
+    // getBindlessMode() is only set once a bindless construct has been parsed, so it is
+    // still false for a function declared above the first one. Ask the extension instead.
+    const bool bindlessHandle =
+        type.getBasicType() == EbtSampler && intermediate.IsRequestedExtension(E_GL_ARB_bindless_texture);
+    if ((qualifier == EvqOut || qualifier == EvqInOut) && type.isOpaque() && !bindlessHandle)
         error(loc, "samplers and atomic_uints cannot be output parameters", type.getBasicTypeString().c_str(), "");
     if (!parsingBuiltins && type.contains16BitFloat())
         requireFloat16Arithmetic(loc, type.getBasicTypeString().c_str(), "float16 types can only be in uniform block or buffer storage");
@@ -5914,6 +6273,12 @@ void TParseContext::arraySizesCheck(const TSourceLoc& loc, const TQualifier& qua
     if (qualifier.storage == EvqBuffer && lastMember)
         return;
 
+    // GL_EXT_descriptor_heap arrays, and the last member of a GL_EXT_structured_descriptor_heap heap block
+    if (qualifier.layoutDescriptorHeap)
+        return;
+    if ((qualifier.storage == EvqResourceHeap || qualifier.storage == EvqSamplerHeap) && lastMember)
+        return;
+
     if (qualifier.storage == EvqUniform && lastMember && extensionTurnedOn(E_GL_EXT_uniform_buffer_unsized_array))
         return;
 
@@ -6026,7 +6391,32 @@ void TParseContext::checkRuntimeSizable(const TSourceLoc& loc, const TIntermType
     if (base.getType().getQualifier().builtIn == EbvSampleMask)
         return;
 
-    // Check for last member of a bufferreference type, which is runtime sizeable
+    // Check for last member of a structured heap, which can be runtime sizeable
+    // when using GL_EXT_structured_descriptor_heap
+    if (extensionTurnedOn(E_GL_EXT_structured_descriptor_heap)) {
+        const TIntermBinary* binary = base.getAsBinaryNode();
+        if (binary != nullptr && binary->getOp() == EOpIndexDirectStruct) {
+            const TType& blockType = binary->getLeft()->getType();
+            const TStorageQualifier storage = blockType.getQualifier().storage;
+
+            const bool isStructuredHeap = (storage == EvqResourceHeap || storage == EvqSamplerHeap);
+
+            if (blockType.getBasicType() == EbtBlock && isStructuredHeap) {
+                const int index = binary->getRight()->getAsConstantUnion()->getConstArray()[0].getIConst();
+                const TTypeList& members = *blockType.getStruct();
+                const int memberCount = static_cast<int>(members.size());
+
+                if (index != memberCount - 1) {
+                    const char* fieldName = members[index].type->getFieldName().c_str();
+                    error(loc, "cannot declare runtime sizeable array for the non-last field of the heap", fieldName, "");
+                }
+
+                return;
+            }
+        }
+    }
+
+    // Check for last member of a buffer_reference type, which is runtime sizeable
     // but doesn't support runtime length
     if (base.getType().getQualifier().storage == EvqBuffer) {
         const TIntermBinary* binary = base.getAsBinaryNode();
@@ -6160,7 +6550,9 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
     bool nonEsRedecls = (!isEsProfile() && (version >= 130 || identifier == "gl_TexCoord"));
     bool    esRedecls = (isEsProfile() &&
                          (version >= 320 || extensionsTurnedOn(Num_AEP_shader_io_blocks, AEP_shader_io_blocks) ||
-                          (identifier == "gl_FragDepth" && extensionTurnedOn(E_GL_EXT_conservative_depth))));
+                          (identifier == "gl_FragDepth" && extensionTurnedOn(E_GL_EXT_conservative_depth)) ||
+                          ((identifier == "gl_ClipDistance" || identifier == "gl_CullDistance") &&
+                           extensionTurnedOn(E_GL_EXT_clip_cull_distance))));
     if (! esRedecls && ! nonEsRedecls)
         return nullptr;
 
@@ -6214,6 +6606,11 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
         // redeclaration.  Otherwise, make the new one.
         if (builtIn) {
             makeEditable(symbol);
+            if (! symbol) {
+                error(loc, "cannot redeclare after another member of its block was declared",
+                      identifier.c_str(), "");
+                return nullptr;
+            }
             symbolTable.amendSymbolIdLevel(*symbol);
         }
 
@@ -6224,12 +6621,12 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
             if (intermediate.inIoAccessed(identifier))
                 error(loc, "cannot redeclare after use", identifier.c_str(), "");
             if (qualifier.hasLayout())
-                error(loc, "cannot apply layout qualifier to", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot apply layout qualifier to", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.isMemory() || qualifier.isAuxiliary() || (language == EShLangVertex   && qualifier.storage != EvqVaryingOut) ||
                                                                    (language == EShLangFragment && qualifier.storage != EvqVaryingIn))
-                error(loc, "cannot change storage, memory, or auxiliary qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change storage, memory, or auxiliary qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (! qualifier.smooth)
-                error(loc, "cannot change interpolation qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change interpolation qualification of", "redeclaration", "%s", symbol->getName().c_str());
         } else if (identifier == "gl_FrontColor"          ||
                    identifier == "gl_BackColor"           ||
                    identifier == "gl_FrontSecondaryColor" ||
@@ -6240,27 +6637,27 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
             symbolQualifier.smooth = qualifier.smooth;
             symbolQualifier.nopersp = qualifier.nopersp;
             if (qualifier.hasLayout())
-                error(loc, "cannot apply layout qualifier to", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot apply layout qualifier to", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.isMemory() || qualifier.isAuxiliary() || symbol->getType().getQualifier().storage != qualifier.storage)
-                error(loc, "cannot change storage, memory, or auxiliary qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change storage, memory, or auxiliary qualification of", "redeclaration", "%s", symbol->getName().c_str());
         } else if (identifier == "gl_TexCoord"     ||
                    identifier == "gl_ClipDistance" ||
                    identifier == "gl_CullDistance") {
             if (qualifier.hasLayout() || qualifier.isMemory() || qualifier.isAuxiliary() ||
                 qualifier.nopersp != symbolQualifier.nopersp || qualifier.flat != symbolQualifier.flat ||
                 symbolQualifier.storage != qualifier.storage)
-                error(loc, "cannot change qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change qualification of", "redeclaration", "%s", symbol->getName().c_str());
         } else if (identifier == "gl_FragCoord") {
             if (!intermediate.getTexCoordRedeclared() && intermediate.inIoAccessed("gl_FragCoord"))
                 error(loc, "cannot redeclare after use", "gl_FragCoord", "");
             if (qualifier.nopersp != symbolQualifier.nopersp || qualifier.flat != symbolQualifier.flat ||
                 qualifier.isMemory() || qualifier.isAuxiliary())
-                error(loc, "can only change layout qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "can only change layout qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.storage != EvqVaryingIn)
-                error(loc, "cannot change input storage qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change input storage qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (! builtIn && (publicType.pixelCenterInteger != intermediate.getPixelCenterInteger() ||
                               publicType.originUpperLeft != intermediate.getOriginUpperLeft()))
-                error(loc, "cannot redeclare with different qualification:", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot redeclare with different qualification:", "redeclaration", "%s", symbol->getName().c_str());
 
 
             intermediate.setTexCoordRedeclared();
@@ -6271,45 +6668,45 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
         } else if (identifier == "gl_FragDepth") {
             if (qualifier.nopersp != symbolQualifier.nopersp || qualifier.flat != symbolQualifier.flat ||
                 qualifier.isMemory() || qualifier.isAuxiliary())
-                error(loc, "can only change layout qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "can only change layout qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.storage != EvqVaryingOut)
-                error(loc, "cannot change output storage qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change output storage qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (publicType.layoutDepth != EldNone) {
                 if (intermediate.inIoAccessed("gl_FragDepth"))
                     error(loc, "cannot redeclare after use", "gl_FragDepth", "");
                 if (! intermediate.setDepth(publicType.layoutDepth))
-                    error(loc, "all redeclarations must use the same depth layout on", "redeclaration", symbol->getName().c_str());
+                    error(loc, "all redeclarations must use the same depth layout on", "redeclaration", "%s", symbol->getName().c_str());
             }
         } else if (identifier == "gl_FragStencilRefARB") {
             if (qualifier.nopersp != symbolQualifier.nopersp || qualifier.flat != symbolQualifier.flat ||
                 qualifier.isMemory() || qualifier.isAuxiliary())
-                error(loc, "can only change layout qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "can only change layout qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.storage != EvqVaryingOut)
-                error(loc, "cannot change output storage qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change output storage qualification of", "redeclaration", "%s", symbol->getName().c_str());
             if (publicType.layoutStencil != ElsNone) {
                 if (intermediate.inIoAccessed("gl_FragStencilRefARB"))
                     error(loc, "cannot redeclare after use", "gl_FragStencilRefARB", "");
                 if (!intermediate.setStencil(publicType.layoutStencil))
                     error(loc, "all redeclarations must use the same stencil layout on", "redeclaration",
-                          symbol->getName().c_str());
+                          "%s", symbol->getName().c_str());
             }
         }
         else if (
             identifier == "gl_PrimitiveIndicesNV") {
             if (qualifier.hasLayout())
-                error(loc, "cannot apply layout qualifier to", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot apply layout qualifier to", "redeclaration", "%s", symbol->getName().c_str());
             if (qualifier.storage != EvqVaryingOut)
-                error(loc, "cannot change output storage qualification of", "redeclaration", symbol->getName().c_str());
+                error(loc, "cannot change output storage qualification of", "redeclaration", "%s", symbol->getName().c_str());
         }
         else if (identifier == "gl_SampleMask") {
             if (!publicType.layoutOverrideCoverage) {
-                error(loc, "redeclaration only allowed for override_coverage layout", "redeclaration", symbol->getName().c_str());
+                error(loc, "redeclaration only allowed for override_coverage layout", "redeclaration", "%s", symbol->getName().c_str());
             }
             intermediate.setLayoutOverrideCoverage();
         }
         else if (identifier == "gl_Layer") {
             if (!qualifier.layoutViewportRelative && qualifier.layoutSecondaryViewportRelativeOffset == -2048)
-                error(loc, "redeclaration only allowed for viewport_relative or secondary_view_offset layout", "redeclaration", symbol->getName().c_str());
+                error(loc, "redeclaration only allowed for viewport_relative or secondary_view_offset layout", "redeclaration", "%s", symbol->getName().c_str());
             symbolQualifier.layoutViewportRelative = qualifier.layoutViewportRelative;
             symbolQualifier.layoutSecondaryViewportRelativeOffset = qualifier.layoutSecondaryViewportRelativeOffset;
         }
@@ -6324,11 +6721,11 @@ TSymbol* TParseContext::redeclareBuiltinVariable(const TSourceLoc& loc, const TS
             if (qualifier.hasSpecConstantId())
                 error(loc, "cannot restate the type or specify a value with constant_id; use "
                            "'layout(constant_id = N) gl_EnableOpacityMicromapEXT;'", "redeclaration",
-                      symbol->getName().c_str());
+                      "%s", symbol->getName().c_str());
             else if (qualifier.storage != EvqConst)
                 error(loc, "can only be redeclared as 'const bool gl_EnableOpacityMicromapEXT = <true|false>;' "
                            "or 'layout(constant_id = N) gl_EnableOpacityMicromapEXT;'", "redeclaration",
-                      symbol->getName().c_str());
+                      "%s", symbol->getName().c_str());
             // For the valid 'const bool = <true|false>;' form the value is captured from the initializer
             // after it is processed (see declareVariable); nothing else to do to the symbol's qualifier here.
         }
@@ -6355,7 +6752,7 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
     if (blockName != "gl_PerVertex" && blockName != "gl_PerFragment" &&
         blockName != "gl_MeshPerVertexNV" && blockName != "gl_MeshPerPrimitiveNV" &&
         blockName != "gl_MeshPerVertexEXT" && blockName != "gl_MeshPerPrimitiveEXT") {
-        error(loc, "cannot redeclare block: ", "block declaration", blockName.c_str());
+        error(loc, "cannot redeclare block: ", "block declaration", "%s", blockName.c_str());
         return;
     }
 
@@ -6453,7 +6850,7 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
             else if (! oldType.getQualifier().isPerView() && ! oldType.sameArrayness(newType) && oldType.isSizedArray())
                 error(memberLoc, "cannot change array size of redeclared block member", member->type->getFieldName().c_str(), "");
             else if (! oldType.getQualifier().isPerView() && newType.isArray())
-                arrayLimitCheck(loc, member->type->getFieldName(), newType.getOuterArraySize());
+                arrayLimitCheck(memberLoc, member->type->getFieldName(), newType.getOuterArraySize());
             if (oldType.getQualifier().isPerView() && ! newType.getQualifier().isPerView())
                 error(memberLoc, "missing perviewNV qualifier to redeclared block member", member->type->getFieldName().c_str(), "");
             else if (! oldType.getQualifier().isPerView() && newType.getQualifier().isPerView())
@@ -6512,10 +6909,13 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
         } else {
             // For missing members of anonymous blocks that have been redeclared,
             // hide the original (shared) declaration.
-            // Instance-named blocks can just have the member removed.
-            if (instanceName)
+            // Instance-named blocks can just have the member removed, along with its
+            // extension list, so later members keep their own extension checks.
+            if (instanceName) {
+                block->getAsVariable()->eraseMemberExtensions(
+                    static_cast<int>(member - type.getWritableStruct()->begin()));
                 member = type.getWritableStruct()->erase(member);
-            else {
+            } else {
                 member->type->hideMember();
                 ++member;
             }
@@ -6884,12 +7284,88 @@ void TParseContext::limitCheck(const TSourceLoc& loc, int value, const char* lim
 //
 // Do any additional error checking, etc., once we know the parsing is done.
 //
+// GL_EXT_mesh_shader: "mesh shaders do not permit read access on output variables".
+// Walks the tree tracking whether each output is being written (an l-value or an 'out'
+// argument) or read, and reports every read.
+class TMeshOutputReadTraverser : public TIntermTraverser {
+public:
+    explicit TMeshOutputReadTraverser(TParseContext& parseContext) : parseContext(parseContext) { }
+
+    void visitSymbol(TIntermSymbol* node) override
+    {
+        if (! writing && node->getQualifier().storage == EvqVaryingOut)
+            parseContext.error(node->getLoc(), "mesh shader outputs can only be written, not read",
+                               node->getName().c_str(), "");
+    }
+
+    bool visitBinary(TVisit, TIntermBinary* node) override
+    {
+        switch (node->getOp()) {
+        case EOpAssign:
+            traverseAs(node->getLeft(), true);
+            traverseAs(node->getRight(), false);
+            return false;
+        case EOpIndexDirect:
+        case EOpIndexIndirect:
+        case EOpIndexDirectStruct:
+        case EOpVectorSwizzle:
+        case EOpMatrixSwizzle:
+            // Keep the base in the current mode; the index itself is always read.
+            traverseAs(node->getLeft(), writing);
+            traverseAs(node->getRight(), false);
+            return false;
+        default:
+            // Compound assignments read their left operand too.
+            traverseAs(node->getLeft(), false);
+            traverseAs(node->getRight(), false);
+            return false;
+        }
+    }
+
+    bool visitUnary(TVisit, TIntermUnary* node) override
+    {
+        traverseAs(node->getOperand(), false);
+        return false;
+    }
+
+    bool visitAggregate(TVisit, TIntermAggregate* node) override
+    {
+        if (node->getOp() == EOpLinkerObjects)
+            return false;
+
+        const TIntermSequence& sequence = node->getSequence();
+        const TQualifierList& qualifiers = node->getQualifierList();
+        for (size_t i = 0; i < sequence.size(); ++i)
+            traverseAs(sequence[i], i < qualifiers.size() && qualifiers[i] == EvqOut);
+        return false;
+    }
+
+private:
+    void traverseAs(TIntermNode* node, bool write)
+    {
+        if (node == nullptr)
+            return;
+        bool saved = writing;
+        writing = write;
+        node->traverse(this);
+        writing = saved;
+    }
+
+    TParseContext& parseContext;
+    bool writing = false;
+};
+
 void TParseContext::finish()
 {
     TParseContextBase::finish();
 
     if (parsingBuiltins)
         return;
+
+    if (language == EShLangMesh && extensionTurnedOn(E_GL_EXT_mesh_shader) && intermediate.getTreeRoot() != nullptr) {
+        TMeshOutputReadTraverser meshOutputReads(*this);
+        intermediate.getTreeRoot()->traverse(&meshOutputReads);
+    }
 
     // Forward builtin alias to AST for later use
     intermediate.setBuiltinAliasLookup(symbolTable.collectBuiltinAlias());
@@ -7445,9 +7921,13 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
         return;
     } else if (id == "location") {
         profileRequires(loc, EEsProfile, 300, nullptr, "location");
-        const char* exts[2] = { E_GL_ARB_separate_shader_objects, E_GL_ARB_explicit_attrib_location };
-        // GL_ARB_explicit_uniform_location requires 330 or GL_ARB_explicit_attrib_location we do not need to add it here
-        profileRequires(loc, ~EEsProfile, 330, 2, exts, "location");
+        // Generating SPIR-V requires a location on every user input and output, so allow one at any desktop version
+        if (spvVersion.spv == 0) {
+            const char* exts[2] = { E_GL_ARB_separate_shader_objects, E_GL_ARB_explicit_attrib_location };
+            // GL_ARB_explicit_uniform_location requires 330 or GL_ARB_explicit_attrib_location,
+            // we do not need to add it here
+            profileRequires(loc, ~EEsProfile, 330, 2, exts, "location");
+        }
         if ((unsigned int)value >= TQualifier::layoutLocationEnd)
             error(loc, "location is too large", id.c_str(), "");
         else
@@ -7831,6 +8311,19 @@ void TParseContext::setLayoutQualifier(const TSourceLoc& loc, TPublicType& publi
     error(loc, "there is no such layout identifier for this stage taking an assigned value", id.c_str(), "");
 }
 
+// https://github.com/KhronosGroup/glslang/issues/4444
+void TParseContext::checkRepeatedLocalSize(const TSourceLoc& loc, const TShaderQualifiers& dst, const TShaderQualifiers& src)
+{
+    static const char* const localSizeNames[3] = { "local_size_x", "local_size_y", "local_size_z" };
+    static const char* const localSizeIdNames[3] = { "local_size_x_id", "local_size_y_id", "local_size_z_id" };
+    for (int i = 0; i < 3; ++i) {
+        if (dst.localSizeNotDefault[i] && src.localSizeNotDefault[i])
+            warn(loc, "repeated layout qualifier, only the last occurrence is used", localSizeNames[i], "");
+        if (dst.localSizeSpecId[i] != TQualifier::layoutNotSet && src.localSizeSpecId[i] != TQualifier::layoutNotSet)
+            warn(loc, "repeated layout qualifier, only the last occurrence is used", localSizeIdNames[i], "");
+    }
+}
+
 // Merge any layout qualifier information from src into dst, leaving everything else in dst alone
 //
 // "More than one layout qualifier may appear in a single declaration.
@@ -8082,7 +8575,7 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         switch (qualifier.storage) {
         case EvqVaryingIn:
         case EvqVaryingOut:
-            if (type.getBasicType() == EbtBlock)
+            if (type.getBasicType() == EbtBlock && spvVersion.spv == 0)
                 profileRequires(loc, ECoreProfile | ECompatibilityProfile, 440, E_GL_ARB_enhanced_layouts, "location qualifier on in/out block");
             if (type.getQualifier().isTaskMemory())
                 error(loc, "cannot apply to taskNV in/out blocks", "location", "");
@@ -8360,10 +8853,12 @@ void TParseContext::layoutQualifierCheck(const TSourceLoc& loc, const TQualifier
                 requireStage(loc, (EShLanguageMask)~EShLangComputeMask, feature);
             if (language == EShLangVertex) {
                 const char* exts[2] = { E_GL_ARB_separate_shader_objects, E_GL_ARB_explicit_attrib_location };
-                profileRequires(loc, ~EEsProfile, 330, 2, exts, feature);
+                if (spvVersion.spv == 0)
+                    profileRequires(loc, ~EEsProfile, 330, 2, exts, feature);
                 profileRequires(loc, EEsProfile, 300, nullptr, feature);
             } else {
-                profileRequires(loc, ~EEsProfile, 410, E_GL_ARB_separate_shader_objects, feature);
+                if (spvVersion.spv == 0)
+                    profileRequires(loc, ~EEsProfile, 410, E_GL_ARB_separate_shader_objects, feature);
                 profileRequires(loc, EEsProfile, 310, nullptr, feature);
             }
             break;
@@ -8377,10 +8872,12 @@ void TParseContext::layoutQualifierCheck(const TSourceLoc& loc, const TQualifier
                 requireStage(loc, (EShLanguageMask)~EShLangComputeMask, feature);
             if (language == EShLangFragment) {
                 const char* exts[2] = { E_GL_ARB_separate_shader_objects, E_GL_ARB_explicit_attrib_location };
-                profileRequires(loc, ~EEsProfile, 330, 2, exts, feature);
+                if (spvVersion.spv == 0)
+                    profileRequires(loc, ~EEsProfile, 330, 2, exts, feature);
                 profileRequires(loc, EEsProfile, 300, nullptr, feature);
             } else {
-                profileRequires(loc, ~EEsProfile, 410, E_GL_ARB_separate_shader_objects, feature);
+                if (spvVersion.spv == 0)
+                    profileRequires(loc, ~EEsProfile, 410, E_GL_ARB_separate_shader_objects, feature);
                 profileRequires(loc, EEsProfile, 310, nullptr, feature);
             }
             break;
@@ -8617,7 +9114,11 @@ const TFunction* TParseContext::findFunction(const TSourceLoc& loc, const TFunct
         if (symbol)
             return symbol->getAsFunction();
     }
-
+    if (call.getName() == "coopMatPerElementEXT") {
+        TSymbol* symbol = symbolTable.find("coopMatPerElementEXT(", &builtIn);
+        if (symbol)
+            return symbol->getAsFunction();
+    }
     if (call.getName() == "saturatedConvertEXT") {
         TSymbol* symbol = symbolTable.find("saturatedConvertEXT(", &builtIn);
         if (symbol)
@@ -8842,14 +9343,14 @@ const TFunction* TParseContext::findFunction400(const TSourceLoc& loc, const TFu
             return false;
 
         if (extensionTurnedOn(E_GL_NV_gpu_shader5)) {
-            // This map refers to the conversion table mentioned under the 
+            // This map refers to the conversion table mentioned under the
             // section "Modify Section 6.1, Function Definitions, p. 63" in NV_gpu_shader5 spec
             const static std::map<int, std::vector<int>> conversionTable = {
                 {EbtInt8,   {EbtInt, EbtInt64}},
                 {EbtInt16,  {EbtInt, EbtInt64}},
                 {EbtInt,    {EbtInt64}},
-                {EbtUint8,  {EbtUint, EbtUint64}}, 
-                {EbtUint16, {EbtUint, EbtUint64}}, 
+                {EbtUint8,  {EbtUint, EbtUint64}},
+                {EbtUint16, {EbtUint, EbtUint64}},
                 {EbtUint,   {EbtUint64}},
             };
             auto source = conversionTable.find(from.getBasicType());
@@ -9079,6 +9580,10 @@ void TParseContext::declareTypeDefaults(const TSourceLoc& loc, const TPublicType
         error(loc, "expect an array name", "", "");
     }
 
+    // A declaration without a variable name declares no payload, so the qualifier would be silently dropped
+    if (publicType.qualifier.storage == EvqtaskPayloadSharedEXT)
+        error(loc, "can only be used when declaring a variable", "taskPayloadSharedEXT", "");
+
     if (publicType.qualifier.hasLayout() && !publicType.qualifier.hasBufferReference())
         warn(loc, "useless application of layout qualifier", "layout", "");
 }
@@ -9087,6 +9592,13 @@ void TParseContext::typeParametersCheck(const TSourceLoc& loc, const TPublicType
 {
     if (parsingBuiltins)
         return;
+    // A structure type parameter only carries its basic type, not its member list, so the
+    // parameterized type would be a structure with no members. Report it and fall back to
+    // float so the rest of the declaration sees a well-formed type.
+    if (publicType.typeParameters && publicType.typeParameters->basicType == EbtStruct) {
+        error(loc, "structure type not allowed as type parameter", "", "");
+        publicType.typeParameters->basicType = EbtFloat;
+    }
     if (publicType.isCoopmatKHR()) {
         if (publicType.typeParameters == nullptr) {
             error(loc, "coopmat missing type parameters", "", "");
@@ -9148,7 +9660,7 @@ void TParseContext::typeParametersCheck(const TSourceLoc& loc, const TPublicType
         if (publicType.typeParameters && publicType.typeParameters->arraySizes->getNumDims() < 7) {
             uint32_t numDims = publicType.typeParameters->arraySizes->getNumDims();
             while (numDims < 7) {
-                uint32_t dim = (numDims == 1) ? 0 : (numDims - 2);
+                uint32_t dim = (numDims == 1) ? 0u : (numDims - 2);
                 publicType.typeParameters->arraySizes->addInnerSize(dim);
                 numDims++;
             }
@@ -9255,7 +9767,7 @@ bool TParseContext::vkRelaxedRemapUniformVariable(const TSourceLoc& loc, TString
     // merge qualifiers
     mergeObjectLayoutQualifiers(updatedBlock->getWritableType().getQualifier(), type.getQualifier(), true);
 
-    // set default value for bank when no decoration is present. 
+    // set default value for bank when no decoration is present.
     if (updatedBlock->getWritableType().getQualifier().isPushConstant() && !updatedBlock->getWritableType().getQualifier().hasBank()) {
         updatedBlock->getWritableType().getQualifier().layoutBank = 0;
     }
@@ -9403,7 +9915,12 @@ struct AccessChainTraverser : public TIntermTraverser {
     bool visitBinary(TVisit, TIntermBinary* binary) override {
         if (binary->getOp() == EOpIndexDirectStruct)
         {
-            const TTypeList& members = *binary->getLeft()->getType().getStruct();
+            const TType* leftType = &binary->getLeft()->getType();
+
+            if (leftType->isReference())
+                leftType = leftType->getReferentType();
+
+            const TTypeList& members = *leftType->getStruct();
             const TTypeLoc& member =
                 members[binary->getRight()->getAsConstantUnion()->getConstArray()[0].getIConst()];
             TString memberName = member.type->getFieldName();
@@ -9553,9 +10070,9 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
 
     if (initializer) {
         if (type.getBasicType() == EbtRayQuery) {
-            error(loc, "ray queries can only be initialized by using the rayQueryInitializeEXT intrinsic:", "=", identifier.c_str());
+            error(loc, "ray queries can only be initialized by using the rayQueryInitializeEXT intrinsic:", "=", "%s", identifier.c_str());
         } else if ((type.getBasicType() == EbtHitObjectNV) || (type.getBasicType() == EbtHitObjectEXT)) {
-            error(loc, "hit objects cannot be initialized using initializers", "=", identifier.c_str());
+            error(loc, "hit objects cannot be initialized using initializers", "=", "%s", identifier.c_str());
         }
 
     }
@@ -9766,7 +10283,7 @@ TIntermNode* TParseContext::declareVariable(const TSourceLoc& loc, TString& iden
         if (symbol == nullptr)
             symbol = declareNonArray(loc, identifier, type);
         else if (type != symbol->getType())
-            error(loc, "cannot change the type of", "redeclaration", symbol->getName().c_str());
+            error(loc, "cannot change the type of", "redeclaration", "%s", symbol->getName().c_str());
     }
 
     if (symbol == nullptr)
@@ -10022,6 +10539,10 @@ TIntermNode* TParseContext::executeInitializer(const TSourceLoc& loc, TIntermTyp
             variable->setConstArray(initializer->getAsConstantUnion()->getConstArray());
         else {
             // It's a specialization constant.
+            // Computed from other spec constants, so it becomes an OpSpecConstantOp, which cannot carry SpecId.
+            if (variable->getType().getQualifier().hasSpecConstantId())
+                error(loc, "cannot be applied to a constant computed from other specialization constants",
+                      "constant_id", "");
             variable->getWritableType().getQualifier().makeSpecConstant();
 
             // Keep the subtree that computes the specialization constant with the variable.
@@ -10112,7 +10633,7 @@ TIntermTyped* TParseContext::convertInitializerList(const TSourceLoc& loc, const
         }
     } else if (type.isMatrix()) {
         if (type.getMatrixCols() != (int)initList->getSequence().size()) {
-            error(loc, "wrong number of matrix columns:", "initializer list", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
+            error(loc, "wrong number of matrix columns:", "initializer list", "%s", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
             return nullptr;
         }
         TType vectorType(type, 0); // dereferenced type
@@ -10123,20 +10644,20 @@ TIntermTyped* TParseContext::convertInitializerList(const TSourceLoc& loc, const
         }
     } else if (type.isVector()) {
         if (type.getVectorSize() != (int)initList->getSequence().size()) {
-            error(loc, "wrong vector size (or rows in a matrix column):", "initializer list", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
+            error(loc, "wrong vector size (or rows in a matrix column):", "initializer list", "%s", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
             return nullptr;
         }
         TBasicType destType = type.getBasicType();
         for (int i = 0; i < type.getVectorSize(); ++i) {
             TBasicType initType = initList->getSequence()[i]->getAsTyped()->getBasicType();
             if (destType != initType && !intermediate.canImplicitlyPromote(initType, destType)) {
-                error(loc, "type mismatch in initializer list", "initializer list", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
+                error(loc, "type mismatch in initializer list", "initializer list", "%s", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
                 return nullptr;
             }
 
         }
     } else {
-        error(loc, "unexpected initializer-list type:", "initializer list", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
+        error(loc, "unexpected initializer-list type:", "initializer list", "%s", type.getCompleteString(intermediate.getEnhancedMsgs()).c_str());
         return nullptr;
     }
 
@@ -10331,13 +10852,10 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
             return newNode;
         } else if (node->getType().getBasicType() == EbtSampler) {
             requireExtensions(loc, 1, &E_GL_ARB_bindless_texture, "sampler conversion to uvec2");
-            // force the basic type of the constructor param to uvec2, otherwise spv builder will
-            // report some errors
-            TIntermTyped* newSrcNode = intermediate.createConversion(EbtUint, node);
-            newSrcNode->getAsTyped()->getWritableType().setVectorSize(2);
-
+            // createConversion has no sampler-to-uint op and returns null, so unpack the
+            // handle directly, mirroring the uvec2-to-handle direction below.
             TIntermTyped* newNode =
-                intermediate.addBuiltInFunctionCall(node->getLoc(), EOpConstructUVec2, false, newSrcNode, type);
+                intermediate.addBuiltInFunctionCall(node->getLoc(), EOpUnpackUint2x32, true, node, type);
             return newNode;
         }
         [[fallthrough]];
@@ -10405,7 +10923,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
                     aggregateOp = EOpConstructFloat;
                 else
                     aggregateOp = (TOperator)(EOpConstructVec2 + op - EOpConstructF16Vec2);
-                newNode = intermediate.setAggregateOperator(newNode, aggregateOp, tempType, node->getLoc());
+                newNode = constructBuiltIn(tempType, aggregateOp, newNode, loc, subset);
+                if (newNode == nullptr)
+                    return nullptr;
             }
             newNode = intermediate.addConversion(EbtFloat16, newNode);
             return newNode;
@@ -10485,7 +11005,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
                     aggregateOp = EOpConstructInt;
                 else
                     aggregateOp = (TOperator)(EOpConstructIVec2 + op - EOpConstructI8Vec2);
-                newNode = intermediate.setAggregateOperator(newNode, aggregateOp, tempType, node->getLoc());
+                newNode = constructBuiltIn(tempType, aggregateOp, newNode, loc, subset);
+                if (newNode == nullptr)
+                    return nullptr;
             }
             newNode = intermediate.addConversion(EbtInt8, newNode);
             return newNode;
@@ -10509,7 +11031,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
                     aggregateOp = EOpConstructUint;
                 else
                     aggregateOp = (TOperator)(EOpConstructUVec2 + op - EOpConstructU8Vec2);
-                newNode = intermediate.setAggregateOperator(newNode, aggregateOp, tempType, node->getLoc());
+                newNode = constructBuiltIn(tempType, aggregateOp, newNode, loc, subset);
+                if (newNode == nullptr)
+                    return nullptr;
             }
             newNode = intermediate.addConversion(EbtUint8, newNode);
             return newNode;
@@ -10533,7 +11057,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
                     aggregateOp = EOpConstructInt;
                 else
                     aggregateOp = (TOperator)(EOpConstructIVec2 + op - EOpConstructI16Vec2);
-                newNode = intermediate.setAggregateOperator(newNode, aggregateOp, tempType, node->getLoc());
+                newNode = constructBuiltIn(tempType, aggregateOp, newNode, loc, subset);
+                if (newNode == nullptr)
+                    return nullptr;
             }
             newNode = intermediate.addConversion(EbtInt16, newNode);
             return newNode;
@@ -10557,7 +11083,9 @@ TIntermTyped* TParseContext::constructBuiltIn(const TType& type, TOperator op, T
                     aggregateOp = EOpConstructUint;
                 else
                     aggregateOp = (TOperator)(EOpConstructUVec2 + op - EOpConstructU16Vec2);
-                newNode = intermediate.setAggregateOperator(newNode, aggregateOp, tempType, node->getLoc());
+                newNode = constructBuiltIn(tempType, aggregateOp, newNode, loc, subset);
+                if (newNode == nullptr)
+                    return nullptr;
             }
             newNode = intermediate.addConversion(EbtUint16, newNode);
             return newNode;
@@ -10978,6 +11506,12 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
     case EvqVaryingIn:  defaultQualification = globalInputDefaults;      break;
     case EvqVaryingOut: defaultQualification = globalOutputDefaults;     break;
     case EvqShared:     defaultQualification = globalSharedDefaults;     break;
+    case EvqResourceHeap:
+    case EvqSamplerHeap:
+        // Heap data uses scalar packing even without an explicit layout qualifier.
+        defaultQualification.clear();
+        defaultQualification.layoutPacking = ElpScalar;
+        break;
     default:            defaultQualification.clear();                    break;
     }
 
@@ -11035,7 +11569,9 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
             case EvqVaryingIn:
             case EvqVaryingOut:
                 requireProfile(memberLoc, ECoreProfile | ECompatibilityProfile | EEsProfile, feature);
-                profileRequires(memberLoc, ECoreProfile | ECompatibilityProfile, 440, E_GL_ARB_enhanced_layouts, feature);
+                if (spvVersion.spv == 0)
+                    profileRequires(memberLoc, ECoreProfile | ECompatibilityProfile, 440, E_GL_ARB_enhanced_layouts,
+                                    feature);
                 profileRequires(memberLoc, EEsProfile, 320, Num_AEP_shader_io_blocks, AEP_shader_io_blocks, feature);
                 memberWithLocation = true;
                 break;
@@ -11110,10 +11646,18 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
         if (currentBlockQualifier.storage != EvqBuffer)
             error(loc, "can only be used with buffer", "buffer_reference", "");
 
+        if (currentBlockQualifier.bufferReferenceNeedsVulkanMemoryModel())
+            intermediate.setUseVulkanMemoryModel();
+        for (const auto& member : typeList)
+            if (member.type->getQualifier().bufferReferenceNeedsVulkanMemoryModel())
+                intermediate.setUseVulkanMemoryModel();
+
+
         // Create the block reference type. If it was forward-declared, detect that
         // as a referent struct type with no members. Replace the referent type with
         // blockType.
         TType blockNameType(EbtReference, blockType, *blockName);
+        intermediate.recordStructSource(blockNameType.getReferentType()->getStruct(), blockType.getStruct());
         TVariable* blockNameVar = new TVariable(blockName, blockNameType, true);
         if (! symbolTable.insert(*blockNameVar)) {
             TSymbol* existingName = symbolTable.find(*blockName);
@@ -11122,6 +11666,8 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
                 existingName->getType().getReferentType()->getStruct()->size() == 0 &&
                 existingName->getType().getQualifier().storage == blockType.getQualifier().storage) {
                 existingName->getType().getReferentType()->deepCopy(blockType);
+                intermediate.recordStructSource(existingName->getType().getReferentType()->getStruct(),
+                                                blockType.getStruct());
             } else {
                 error(loc, "block name cannot be redefined", blockName->c_str(), "");
             }
@@ -11158,7 +11704,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
             TSymbol* existingName = symbolTable.find(*blockName);
             if (existingName->getType().getBasicType() == EbtBlock) {
                 if (existingName->getType().getQualifier().storage == blockType.getQualifier().storage) {
-                    error(loc, "Cannot reuse block name within the same interface:", blockName->c_str(), blockType.getStorageQualifierString());
+                    error(loc, "Cannot reuse block name within the same interface:", blockName->c_str(), "%s", blockType.getStorageQualifierString());
                     return nullptr;
                 }
             } else {
@@ -11444,6 +11990,31 @@ void TParseContext::fixXfbOffsets(TQualifier& qualifier, TTypeList& typeList)
     qualifier.layoutXfbOffset = TQualifier::layoutXfbOffsetEnd;
 }
 
+// Descriptor alignment is supplied by the client API unless descriptor_size is
+// specified. Return zero when an explicit heap offset cannot be checked yet.
+static unsigned int getKnownHeapMemberAlignment(const TType& type)
+{
+    if (type.getQualifier().isBufferType() || type.getBasicType() == EbtSampler ||
+        type.getBasicType() == EbtAccStruct)
+        return type.getQualifier().layoutDescriptorSize;
+
+    if (type.isStruct()) {
+        unsigned int alignment = 1;
+        for (const auto& member : *type.getStruct()) {
+            const unsigned int memberAlignment = getKnownHeapMemberAlignment(*member.type);
+            if (memberAlignment == 0)
+                return 0;
+            alignment = std::max(alignment, memberAlignment);
+        }
+        return alignment;
+    }
+
+    int size;
+    int stride;
+    return TIntermediate::getMemberAlignment(type, size, stride, ElpScalar,
+                                            type.getQualifier().layoutMatrix == ElmRowMajor);
+}
+
 // Calculate and save the offset of each block member, using the recursively
 // defined block offset rules and the user-provided offset and align.
 //
@@ -11454,6 +12025,23 @@ void TParseContext::fixBlockUniformOffsets(TQualifier& qualifier, TTypeList& typ
 {
     if (!storageCanHaveLayoutInBlock(qualifier.storage) && !qualifier.isTaskMemory())
         return;
+
+    if (qualifier.storage == EvqResourceHeap || qualifier.storage == EvqSamplerHeap) {
+        // Keep only user-specified offsets. Descriptor sizes and alignments can
+        // require specialization-constant expressions, which are emitted later.
+        for (const auto& member : typeList) {
+            const TQualifier& memberQualifier = member.type->getQualifier();
+            if (!memberQualifier.hasOffset())
+                continue;
+
+            const unsigned int alignment = getKnownHeapMemberAlignment(*member.type);
+            if (alignment != 0 && static_cast<unsigned int>(memberQualifier.layoutOffset) % alignment != 0)
+                error(member.loc, "must be a multiple of the member's alignment", "offset",
+                      "(layout offset = %d | member alignment = %u)", memberQualifier.layoutOffset, alignment);
+        }
+        return;
+    }
+
     if (qualifier.layoutPacking != ElpStd140 && qualifier.layoutPacking != ElpStd430 && qualifier.layoutPacking != ElpScalar)
         return;
 
@@ -11657,8 +12245,14 @@ void TParseContext::addQualifierToExisting(const TSourceLoc& loc, TQualifier qua
 
     // For read-only built-ins, add a new symbol for holding the modified qualifier.
     // This will bring up an entire block, if a block type has to be modified (e.g., gl_Position inside a block)
-    if (symbol->isReadOnly())
+    if (symbol->isReadOnly()) {
         symbol = symbolTable.copyUp(symbol);
+        if (symbol == nullptr) {
+            error(loc, "cannot change qualification after another member of its block was declared",
+                  identifier.c_str(), "");
+            return;
+        }
+    }
 
     if (qualifier.invariant) {
         if (intermediate.inIoAccessed(identifier))
@@ -11784,7 +12378,7 @@ void TParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, con
                 error(loc, "cannot apply to 'out'", TQualifier::getGeometryString(publicType.shaderQualifiers.geometry), "");
             }
         } else
-            error(loc, "cannot apply to:", TQualifier::getGeometryString(publicType.shaderQualifiers.geometry), GetStorageQualifierString(publicType.qualifier.storage));
+            error(loc, "cannot apply to:", TQualifier::getGeometryString(publicType.shaderQualifiers.geometry), "%s", GetStorageQualifierString(publicType.qualifier.storage));
     }
     if (publicType.shaderQualifiers.spacing != EvsNone) {
         if (publicType.qualifier.storage == EvqVaryingIn) {
@@ -11987,7 +12581,7 @@ void TParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, con
 
     if (publicType.shaderQualifiers.layoutPrimitiveCulling) {
         if (publicType.qualifier.storage != EvqTemporary)
-            error(loc, "layout qualifier cannot have storage qualifiers", "primitive_culling", "", "");
+            error(loc, "layout qualifier cannot have storage qualifiers", "primitive_culling", "");
         else {
             intermediate.setLayoutPrimitiveCulling();
         }
@@ -12173,16 +12767,17 @@ const TTypeList* TParseContext::recordStructCopy(TStructRecord& record, const TT
     size_t originHash = 0, tmpHash = 0;
     std::hash<size_t> hasher;
     for (size_t i = 0; i < memberCount; i++) {
-        size_t originMemberHash = hasher(originType->getStruct()->at(i).type->getQualifier().layoutPacking +
-                                         originType->getStruct()->at(i).type->getQualifier().layoutMatrix);
-        size_t tmpMemberHash = hasher(tmpType->getStruct()->at(i).type->getQualifier().layoutPacking +
-                                      tmpType->getStruct()->at(i).type->getQualifier().layoutMatrix);
+        size_t originMemberHash = hasher((size_t)originType->getStruct()->at(i).type->getQualifier().layoutPacking +
+                                         (size_t)originType->getStruct()->at(i).type->getQualifier().layoutMatrix);
+        size_t tmpMemberHash = hasher((size_t)tmpType->getStruct()->at(i).type->getQualifier().layoutPacking +
+                                     (size_t)tmpType->getStruct()->at(i).type->getQualifier().layoutMatrix);
         originHash = hasher((originHash ^ originMemberHash) << 1);
         tmpHash = hasher((tmpHash ^ tmpMemberHash) << 1);
     }
     const TTypeList* originStruct = originType->getStruct();
     const TTypeList* tmpStruct = tmpType->getStruct();
     if (originHash != tmpHash) {
+        intermediate.recordStructSource(tmpStruct, originStruct);
         auto fixRecords = record.find(originStruct);
         if (fixRecords != record.end()) {
             auto fixRecord = fixRecords->second.find(tmpHash);

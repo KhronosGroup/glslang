@@ -149,7 +149,7 @@ const char* const E_GL_ARB_shader_ballot                = "GL_ARB_shader_ballot"
 const char* const E_GL_ARB_sparse_texture2              = "GL_ARB_sparse_texture2";
 const char* const E_GL_ARB_sparse_texture_clamp         = "GL_ARB_sparse_texture_clamp";
 const char* const E_GL_ARB_shader_stencil_export        = "GL_ARB_shader_stencil_export";
-// const char* const E_GL_ARB_cull_distance            = "GL_ARB_cull_distance";  // present for 4.5, but need extension control over block members
+const char* const E_GL_ARB_cull_distance                = "GL_ARB_cull_distance";
 const char* const E_GL_ARB_post_depth_coverage          = "GL_ARB_post_depth_coverage";
 const char* const E_GL_ARB_shader_viewport_layer_array  = "GL_ARB_shader_viewport_layer_array";
 const char* const E_GL_ARB_fragment_shader_interlock    = "GL_ARB_fragment_shader_interlock";
@@ -294,6 +294,7 @@ const char* const E_GL_NV_shader_sm_builtins                    = "GL_NV_shader_
 const char* const E_GL_NV_integer_cooperative_matrix            = "GL_NV_integer_cooperative_matrix";
 const char* const E_GL_NV_shader_invocation_reorder             = "GL_NV_shader_invocation_reorder";
 const char* const E_GL_EXT_ray_tracing_position_fetch           = "GL_EXT_ray_tracing_position_fetch";
+const char* const E_GL_AMDX_multi_level_acceleration_structure  = "GL_AMDX_multi_level_acceleration_structure";
 const char* const E_GL_NV_displacement_micromap                 = "GL_NV_displacement_micromap";
 const char* const E_GL_NV_shader_atomic_fp16_vector             = "GL_NV_shader_atomic_fp16_vector";
 const char* const E_GL_NV_cooperative_matrix2                   = "GL_NV_cooperative_matrix2";
@@ -333,6 +334,7 @@ const char* const E_GL_OES_sample_variables                     = "GL_OES_sample
 const char* const E_GL_OES_shader_image_atomic                  = "GL_OES_shader_image_atomic";
 const char* const E_GL_OES_shader_multisample_interpolation     = "GL_OES_shader_multisample_interpolation";
 const char* const E_GL_OES_texture_storage_multisample_2d_array = "GL_OES_texture_storage_multisample_2d_array";
+const char* const E_GL_EXT_clip_cull_distance                   = "GL_EXT_clip_cull_distance";
 const char* const E_GL_EXT_geometry_shader                      = "GL_EXT_geometry_shader";
 const char* const E_GL_EXT_geometry_point_size                  = "GL_EXT_geometry_point_size";
 const char* const E_GL_EXT_gpu_shader5                          = "GL_EXT_gpu_shader5";
@@ -393,6 +395,8 @@ const char* const E_GL_EXT_long_vector = "GL_EXT_long_vector";
 const char* const E_GL_EXT_shader_64bit_indexing = "GL_EXT_shader_64bit_indexing";
 
 const char* const E_GL_EXT_shader_invocation_reorder = "GL_EXT_shader_invocation_reorder";
+
+const char* const E_GL_EXT_cooperative_matrix_maintenance1           = "GL_EXT_cooperative_matrix_maintenance1";
 
 // Arrays of extensions for the above AEP duplications
 

@@ -56,6 +56,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 #include <iterator>
 #include <map>
 #include <memory>
@@ -125,6 +126,7 @@ bool NaNClamp = false;
 bool stripDebugInfo = false;
 bool emitNonSemanticShaderDebugInfo = false;
 bool emitNonSemanticShaderDebugSource = false;
+bool emitSourceFileName = false;
 bool beQuiet = false;
 bool VulkanRulesRelaxed = false;
 bool autoSampledTextures = false;
@@ -207,6 +209,7 @@ glslang::EShTargetLanguageVersion TargetVersion;     // not valid until TargetLa
 int GlslVersion = 0; // GLSL version specified on CLI, overrides #version in shader source
 
 std::vector<std::string> Processes;                     // what should be recorded by OpModuleProcessed, or equivalent
+std::string CommandLineArguments;                       // original arguments passed to the standalone compiler
 
 // Per descriptor-set binding base data
 typedef std::map<unsigned int, unsigned int> TPerSetBaseBinding;
@@ -564,6 +567,13 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
 
     ExecutableName = argv[0];
     workItems.reserve(argc);
+
+    CommandLineArguments.clear();
+    for (int arg = 1; arg < argc; ++arg) {
+        if (arg > 1)
+            CommandLineArguments += ' ';
+        CommandLineArguments += argv[arg];
+    }
 
     const auto bumpArg = [&]() {
         if (argc > 0) {
@@ -1035,9 +1045,12 @@ void ProcessArguments(std::vector<std::unique_ptr<glslang::TWorkItem>>& workItem
                 // Override previous -g or -g0 argument
                 stripDebugInfo = false;
                 emitNonSemanticShaderDebugInfo = false;
+                emitSourceFileName = false;
                 Options &= ~EOptionDebug;
                 if (argv[0][2] == '0')
                     stripDebugInfo = true;
+                else if (argv[0][2] == 'N')
+                    emitSourceFileName = true;
                 else {
                     Options |= EOptionDebug;
                     if (argv[0][2] == 'V') {
@@ -1483,6 +1496,9 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
         if (emitNonSemanticShaderDebugInfo)
             shader->setDebugInfo(true);
 
+        if (emitSourceFileName && compUnit.count > 0)
+            shader->setSourceFile(compUnit.fileNameList[0]);
+
         if (Options & EOptionBindingsPerResourceType)
             shader->setBindingsPerResourceType();
 
@@ -1602,12 +1618,20 @@ void CompileAndLinkShaderUnits(std::vector<ShaderCompUnit> compUnits)
                     }
                 } else if (stripDebugInfo)
                     spvOptions.stripDebugInfo = true;
+                else if (emitSourceFileName)
+                    spvOptions.emitSourceFileName = true;
                 spvOptions.disableOptimizer = (Options & EOptionOptimizeDisable) != 0;
                 spvOptions.optimizeSize = (Options & EOptionOptimizeSize) != 0;
                 spvOptions.optimizePerformance = (Options & EOptionOptimizePerformance) != 0;
                 spvOptions.disassemble = SpvToolsDisassembler;
                 spvOptions.validate = SpvToolsValidate;
                 spvOptions.compileOnly = compileOnly;
+                spvOptions.compilerSignature = "glslang";
+                spvOptions.commandLineArguments = CommandLineArguments.c_str();
+                std::error_code currentPathError;
+                const std::string currentWorkingDirectory = std::filesystem::current_path(currentPathError).string();
+                if (!currentPathError)
+                    spvOptions.currentWorkingDirectory = currentWorkingDirectory.c_str();
                 glslang::GlslangToSpv(*intermediate, spirv, &logger, &spvOptions);
 
                 // Dump the spv to a file or stdout, etc., but only if not doing
@@ -2056,6 +2080,7 @@ void usage()
            "  -g0         strip debug information\n"
            "  -gV         generate nonsemantic shader debug information\n"
            "  -gVS        generate nonsemantic shader debug information with source\n"
+           "  -gN         generate debug information for the source file name only\n"
            "  -h | --help print this usage message\n"
            "  -i          intermediate tree (glslang AST) is printed out\n"
            "  -l          link all input files together to form a single module\n"

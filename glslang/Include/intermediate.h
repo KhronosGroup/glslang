@@ -412,7 +412,7 @@ enum TOperator {
     EOpSubgroupPartitionedExclusiveXor,
 
     EOpSubgroupGuardStop,
-    
+
     // Integer dot product
     EOpDotPackedEXT,
     EOpDotAccSatEXT,
@@ -484,6 +484,7 @@ enum TOperator {
     EOpCooperativeMatrixReduceNV,
     EOpCooperativeMatrixPerElementOpNV,
     EOpCooperativeMatrixTransposeNV,
+    EOpCooperativeMatrixGetCoordinateEXT,
 
     EOpCreateTensorLayoutNV,
     EOpTensorLayoutSetBlockSizeNV,
@@ -894,7 +895,7 @@ enum TOperator {
     EOpRayQueryGetIntersectionObjectToWorld,
     EOpRayQueryGetIntersectionWorldToObject,
 
-    // 
+    //
     // GL_NV_shader_invocation_reorder
     //
 
@@ -932,7 +933,7 @@ enum TOperator {
     EOpFetchMicroTriangleVertexPositionNV,
     EOpFetchMicroTriangleVertexBarycentricNV,
 
-    // 
+    //
     // GL_EXT_shader_invocation_reorder
     //
 
@@ -1066,6 +1067,17 @@ enum TOperator {
 
     // GL_EXT_ray_tracing_position_fetch
     EOpRayQueryGetIntersectionTriangleVertexPositionsEXT,
+
+    // GL_AMDX_multi_level_acceleration_structure
+    EOpGetInstanceCustomIndexAtLevelAMDX,
+    EOpGetInstanceIdAtLevelAMDX,
+    EOpGetObjectToWorldAtLevelAMDX,
+    EOpGetWorldToObjectAtLevelAMDX,
+    EOpRayQueryGetIntersectionInstanceLevelAMDX,
+    EOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX,
+    EOpRayQueryGetIntersectionInstanceIdAtLevelAMDX,
+    EOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX,
+    EOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX,
 
     // Shader tile image ops
     EOpStencilAttachmentReadEXT, // Fragment only
@@ -1410,7 +1422,7 @@ public:
     // per process threadPoolAllocator, then it causes increased memory usage per compile
     // it is essential to use "symbol = sym" to assign to symbol
     TIntermSymbol(long long i, const TString& n, EShLanguage s, const TType& t, const TString* mn = nullptr)
-        : TIntermTyped(t), id(i), flattenSubset(-1), stage(s), constSubtree(nullptr) { 
+        : TIntermTyped(t), id(i), flattenSubset(-1), stage(s), constSubtree(nullptr) {
         name = n;
         if (mn) {
             mangledName = *mn;
@@ -1973,7 +1985,7 @@ public:
     const bool rightToLeft;
 
     // Whether to traverse declaration symbols in the traversal.
-    // By default, declaration symbols are not visited in the traversal to avoid 
+    // By default, declaration symbols are not visited in the traversal to avoid
     // visiting them in SPIR-V generation where they are not needed.
     const bool includeDeclSymbol;
 

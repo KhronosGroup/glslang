@@ -61,17 +61,26 @@ TSpirvRequirement* TParseContext::makeSpirvRequirement(const TSourceLoc& loc, co
 {
     TSpirvRequirement* spirvReq = new TSpirvRequirement;
 
+    // The requirement name and the bracketed list are parsed independently, so a
+    // name paired with the wrong kind of list (e.g. extensions with an integer list,
+    // or capabilities with a string list) leaves the matching argument null.
     if (name == "extensions") {
-        assert(extensions);
-        for (const auto& extension : extensions->getSequence()) {
-            assert(extension->getAsConstantUnion());
-            spirvReq->extensions.insert(*extension->getAsConstantUnion()->getConstArray()[0].getSConst());
+        if (extensions == nullptr)
+            error(loc, "requires a list of extension name strings", name.c_str(), "");
+        else {
+            for (const auto& extension : extensions->getSequence()) {
+                assert(extension->getAsConstantUnion());
+                spirvReq->extensions.insert(*extension->getAsConstantUnion()->getConstArray()[0].getSConst());
+            }
         }
     } else if (name == "capabilities") {
-        assert(capabilities);
-        for (const auto& capability : capabilities->getSequence()) {
-            assert(capability->getAsConstantUnion());
-            spirvReq->capabilities.insert(capability->getAsConstantUnion()->getConstArray()[0].getIConst());
+        if (capabilities == nullptr)
+            error(loc, "requires a list of integer capabilities", name.c_str(), "");
+        else {
+            for (const auto& capability : capabilities->getSequence()) {
+                assert(capability->getAsConstantUnion());
+                spirvReq->capabilities.insert(capability->getAsConstantUnion()->getConstArray()[0].getIConst());
+            }
         }
     } else
         error(loc, "unknown SPIR-V requirement", name.c_str(), "");
@@ -128,7 +137,7 @@ void TIntermediate::insertSpirvExecutionMode(int executionMode, const TIntermAgg
             extraOperands.push_back(extraOperand);
         }
     }
-    spirvExecutionMode->modes[executionMode] = extraOperands;
+    spirvExecutionMode->modes[executionMode].push_back(std::move(extraOperands));
 }
 
 void TIntermediate::insertSpirvExecutionModeId(int executionMode, const TIntermAggregate* args)
@@ -144,7 +153,7 @@ void TIntermediate::insertSpirvExecutionModeId(int executionMode, const TIntermA
         assert(extraOperand != nullptr && extraOperand->getQualifier().isConstant());
         extraOperands.push_back(extraOperand);
     }
-    spirvExecutionMode->modeIds[executionMode] = extraOperands;
+    spirvExecutionMode->modeIds[executionMode].push_back(std::move(extraOperands));
 }
 
 //
@@ -284,6 +293,13 @@ void TPublicType::setSpirvType(const TSpirvInstruction& spirvInst, const TSpirvT
 TSpirvTypeParameters* TParseContext::makeSpirvTypeParameters(const TSourceLoc& loc, const TIntermConstantUnion* constant)
 {
     TSpirvTypeParameters* spirvTypeParams = new TSpirvTypeParameters;
+    if (constant == nullptr) {
+        // The grammar's constant_expression does not guarantee a folded literal:
+        // a non-constant expression (already flagged by constantValueCheck) or a
+        // specialization constant reaches here with a null constant-union node.
+        error(loc, "expected a non-specialization constant", "spirv_type", "");
+        return spirvTypeParams;
+    }
     if (constant->getBasicType() != EbtFloat &&
         constant->getBasicType() != EbtInt &&
         constant->getBasicType() != EbtUint &&

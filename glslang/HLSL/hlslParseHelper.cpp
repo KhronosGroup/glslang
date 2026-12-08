@@ -944,7 +944,7 @@ TIntermTyped* HlslParseContext::handleDotDereference(const TSourceLoc& loc, TInt
     variableCheck(base);
 
     if (base->isArray()) {
-        error(loc, "cannot apply to an array:", ".", field.c_str());
+        error(loc, "cannot apply to an array:", ".", "%s", field.c_str());
         return base;
     }
 
@@ -963,7 +963,7 @@ TIntermTyped* HlslParseContext::handleDotDereference(const TSourceLoc& loc, TInt
                       base->getType().getCompleteString().c_str(), "");
             else
                 error(loc, "unexpected operator on texture type:", field.c_str(),
-                      base->getType().getCompleteString().c_str());
+                      "%s", base->getType().getCompleteString().c_str());
         }
     } else if (base->isVector() || base->isScalar()) {
         TSwizzleSelectors<TVectorSelector> selectors;
@@ -1065,7 +1065,7 @@ TIntermTyped* HlslParseContext::handleDotDereference(const TSourceLoc& loc, TInt
         } else
             error(loc, "no such field in structure", field.c_str(), "");
     } else
-        error(loc, "does not apply to this type:", field.c_str(), base->getType().getCompleteString().c_str());
+        error(loc, "does not apply to this type:", field.c_str(), "%s", base->getType().getCompleteString().c_str());
 
     return result;
 }
@@ -1083,7 +1083,7 @@ bool HlslParseContext::isBuiltInMethod(const TSourceLoc&, TIntermTyped* base, co
 
     if (base->getType().getBasicType() == EbtSampler) {
         return true;
-    } else if (isStructBufferType(base->getType()) && isStructBufferMethod(field)) {
+    } else if (! base->isArray() && isStructBufferType(base->getType()) && isStructBufferMethod(field)) {
         return true;
     } else if (field == "Append" ||
                field == "RestartStrip") {
@@ -1771,11 +1771,17 @@ void HlslParseContext::handleEntryPointAttributes(const TSourceLoc& loc, const T
                 error(loc, "expected at most three arguments", "numthreads", "");
                 break;
             }
-            for (int lid = 0; lid < int(sequence.size()); ++lid)
-                intermediate.setLocalSize(lid, sequence[lid]->getAsConstantUnion()->getConstArray()[0].getIConst());
+            for (int lid = 0; lid < int(sequence.size()); ++lid) {
+                int dim;
+                if (! it->getInt(dim, lid)) {
+                    error(loc, "argument must be a constant integer expression", "numthreads", "");
+                    break;
+                }
+                intermediate.setLocalSize(lid, dim);
+            }
             break;
         }
-        case EatInstance: 
+        case EatInstance:
         {
             int invocations;
 
@@ -2107,6 +2113,13 @@ TIntermNode* HlslParseContext::transformEntryPoint(const TSourceLoc& loc, TFunct
 
     // entry point logic...
 
+    // Unnamed parameters are legal, but the shader in/out variables and the synthesized
+    // call below are built from each parameter's name, so give unnamed ones an internal name.
+    for (int i = 0; i < userFunction.getParamCount(); i++) {
+        if (userFunction[i].name == nullptr)
+            userFunction[i].name = NewPoolTString(("@param" + String(i)).c_str());
+    }
+
     // Move parameters and return value to shader in/out
     TVariable* entryPointOutput; // gets created in remapEntryPointIO
     TVector<TVariable*> inputs;
@@ -2319,7 +2332,7 @@ void HlslParseContext::handleFunctionBody(const TSourceLoc& loc, TFunction& func
         popImplicitThis();
 
     if (function.getType().getBasicType() != EbtVoid && ! functionReturnsValue)
-        error(loc, "function does not return a value:", "", function.getName().c_str());
+        error(loc, "function does not return a value:", "", "%s", function.getName().c_str());
 }
 
 // AST I/O is done through shader globals declared in the 'in' or 'out'
@@ -3533,6 +3546,45 @@ void HlslParseContext::decomposeStructBufferMethods(const TSourceLoc& loc, TInte
     TIntermTyped* argArray = indexStructBufferContent(loc, bufferObj);
     if (argArray == nullptr)
         return;  // It might not be a struct buffer method.
+
+    // These builtins resolve by name against a zero-parameter prototype, so normal
+    // overload resolution never checks the argument count. Validate it here before
+    // indexing the argument sequence, otherwise a call with too few arguments reads
+    // past the end of the aggregate (or dereferences a null aggregate for a bare
+    // buffer object with no arguments).
+    const int argCount = argAggregate ? (int)argAggregate->getSequence().size() : 1;
+    int minArgCount = 1; // the buffer object at index 0
+    switch (op) {
+    case EOpMethodLoad:
+    case EOpMethodLoad2:
+    case EOpMethodLoad3:
+    case EOpMethodLoad4:
+    case EOpMethodGetDimensions:
+    case EOpMethodAppend:
+    case EOpInterlockedAdd:
+    case EOpInterlockedAnd:
+    case EOpInterlockedExchange:
+    case EOpInterlockedMax:
+    case EOpInterlockedMin:
+    case EOpInterlockedOr:
+    case EOpInterlockedXor:
+    case EOpInterlockedCompareExchange:
+    case EOpInterlockedCompareStore:
+        minArgCount = 2;
+        break;
+    case EOpMethodStore:
+    case EOpMethodStore2:
+    case EOpMethodStore3:
+    case EOpMethodStore4:
+        minArgCount = 3;
+        break;
+    default:
+        break;
+    }
+    if (argCount < minArgCount) {
+        error(loc, "too few arguments to buffer method", "", "");
+        return;
+    }
 
     switch (op) {
     case EOpMethodLoad:
@@ -7034,8 +7086,9 @@ TSymbol* HlslParseContext::redeclareBuiltinVariable(const TSourceLoc& /*loc*/, c
 //
 TIntermTyped* HlslParseContext::indexStructBufferContent(const TSourceLoc& loc, TIntermTyped* buffer) const
 {
-    // Bail out if not a struct buffer
-    if (buffer == nullptr || ! isStructBufferType(buffer->getType()))
+    // Bail out if not a struct buffer.  An array of struct buffers is not itself a buffer:
+    // an element has to be selected before its content can be indexed.
+    if (buffer == nullptr || buffer->getType().isArray() || ! isStructBufferType(buffer->getType()))
         return nullptr;
 
     // Runtime sized array is always the last element.
@@ -7893,7 +7946,7 @@ void HlslParseContext::declareTypedef(const TSourceLoc& loc, const TString& iden
 {
     TVariable* typeSymbol = new TVariable(&identifier, parseType, true);
     if (! symbolTable.insert(*typeSymbol))
-        error(loc, "name already defined", "typedef", identifier.c_str());
+        error(loc, "name already defined", "typedef", "%s", identifier.c_str());
 }
 
 // Do everything necessary to handle a struct declaration, including
@@ -8085,7 +8138,7 @@ TIntermNode* HlslParseContext::declareVariable(const TSourceLoc& loc, const TStr
         if (symbol == nullptr)
             symbol = declareNonArray(loc, identifier, type, !flattenVar);
         else if (type != symbol->getType())
-            error(loc, "cannot change the type of", "redeclaration", symbol->getName().c_str());
+            error(loc, "cannot change the type of", "redeclaration", "%s", symbol->getName().c_str());
     }
 
     if (symbol == nullptr)
@@ -8389,7 +8442,7 @@ TIntermTyped* HlslParseContext::convertInitializerList(const TSourceLoc& loc, co
             lengthenList(loc, initList->getSequence(), type.getMatrixCols(), scalarInit);
 
             if (type.getMatrixCols() != (int)initList->getSequence().size()) {
-                error(loc, "wrong number of matrix columns:", "initializer list", type.getCompleteString().c_str());
+                error(loc, "wrong number of matrix columns:", "initializer list", "%s", type.getCompleteString().c_str());
                 return nullptr;
             }
             TType vectorType(type, 0); // dereferenced type
@@ -8407,7 +8460,7 @@ TIntermTyped* HlslParseContext::convertInitializerList(const TSourceLoc& loc, co
         // error check; we're at bottom, so work is finished below
         if (type.getVectorSize() != (int)initList->getSequence().size()) {
             error(loc, "wrong vector size (or rows in a matrix column):", "initializer list",
-                  type.getCompleteString().c_str());
+                  "%s", type.getCompleteString().c_str());
             return nullptr;
         }
     } else if (type.isScalar()) {
@@ -8415,11 +8468,11 @@ TIntermTyped* HlslParseContext::convertInitializerList(const TSourceLoc& loc, co
         lengthenList(loc, initList->getSequence(), 1, scalarInit);
 
         if ((int)initList->getSequence().size() != 1) {
-            error(loc, "scalar expected one element:", "initializer list", type.getCompleteString().c_str());
+            error(loc, "scalar expected one element:", "initializer list", "%s", type.getCompleteString().c_str());
             return nullptr;
         }
     } else {
-        error(loc, "unexpected initializer-list type:", "initializer list", type.getCompleteString().c_str());
+        error(loc, "unexpected initializer-list type:", "initializer list", "%s", type.getCompleteString().c_str());
         return nullptr;
     }
 
@@ -9339,7 +9392,7 @@ void HlslParseContext::updateStandaloneQualifierDefaults(const TSourceLoc& loc, 
             handleOutputGeometry(loc, publicType.shaderQualifiers.geometry);
         } else
             error(loc, "cannot apply to:", TQualifier::getGeometryString(publicType.shaderQualifiers.geometry),
-                  GetStorageQualifierString(publicType.qualifier.storage));
+                  "%s", GetStorageQualifierString(publicType.qualifier.storage));
     }
     if (publicType.shaderQualifiers.spacing != EvsNone)
         intermediate.setVertexSpacing(publicType.shaderQualifiers.spacing);
@@ -10311,10 +10364,19 @@ void HlslParseContext::finalizeAppendMethods()
 
     // Patch append sequences, now that we know the stream output symbol.
     for (auto append = gsAppends.begin(); append != gsAppends.end(); ++append) {
-        append->node->getSequence()[0] =
-            handleAssign(append->loc, EOpAssign,
-                         intermediate.addSymbol(*gsStreamOutput, append->loc),
-                         append->node->getSequence()[0]->getAsTyped());
+        TIntermTyped* data = append->node->getSequence()[0]->getAsTyped();
+
+        // A struct output is copied member-wise, which requires the argument to have the same type.
+        TIntermTyped* assign = nullptr;
+        if (! gsStreamOutput->getType().isStruct() || gsStreamOutput->getType() == data->getType())
+            assign = handleAssign(append->loc, EOpAssign, intermediate.addSymbol(*gsStreamOutput, append->loc), data);
+
+        if (assign == nullptr) {
+            error(append->loc, "argument type does not match stream output type", "Append", "");
+            continue;
+        }
+
+        append->node->getSequence()[0] = assign;
     }
 }
 
