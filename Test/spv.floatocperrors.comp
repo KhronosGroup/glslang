@@ -54,4 +54,5 @@ void badOperations(floatue8m0_t value)
 {
     value = (floatue8m0_t) inputValue;
     value = (floatue8m0_t) specValue;
+    fue8m0vec2 v = fue8m0vec2(value, inputValue);
 }

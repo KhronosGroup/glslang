@@ -5106,13 +5106,11 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
     case EOpConstructFloatMXINT8Vec2:
     case EOpConstructFloatMXINT8Vec3:
     case EOpConstructFloatMXINT8Vec4:
-        if (!constType || specConstType) {
-            for (int i = 0; i < function.getParamCount(); ++i) {
-                TIntermNode* arg = function.getParamCount() == 1 ? node : node->getAsAggregate()->getSequence()[i];
-                if (arg->getAsTyped()->getBasicType() != type.getBasicType()) {
-                    error(loc, "constructor argument must be a non-spec constant", constructorString.c_str(), "");
-                    return true;
-                }
+        for (int i = 0; i < function.getParamCount(); ++i) {
+            const TType& arg = *function[i].type;
+            if (arg.getBasicType() != type.getBasicType() && !arg.getQualifier().isFrontEndConstant()) {
+                error(loc, "constructor argument must be a non-spec constant", constructorString.c_str(), "");
+                return true;
             }
         }
         break;
