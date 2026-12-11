@@ -701,53 +701,6 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
         "f16vec4   fwidthCoarse(f16vec4);"
     );
 
-    TString derivativesAndControl64bits (
-        "float64_t dFdx(float64_t);"
-        "f64vec2   dFdx(f64vec2);"
-        "f64vec3   dFdx(f64vec3);"
-        "f64vec4   dFdx(f64vec4);"
-
-        "float64_t dFdy(float64_t);"
-        "f64vec2   dFdy(f64vec2);"
-        "f64vec3   dFdy(f64vec3);"
-        "f64vec4   dFdy(f64vec4);"
-
-        "float64_t dFdxFine(float64_t);"
-        "f64vec2   dFdxFine(f64vec2);"
-        "f64vec3   dFdxFine(f64vec3);"
-        "f64vec4   dFdxFine(f64vec4);"
-
-        "float64_t dFdyFine(float64_t);"
-        "f64vec2   dFdyFine(f64vec2);"
-        "f64vec3   dFdyFine(f64vec3);"
-        "f64vec4   dFdyFine(f64vec4);"
-
-        "float64_t dFdxCoarse(float64_t);"
-        "f64vec2   dFdxCoarse(f64vec2);"
-        "f64vec3   dFdxCoarse(f64vec3);"
-        "f64vec4   dFdxCoarse(f64vec4);"
-
-        "float64_t dFdyCoarse(float64_t);"
-        "f64vec2   dFdyCoarse(f64vec2);"
-        "f64vec3   dFdyCoarse(f64vec3);"
-        "f64vec4   dFdyCoarse(f64vec4);"
-
-        "float64_t fwidth(float64_t);"
-        "f64vec2   fwidth(f64vec2);"
-        "f64vec3   fwidth(f64vec3);"
-        "f64vec4   fwidth(f64vec4);"
-
-        "float64_t fwidthFine(float64_t);"
-        "f64vec2   fwidthFine(f64vec2);"
-        "f64vec3   fwidthFine(f64vec3);"
-        "f64vec4   fwidthFine(f64vec4);"
-
-        "float64_t fwidthCoarse(float64_t);"
-        "f64vec2   fwidthCoarse(f64vec2);"
-        "f64vec3   fwidthCoarse(f64vec3);"
-        "f64vec4   fwidthCoarse(f64vec4);"
-    );
-
     //============================================================================
     //
     // Prototypes for built-in functions seen by both vertex and fragment shaders.
@@ -4744,28 +4697,6 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "\n");
     }
 
-    if (profile != EEsProfile && version >= 450) {
-        stageBuiltins[EShLangFragment].append(derivativesAndControl64bits);
-        stageBuiltins[EShLangFragment].append(
-            "float64_t interpolateAtCentroid(float64_t);"
-            "f64vec2   interpolateAtCentroid(f64vec2);"
-            "f64vec3   interpolateAtCentroid(f64vec3);"
-            "f64vec4   interpolateAtCentroid(f64vec4);"
-
-            "float64_t interpolateAtSample(float64_t, int);"
-            "f64vec2   interpolateAtSample(f64vec2,   int);"
-            "f64vec3   interpolateAtSample(f64vec3,   int);"
-            "f64vec4   interpolateAtSample(f64vec4,   int);"
-
-            "float64_t interpolateAtOffset(float64_t, f64vec2);"
-            "f64vec2   interpolateAtOffset(f64vec2,   f64vec2);"
-            "f64vec3   interpolateAtOffset(f64vec3,   f64vec2);"
-            "f64vec4   interpolateAtOffset(f64vec4,   f64vec2);"
-
-            "\n");
-
-    }
-
     // GL_EXT_expect_assume
     if ((profile == EEsProfile && version >= 310) ||
          ((profile != EEsProfile && version >= 140))) {
@@ -6029,13 +5960,10 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
     }
     if (profile != EEsProfile && version >= 450) {
         stageBuiltins[EShLangCompute].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangCompute].append(derivativesAndControl64bits);
         stageBuiltins[EShLangCompute].append("\n");
         stageBuiltins[EShLangTask].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangTask].append(derivativesAndControl64bits);
         stageBuiltins[EShLangTask].append("\n");
         stageBuiltins[EShLangMesh].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangMesh].append(derivativesAndControl64bits);
         stageBuiltins[EShLangMesh].append("\n");
     }
 

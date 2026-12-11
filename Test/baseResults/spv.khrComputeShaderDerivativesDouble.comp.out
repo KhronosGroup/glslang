@@ -1,0 +1,8 @@
+spv.khrComputeShaderDerivativesDouble.comp
+ERROR: 0:15: 'dFdx' : no matching overloaded function found 
+ERROR: 0:15: 'dFdy' : no matching overloaded function found 
+ERROR: 0:15: 'fwidth' : no matching overloaded function found 
+ERROR: 3 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
