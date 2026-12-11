@@ -2557,6 +2557,16 @@ public:
         if (!isCoopMat() || !right.isCoopMat() || isCoopMatKHR() != right.isCoopMatKHR())
             return false;
 
+        // coopmatNV type parameters are only validated where a variable is declared, so a matrix
+        // can get here carrying no type parameters, or fewer than the four a shape is made of.
+        // Compare the two parameter lists before indexing them, instead of sizing the loop from
+        // the left operand and reading past the end of the right one.
+        if (typeParameters == nullptr || typeParameters->arraySizes == nullptr ||
+            right.typeParameters == nullptr || right.typeParameters->arraySizes == nullptr)
+            return false;
+        if (typeParameters->arraySizes->getNumDims() != right.typeParameters->arraySizes->getNumDims())
+            return false;
+
         // Skip bit width type parameter (first array size) for coopmatNV
         int firstArrayDimToCompare = isCoopMatNV() ? 1 : 0;
         int lastArrayDimToCompare = typeParameters->arraySizes->getNumDims() - (isCoopMatKHR() ? 1 : 0);

@@ -820,6 +820,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.bufferhandle10.frag",
         "spv.coopmat.comp",
         "spv.coopmat_Error.comp",
+        "spv.coopmatNV_shapeError.comp",
         "spv.coopmatKHR.comp",
         "spv.coopmat_armlayout.comp",
         "spv.coopmatKHR_arithmetic.comp",
