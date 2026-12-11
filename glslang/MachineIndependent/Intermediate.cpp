@@ -564,6 +564,11 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
     switch (node->getBasicType()) {
     case EbtVoid:
         return false;
+    case EbtFunction:
+        // function names can only be passed as arguments to the built-ins that take one
+        if (op == EOpFunctionCall)
+            break;
+        return false;
     case EbtAtomicUint:
     case EbtSampler:
     case EbtAccStruct:

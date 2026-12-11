@@ -1,0 +1,41 @@
+#version 450 core
+#extension GL_KHR_memory_scope_semantics : enable
+#extension GL_KHR_cooperative_matrix : enable
+#extension GL_EXT_shader_explicit_arithmetic_types : enable
+#extension GL_NV_cooperative_matrix2 : enable
+#extension GL_EXT_buffer_reference : enable
+
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+layout(buffer_reference, std430, buffer_reference_align = 2) buffer fp16Buf {
+    float16_t f;
+};
+
+layout(binding = 0) buffer BufType {
+    bool c;
+    float16_t x[];
+} Buf;
+
+float16_t relu(const in uint32_t row, const in uint32_t col, const in float16_t x) { return max(x, float16_t(0)); }
+float16_t ident(const in uint32_t row, const in uint32_t col, const in float16_t x) { return x; }
+float16_t sum(const in uint32_t row, const in uint32_t col, const in float16_t x, const in float16_t y) { return x + y; }
+float16_t decode(const in fp16Buf b, const in uint32_t blockCoords[2], const in uint32_t coordInBlock[2]) { return b.f; }
+
+void main()
+{
+    coopmat<float16_t, gl_ScopeWorkgroup, 64, 32, gl_MatrixUseAccumulator> Acc;
+    tensorLayoutNV<2> t = createTensorLayoutNV(2);
+
+    // A function name is not a value: these must be rejected rather than
+    // reaching SPIR-V generation.
+    Buf.c ? relu : ident;
+    relu = ident;
+    bool e = relu == ident;
+    bool ne = relu != ident;
+
+    // The function arguments of the coopmat2 built-ins must be function names.
+    coopMatPerElementNV(Acc, Acc, Buf.c ? relu : ident);
+    coopMatPerElementNV(Acc, Acc, (relu, ident));
+    coopMatReduceNV(Acc, Acc, gl_CooperativeMatrixReduceRowNV, (sum, sum));
+    coopMatLoadTensorNV(Acc, Buf.x, 0, t, (decode, decode));
+}
