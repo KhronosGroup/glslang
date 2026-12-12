@@ -814,6 +814,7 @@ const std::unordered_map<const char*, int, str_hash, str_eq> KeywordMap {
     {"tensorViewNV",TENSORVIEWNV},
 
     {"coopvecNV",COOPVECNV},
+    {"coopvecmatEXT",COOPVECMATEXT},
     {"vector",VECTOR},
     {"resourceheap",RESOURCEHEAP},
     {"samplerheap",SAMPLERHEAP},
@@ -2021,6 +2022,14 @@ int TScanContext::tokenizeIdentifier()
     case COOPVECNV:
         if (parseContext.symbolTable.atBuiltInLevel() ||
             parseContext.extensionTurnedOn(E_GL_NV_cooperative_vector)) {
+            afterType = true;
+            return keyword;
+        }
+        return identifierOrType();
+
+    case COOPVECMATEXT:
+        if (parseContext.symbolTable.atBuiltInLevel() ||
+            parseContext.extensionTurnedOn(E_GL_EXT_cooperative_vector)) {
             afterType = true;
             return keyword;
         }

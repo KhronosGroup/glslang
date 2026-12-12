@@ -37,6 +37,7 @@ layout(constant_id = 1) const int32_t Clamp_signed = gl_CooperativeMatrixClampMo
 void main()
 {
     coopmat<float16_t, gl_ScopeWorkgroup, 64, 32, gl_MatrixUseA> A;
+    uint sideEffectElement = 0;
 
     tensorLayoutNV<2> t = createTensorLayoutNV(2);
     tensorLayoutNV<3, 1> t2 = createTensorLayoutNV(3, 1);
@@ -53,8 +54,8 @@ void main()
     tensorViewNV<5, true> v2 = createTensorViewNV(5, true);
     tensorViewNV<2, true, 1, 0> v3 = createTensorViewNV(2, true, 1, 0);
 
-    coopMatLoadTensorNV(A, Buf.x, 0, t);
-    coopMatStoreTensorNV(A, Buf.x, 0, t);
+    coopMatLoadTensorNV(A, Buf.x, sideEffectElement++, t);
+    coopMatStoreTensorNV(A, Buf.x, sideEffectElement++, t);
 
     coopMatLoadTensorNV(A, Buf.x, 0, t, v);
     coopMatStoreTensorNV(A, Buf.x, 0, t, v);

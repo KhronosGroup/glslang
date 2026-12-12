@@ -80,6 +80,7 @@ enum TBasicType {
     EbtTensorLayoutNV,
     EbtTensorViewNV,
     EbtCoopvecNV,
+    EbtCoopvecmatEXT,
     EbtTensorARM,
     EbtLongVector,
     // SPIR-V type defined by spirv_type
