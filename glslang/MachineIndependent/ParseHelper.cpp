@@ -10201,8 +10201,14 @@ struct AccessChainTraverser : public TIntermTraverser {
 
     TString path = "";
     TStorageQualifier topLevelStorageQualifier = TStorageQualifier::EvqLast;
+    // False when the node is more than a symbol with struct members and constant indices,
+    // such as a sampler constructor, so path names no variable
+    bool isAccessChain = true;
 
     bool visitBinary(TVisit, TIntermBinary* binary) override {
+        if (binary->getOp() != EOpIndexDirectStruct && binary->getOp() != EOpIndexDirect)
+            isAccessChain = false;
+
         if (binary->getOp() == EOpIndexDirectStruct)
         {
             const TType* leftType = &binary->getLeft()->getType();
@@ -10235,6 +10241,21 @@ struct AccessChainTraverser : public TIntermTraverser {
         return true;
     }
 
+    bool visitUnary(TVisit, TIntermUnary*) override {
+        isAccessChain = false;
+        return true;
+    }
+
+    bool visitAggregate(TVisit, TIntermAggregate*) override {
+        isAccessChain = false;
+        return true;
+    }
+
+    bool visitSelection(TVisit, TIntermSelection*) override {
+        isAccessChain = false;
+        return true;
+    }
+
     void visitSymbol(TIntermSymbol* symbol) override {
         if (symbol->getType().isOpaque())
             topLevelStorageQualifier = symbol->getQualifier().storage;
@@ -10248,7 +10269,8 @@ TIntermNode* TParseContext::vkRelaxedRemapFunctionArgument(const TSourceLoc& loc
     AccessChainTraverser accessChainTraverser{};
     intermTyped->traverse(&accessChainTraverser);
 
-    if (accessChainTraverser.topLevelStorageQualifier == TStorageQualifier::EvqUniform)
+    if (accessChainTraverser.topLevelStorageQualifier == TStorageQualifier::EvqUniform ||
+        (intermTyped->getType().isOpaque() && !accessChainTraverser.isAccessChain))
     {
         TParameter param = { 0, new TType, {} };
         param.type->shallowCopy(intermTyped->getType());
