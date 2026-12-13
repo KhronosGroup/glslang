@@ -299,6 +299,7 @@ INSTANTIATE_TEST_SUITE_P(
         {{"vk.relaxed.changeSet.vert", "vk.relaxed.changeSet.frag" }, { {"0"}, {"1"} } },
         {{"vk.relaxed.syntaxerror.vert", "vk.relaxed.syntaxerror.frag"}, {}},
         {{"vk.relaxed.buffer_reference.frag"}, {}},
+        {{"vk.relaxed.opaque_args.frag"}, {}},
     }))
 );
 // clang-format on

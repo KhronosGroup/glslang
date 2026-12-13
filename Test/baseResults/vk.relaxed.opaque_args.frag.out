@@ -1,0 +1,411 @@
+vk.relaxed.opaque_args.frag
+Shader version: 460
+gl_FragCoord origin is upper left
+0:? Sequence
+0:18  Function Definition: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:18    Function Parameters: 
+0:18      't' ( in highp texture2D)
+0:18      's' ( in highp sampler)
+0:19    Sequence
+0:19      Branch: Return with expression
+0:19        texture ( global highp 4-component vector of float)
+0:19          Construct combined texture-sampler ( temp sampler2D)
+0:19            't' ( in highp texture2D)
+0:19            's' ( in highp sampler)
+0:19          Constant:
+0:19            0.000000
+0:19            0.000000
+0:22  Function Definition: fromParamArray(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:22    Function Parameters: 
+0:22      't' ( in 2-element array of highp texture2D)
+0:22      's' ( in highp sampler)
+0:22      'index' ( in highp int)
+0:23    Sequence
+0:23      Branch: Return with expression
+0:23        texture ( global highp 4-component vector of float)
+0:23          Construct combined texture-sampler ( temp sampler2D)
+0:23            indirect index ( temp highp texture2D)
+0:23              't' ( in 2-element array of highp texture2D)
+0:23              'index' ( in highp int)
+0:23            's' ( in highp sampler)
+0:23          Constant:
+0:23            0.000000
+0:23            0.000000
+0:26  Function Definition: fromIndexedParam(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:26    Function Parameters: 
+0:26      't' ( in 2-element array of highp texture2D)
+0:26      's' ( in highp sampler)
+0:26      'index' ( in highp int)
+0:27    Sequence
+0:27      Branch: Return with expression
+0:27        Function Call: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:27          indirect index ( temp highp texture2D)
+0:27            't' ( in 2-element array of highp texture2D)
+0:27            'index' ( in highp int)
+0:27          's' ( in highp sampler)
+0:30  Function Definition: fromParamStruct(struct-TexSampler-t21-p11;t21;p1; ( global highp 4-component vector of float)
+0:30    Function Parameters: 
+0:30      'p' ( in structure{ global highp int /*t*/,  global highp int /*s*/})
+0:30      'p.t' ( in highp texture2D)
+0:30      'p.s' ( in highp sampler)
+0:31    Sequence
+0:31      Branch: Return with expression
+0:31        texture ( global highp 4-component vector of float)
+0:31          Construct combined texture-sampler ( temp sampler2D)
+0:31            'p.t' ( in highp texture2D)
+0:31            'p.s' ( in highp sampler)
+0:31          Constant:
+0:31            0.000000
+0:31            0.000000
+0:34  Function Definition: fromParamAndUniform(t21; ( global highp 4-component vector of float)
+0:34    Function Parameters: 
+0:34      't' ( in highp texture2D)
+0:35    Sequence
+0:35      Branch: Return with expression
+0:35        texture ( global highp 4-component vector of float)
+0:35          Construct combined texture-sampler ( temp sampler2D)
+0:35            't' ( in highp texture2D)
+0:35            'smp' ( uniform highp sampler)
+0:35          Constant:
+0:35            0.000000
+0:35            0.000000
+0:38  Function Definition: main( ( global void)
+0:38    Function Parameters: 
+0:39    Sequence
+0:39      move second child to first child ( temp highp 4-component vector of float)
+0:39        'o' ( out highp 4-component vector of float)
+0:39        add ( temp highp 4-component vector of float)
+0:39          add ( temp highp 4-component vector of float)
+0:39            add ( temp highp 4-component vector of float)
+0:39              add ( temp highp 4-component vector of float)
+0:39                Function Call: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:39                  'tex' ( uniform highp texture2D)
+0:39                  'smp' ( uniform highp sampler)
+0:39                Function Call: fromParamArray(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:39                  'texs' ( uniform 2-element array of highp texture2D)
+0:39                  'smp' ( uniform highp sampler)
+0:39                  'i' ( flat in highp int)
+0:39              Function Call: fromIndexedParam(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:39                'texs' ( uniform 2-element array of highp texture2D)
+0:39                'smp' ( uniform highp sampler)
+0:39                'i' ( flat in highp int)
+0:39            Function Call: fromParamStruct(struct-TexSampler-t21-p11;t21;p1; ( global highp 4-component vector of float)
+0:39              ts: direct index for structure ( uniform structure{ global highp int /*t*/,  global highp int /*s*/})
+0:39                'anon@0' (layout( column_major std140) uniform block{ uniform structure{ global highp int /*t*/,  global highp int /*s*/} ts})
+0:39                Constant:
+0:39                  0 (const uint)
+0:39              'ts.t' ( uniform highp texture2D)
+0:39              'ts.s' ( uniform highp sampler)
+0:39          Function Call: fromParamAndUniform(t21; ( global highp 4-component vector of float)
+0:39            'tex' ( uniform highp texture2D)
+0:?   Linker Objects
+0:?     'o' ( out highp 4-component vector of float)
+0:?     'tex' ( uniform highp texture2D)
+0:?     'texs' ( uniform 2-element array of highp texture2D)
+0:?     'smp' ( uniform highp sampler)
+0:?     'ts.t' ( uniform highp texture2D)
+0:?     'ts.s' ( uniform highp sampler)
+0:?     'anon@0' (layout( column_major std140) uniform block{ uniform structure{ global highp int /*t*/,  global highp int /*s*/} ts})
+0:?     'i' ( flat in highp int)
+
+
+Linked fragment stage:
+
+
+Shader version: 460
+gl_FragCoord origin is upper left
+0:? Sequence
+0:18  Function Definition: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:18    Function Parameters: 
+0:18      't' ( in highp texture2D)
+0:18      's' ( in highp sampler)
+0:19    Sequence
+0:19      Branch: Return with expression
+0:19        texture ( global highp 4-component vector of float)
+0:19          Construct combined texture-sampler ( temp sampler2D)
+0:19            't' ( in highp texture2D)
+0:19            's' ( in highp sampler)
+0:19          Constant:
+0:19            0.000000
+0:19            0.000000
+0:22  Function Definition: fromParamArray(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:22    Function Parameters: 
+0:22      't' ( in 2-element array of highp texture2D)
+0:22      's' ( in highp sampler)
+0:22      'index' ( in highp int)
+0:23    Sequence
+0:23      Branch: Return with expression
+0:23        texture ( global highp 4-component vector of float)
+0:23          Construct combined texture-sampler ( temp sampler2D)
+0:23            indirect index ( temp highp texture2D)
+0:23              't' ( in 2-element array of highp texture2D)
+0:23              'index' ( in highp int)
+0:23            's' ( in highp sampler)
+0:23          Constant:
+0:23            0.000000
+0:23            0.000000
+0:26  Function Definition: fromIndexedParam(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:26    Function Parameters: 
+0:26      't' ( in 2-element array of highp texture2D)
+0:26      's' ( in highp sampler)
+0:26      'index' ( in highp int)
+0:27    Sequence
+0:27      Branch: Return with expression
+0:27        Function Call: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:27          indirect index ( temp highp texture2D)
+0:27            't' ( in 2-element array of highp texture2D)
+0:27            'index' ( in highp int)
+0:27          's' ( in highp sampler)
+0:30  Function Definition: fromParamStruct(struct-TexSampler-t21-p11;t21;p1; ( global highp 4-component vector of float)
+0:30    Function Parameters: 
+0:30      'p' ( in structure{ global highp int /*t*/,  global highp int /*s*/})
+0:30      'p.t' ( in highp texture2D)
+0:30      'p.s' ( in highp sampler)
+0:31    Sequence
+0:31      Branch: Return with expression
+0:31        texture ( global highp 4-component vector of float)
+0:31          Construct combined texture-sampler ( temp sampler2D)
+0:31            'p.t' ( in highp texture2D)
+0:31            'p.s' ( in highp sampler)
+0:31          Constant:
+0:31            0.000000
+0:31            0.000000
+0:34  Function Definition: fromParamAndUniform(t21; ( global highp 4-component vector of float)
+0:34    Function Parameters: 
+0:34      't' ( in highp texture2D)
+0:35    Sequence
+0:35      Branch: Return with expression
+0:35        texture ( global highp 4-component vector of float)
+0:35          Construct combined texture-sampler ( temp sampler2D)
+0:35            't' ( in highp texture2D)
+0:35            'smp' ( uniform highp sampler)
+0:35          Constant:
+0:35            0.000000
+0:35            0.000000
+0:38  Function Definition: main( ( global void)
+0:38    Function Parameters: 
+0:39    Sequence
+0:39      move second child to first child ( temp highp 4-component vector of float)
+0:39        'o' ( out highp 4-component vector of float)
+0:39        add ( temp highp 4-component vector of float)
+0:39          add ( temp highp 4-component vector of float)
+0:39            add ( temp highp 4-component vector of float)
+0:39              add ( temp highp 4-component vector of float)
+0:39                Function Call: fromParams(t21;p1; ( global highp 4-component vector of float)
+0:39                  'tex' ( uniform highp texture2D)
+0:39                  'smp' ( uniform highp sampler)
+0:39                Function Call: fromParamArray(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:39                  'texs' ( uniform 2-element array of highp texture2D)
+0:39                  'smp' ( uniform highp sampler)
+0:39                  'i' ( flat in highp int)
+0:39              Function Call: fromIndexedParam(t21[2];p1;i1; ( global highp 4-component vector of float)
+0:39                'texs' ( uniform 2-element array of highp texture2D)
+0:39                'smp' ( uniform highp sampler)
+0:39                'i' ( flat in highp int)
+0:39            Function Call: fromParamStruct(struct-TexSampler-t21-p11;t21;p1; ( global highp 4-component vector of float)
+0:39              ts: direct index for structure ( uniform structure{ global highp int /*t*/,  global highp int /*s*/})
+0:39                'anon@0' (layout( column_major std140) uniform block{ uniform structure{ global highp int /*t*/,  global highp int /*s*/} ts})
+0:39                Constant:
+0:39                  0 (const uint)
+0:39              'ts.t' ( uniform highp texture2D)
+0:39              'ts.s' ( uniform highp sampler)
+0:39          Function Call: fromParamAndUniform(t21; ( global highp 4-component vector of float)
+0:39            'tex' ( uniform highp texture2D)
+0:?   Linker Objects
+0:?     'o' ( out highp 4-component vector of float)
+0:?     'tex' ( uniform highp texture2D)
+0:?     'texs' ( uniform 2-element array of highp texture2D)
+0:?     'smp' ( uniform highp sampler)
+0:?     'ts.t' ( uniform highp texture2D)
+0:?     'ts.s' ( uniform highp sampler)
+0:?     'anon@0' (layout( column_major std140) uniform block{ uniform structure{ global highp int /*t*/,  global highp int /*s*/} ts})
+0:?     'i' ( flat in highp int)
+
+// Module Version 10000
+// Generated by (magic number): 8000b
+// Id's are bound by 117
+
+                              Capability Shader
+               1:             ExtInstImport  "GLSL.std.450"
+                              MemoryModel Logical GLSL450
+                              EntryPoint Fragment 4  "main" 83 88
+                              ExecutionMode 4 OriginUpperLeft
+                              Source GLSL 460
+                              Name 4  "main"
+                              Name 15  "fromParams(t21;p1;"
+                              Name 13  "t"
+                              Name 14  "s"
+                              Name 27  "fromParamArray(t21[2];p1;i1;"
+                              Name 24  "t"
+                              Name 25  "s"
+                              Name 26  "index"
+                              Name 32  "fromIndexedParam(t21[2];p1;i1;"
+                              Name 29  "t"
+                              Name 30  "s"
+                              Name 31  "index"
+                              Name 34  "TexSampler"
+                              MemberName 34(TexSampler) 0  "/*t*/"
+                              MemberName 34(TexSampler) 1  "/*s*/"
+                              Name 40  "fromParamStruct(struct-TexSampler-t21-p11;t21;p1;"
+                              Name 37  "p"
+                              Name 38  "p.t"
+                              Name 39  "p.s"
+                              Name 44  "fromParamAndUniform(t21;"
+                              Name 43  "t"
+                              Name 76  "smp"
+                              Name 83  "o"
+                              Name 84  "tex"
+                              Name 86  "texs"
+                              Name 88  "i"
+                              Name 89  "param"
+                              Name 93  "param"
+                              Name 97  "TexSampler"
+                              MemberName 97(TexSampler) 0  "/*t*/"
+                              MemberName 97(TexSampler) 1  "/*s*/"
+                              Name 98  "gl_DefaultUniformBlock"
+                              MemberName 98(gl_DefaultUniformBlock) 0  "ts"
+                              Name 100  ""
+                              Name 102  "ts.t"
+                              Name 103  "ts.s"
+                              Name 104  "param"
+                              Decorate 76(smp) Binding 2
+                              Decorate 76(smp) DescriptorSet 0
+                              Decorate 83(o) Location 0
+                              Decorate 84(tex) Binding 0
+                              Decorate 84(tex) DescriptorSet 0
+                              Decorate 86(texs) Binding 1
+                              Decorate 86(texs) DescriptorSet 0
+                              Decorate 88(i) Flat
+                              Decorate 88(i) Location 0
+                              MemberDecorate 97(TexSampler) 0 Offset 0
+                              MemberDecorate 97(TexSampler) 1 Offset 4
+                              Decorate 98(gl_DefaultUniformBlock) Block
+                              MemberDecorate 98(gl_DefaultUniformBlock) 0 Offset 0
+                              Decorate 100 Binding 5
+                              Decorate 100 DescriptorSet 0
+                              Decorate 102(ts.t) Binding 3
+                              Decorate 102(ts.t) DescriptorSet 0
+                              Decorate 103(ts.s) Binding 4
+                              Decorate 103(ts.s) DescriptorSet 0
+               2:             TypeVoid
+               3:             TypeFunction 2
+               6:             TypeFloat 32
+               7:             TypeImage 6(float) 2D sampled format:Unknown
+               8:             TypePointer UniformConstant 7
+               9:             TypeSampler
+              10:             TypePointer UniformConstant 9
+              11:             TypeVector 6(float) 4
+              12:             TypeFunction 11(fvec4) 8(ptr) 10(ptr)
+              17:             TypeInt 32 0
+              18:     17(int) Constant 2
+              19:             TypeArray 7 18
+              20:             TypePointer UniformConstant 19
+              21:             TypeInt 32 1
+              22:             TypePointer Function 21(int)
+              23:             TypeFunction 11(fvec4) 20(ptr) 10(ptr) 22(ptr)
+  34(TexSampler):             TypeStruct 21(int) 21(int)
+              35:             TypePointer Function 34(TexSampler)
+              36:             TypeFunction 11(fvec4) 35(ptr) 8(ptr) 10(ptr)
+              42:             TypeFunction 11(fvec4) 8(ptr)
+              48:             TypeSampledImage 7
+              50:             TypeVector 6(float) 2
+              51:    6(float) Constant 0
+              52:   50(fvec2) ConstantComposite 51 51
+         76(smp):     10(ptr) Variable UniformConstant
+              82:             TypePointer Output 11(fvec4)
+           83(o):     82(ptr) Variable Output
+         84(tex):      8(ptr) Variable UniformConstant
+        86(texs):     20(ptr) Variable UniformConstant
+              87:             TypePointer Input 21(int)
+           88(i):     87(ptr) Variable Input
+  97(TexSampler):             TypeStruct 21(int) 21(int)
+98(gl_DefaultUniformBlock):             TypeStruct 97(TexSampler)
+              99:             TypePointer Uniform 98(gl_DefaultUniformBlock)
+             100:     99(ptr) Variable Uniform
+             101:     21(int) Constant 0
+       102(ts.t):      8(ptr) Variable UniformConstant
+       103(ts.s):     10(ptr) Variable UniformConstant
+             105:             TypePointer Uniform 97(TexSampler)
+             111:     21(int) Constant 1
+         4(main):           2 Function None 3
+               5:             Label
+       89(param):     22(ptr) Variable Function
+       93(param):     22(ptr) Variable Function
+      104(param):     35(ptr) Variable Function
+              85:   11(fvec4) FunctionCall 15(fromParams(t21;p1;) 84(tex) 76(smp)
+              90:     21(int) Load 88(i)
+                              Store 89(param) 90
+              91:   11(fvec4) FunctionCall 27(fromParamArray(t21[2];p1;i1;) 86(texs) 76(smp) 89(param)
+              92:   11(fvec4) FAdd 85 91
+              94:     21(int) Load 88(i)
+                              Store 93(param) 94
+              95:   11(fvec4) FunctionCall 32(fromIndexedParam(t21[2];p1;i1;) 86(texs) 76(smp) 93(param)
+              96:   11(fvec4) FAdd 92 95
+             106:    105(ptr) AccessChain 100 101
+             107:97(TexSampler) Load 106
+             108:     21(int) CompositeExtract 107 0
+             109:     22(ptr) AccessChain 104(param) 101
+                              Store 109 108
+             110:     21(int) CompositeExtract 107 1
+             112:     22(ptr) AccessChain 104(param) 111
+                              Store 112 110
+             113:   11(fvec4) FunctionCall 40(fromParamStruct(struct-TexSampler-t21-p11;t21;p1;) 104(param) 102(ts.t) 103(ts.s)
+             114:   11(fvec4) FAdd 96 113
+             115:   11(fvec4) FunctionCall 44(fromParamAndUniform(t21;) 84(tex)
+             116:   11(fvec4) FAdd 114 115
+                              Store 83(o) 116
+                              Return
+                              FunctionEnd
+15(fromParams(t21;p1;):   11(fvec4) Function None 12
+           13(t):      8(ptr) FunctionParameter
+           14(s):     10(ptr) FunctionParameter
+              16:             Label
+              46:           7 Load 13(t)
+              47:           9 Load 14(s)
+              49:          48 SampledImage 46 47
+              53:   11(fvec4) ImageSampleImplicitLod 49 52
+                              ReturnValue 53
+                              FunctionEnd
+27(fromParamArray(t21[2];p1;i1;):   11(fvec4) Function None 23
+           24(t):     20(ptr) FunctionParameter
+           25(s):     10(ptr) FunctionParameter
+       26(index):     22(ptr) FunctionParameter
+              28:             Label
+              56:     21(int) Load 26(index)
+              57:      8(ptr) AccessChain 24(t) 56
+              58:           7 Load 57
+              59:           9 Load 25(s)
+              60:          48 SampledImage 58 59
+              61:   11(fvec4) ImageSampleImplicitLod 60 52
+                              ReturnValue 61
+                              FunctionEnd
+32(fromIndexedParam(t21[2];p1;i1;):   11(fvec4) Function None 23
+           29(t):     20(ptr) FunctionParameter
+           30(s):     10(ptr) FunctionParameter
+       31(index):     22(ptr) FunctionParameter
+              33:             Label
+              64:     21(int) Load 31(index)
+              65:      8(ptr) AccessChain 29(t) 64
+              66:   11(fvec4) FunctionCall 15(fromParams(t21;p1;) 65 30(s)
+                              ReturnValue 66
+                              FunctionEnd
+40(fromParamStruct(struct-TexSampler-t21-p11;t21;p1;):   11(fvec4) Function None 36
+           37(p):     35(ptr) FunctionParameter
+         38(p.t):      8(ptr) FunctionParameter
+         39(p.s):     10(ptr) FunctionParameter
+              41:             Label
+              69:           7 Load 38(p.t)
+              70:           9 Load 39(p.s)
+              71:          48 SampledImage 69 70
+              72:   11(fvec4) ImageSampleImplicitLod 71 52
+                              ReturnValue 72
+                              FunctionEnd
+44(fromParamAndUniform(t21;):   11(fvec4) Function None 42
+           43(t):      8(ptr) FunctionParameter
+              45:             Label
+              75:           7 Load 43(t)
+              77:           9 Load 76(smp)
+              78:          48 SampledImage 75 77
+              79:   11(fvec4) ImageSampleImplicitLod 78 52
+                              ReturnValue 79
+                              FunctionEnd
