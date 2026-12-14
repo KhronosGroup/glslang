@@ -64,6 +64,10 @@
 #include <thread>
 #include <type_traits>
 
+#if !defined(_WIN32)
+#include <pthread.h>
+#endif
+
 #include "../glslang/OSDependent/osinclude.h"
 
 // Build-time generated includes
@@ -1271,6 +1275,69 @@ void CompileShaders(glslang::TWorklist& worklist)
     }
 }
 
+#if !defined(_WIN32)
+//
+// pthread entry point for CompileShaders().
+//
+extern "C" {
+static void* CompileShadersThread(void* worklist)
+{
+    CompileShaders(*static_cast<glslang::TWorklist*>(worklist));
+    return nullptr;
+}
+}
+#endif
+
+//
+// A thread running CompileShaders() for -t.
+//
+// Compiling some shaders recurses deeply (e.g. nested macro expansion in the
+// preprocessor), and the default stack size for new threads varies a lot
+// between platforms: musl gives threads only 128 KiB, which isn't enough.
+// So, where we can, give worker threads at least macOS's default of 512 KiB,
+// which CI shows to be enough for the tests.
+//
+class CompileThread {
+public:
+    bool start(glslang::TWorklist& worklist)
+    {
+#if !defined(_WIN32)
+        pthread_attr_t attr;
+        if (pthread_attr_init(&attr) != 0)
+            return false;
+        // Raise the default stack size if it's smaller than MinStackSize,
+        // but never lower it.
+        size_t stackSize;
+        bool ok = pthread_attr_getstacksize(&attr, &stackSize) == 0 &&
+                  (stackSize >= MinStackSize || pthread_attr_setstacksize(&attr, MinStackSize) == 0) &&
+                  pthread_create(&thread, &attr, CompileShadersThread, &worklist) == 0;
+        pthread_attr_destroy(&attr);
+        return ok;
+#else
+        thread = std::thread(CompileShaders, std::ref(worklist));
+        return thread.get_id() != std::thread::id();
+#endif
+    }
+
+    void join()
+    {
+#if !defined(_WIN32)
+        pthread_join(thread, nullptr);
+#else
+        thread.join();
+#endif
+    }
+
+private:
+#if !defined(_WIN32)
+    static constexpr size_t MinStackSize = 512 * 1024;
+
+    pthread_t thread;
+#else
+    std::thread thread;
+#endif
+};
+
 // Outputs the given string, but only if it is non-null and non-empty.
 // This prevents erroneous newlines from appearing.
 void PutsIfNonEmpty(const char* str)
@@ -1812,16 +1879,15 @@ int singleMain()
         bool printShaderNames = workList.size() > 1;
 
         if (Options & EOptionMultiThreaded) {
-            std::array<std::thread, 16> threads;
+            std::array<CompileThread, 16> threads;
             for (unsigned int t = 0; t < threads.size(); ++t) {
-                threads[t] = std::thread(CompileShaders, std::ref(workList));
-                if (threads[t].get_id() == std::thread::id()) {
+                if (!threads[t].start(workList)) {
                     fprintf(stderr, "Failed to create thread\n");
                     return EFailThreadCreate;
                 }
             }
 
-            std::for_each(threads.begin(), threads.end(), [](std::thread& t) { t.join(); });
+            std::for_each(threads.begin(), threads.end(), [](CompileThread& t) { t.join(); });
         } else
             CompileShaders(workList);
 
