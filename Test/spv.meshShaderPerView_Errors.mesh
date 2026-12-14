@@ -26,6 +26,11 @@ perviewNV layout(location=10) out vec4 missingInnermostDimSize2[][][];
 perviewNV layout(location=11) out vec4 incorrectViewDimSize2[][MAX_VIEWS-1];
 perviewNV layout(location=12) out vec4 missingViewDim2[];
 
+// per-view built-in block member redeclared without a view dimension
+out gl_MeshPerVertexNV {
+    perviewNV vec4 gl_PositionPerViewNV;
+} gl_MeshVerticesNV[];
+
 void main()
 {
 }

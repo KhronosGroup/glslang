@@ -6855,7 +6855,9 @@ void TParseContext::redeclareBuiltinBlock(const TSourceLoc& loc, TTypeList& newT
                 error(memberLoc, "missing perviewNV qualifier to redeclared block member", member->type->getFieldName().c_str(), "");
             else if (! oldType.getQualifier().isPerView() && newType.getQualifier().isPerView())
                 error(memberLoc, "cannot add perviewNV qualifier to redeclared block member", member->type->getFieldName().c_str(), "");
-            else if (newType.getQualifier().isPerView()) {
+            // The view dimension checks below read both members' array sizes, so they need
+            // both to be arrays; a mismatch there is already reported above.
+            else if (newType.getQualifier().isPerView() && oldType.isArray() && newType.isArray()) {
                 if (oldType.getArraySizes()->getNumDims() != newType.getArraySizes()->getNumDims())
                     error(memberLoc, "cannot change arrayness of redeclared block member", member->type->getFieldName().c_str(), "");
                 else if (! newType.isUnsizedArray() && newType.getOuterArraySize() != resources.maxMeshViewCountNV)
