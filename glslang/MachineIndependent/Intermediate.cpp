@@ -2840,10 +2840,15 @@ void TIntermBranch::updatePrecision(TPrecisionQualifier parentPrecision)
     }
 }
 
+// Locates the last assignment to gl_Position in the shader, in AST traversal
+// (source) order. Only that final write gets the Y inversion: earlier writes
+// must keep their un-inverted value, because gl_Position can be read again
+// before the final write (e.g. gl_Position = gl_Position * 2.0), and
+// inverting an intermediate write would corrupt the value such reads see.
 struct TInvertYTraverser : public TIntermTraverser {
-    TInvertYTraverser(TIntermediate& inter)
+    TInvertYTraverser()
         : TIntermTraverser(true, false, false),
-          intermediate(inter) {}
+          lastSequence(nullptr), lastIndex(0) {}
 
     bool visitAggregate(TVisit visit, TIntermAggregate* node) override
     {
@@ -2857,68 +2862,77 @@ struct TInvertYTraverser : public TIntermTraverser {
             if (!assign || assign->getOp() != EOpAssign)
                 continue;
 
-            const bool isPositionBuiltIn =
-                (assign->getLeft()->getType().getQualifier().builtIn == EbvPosition);
-            if (!isPositionBuiltIn)
+            // Only whole-position writes to gl_Position. With the
+            // gl_PerVertex block, "gl_Position" on the left side is a
+            // member-access node whose type carries the EbvPosition
+            // built-in qualifier; component or swizzle writes such as
+            // "gl_Position.y = ..." are index nodes whose dereferenced
+            // type keeps that qualifier too, so restrict to a full vec4.
+            const TType& lhsType = assign->getLeft()->getType();
+            if (lhsType.getQualifier().builtIn != EbvPosition)
+                continue;
+            if (lhsType.getBasicType() != EbtFloat || !lhsType.isVector() ||
+                lhsType.getVectorSize() != 4)
                 continue;
 
-            // Skip step 3 of a prior transformation: rhs is our
-            // anonymous temp (id==0, EvqTemporary)
-            TIntermSymbol* rhsSym = assign->getRight()->getAsSymbolNode();
-            if (rhsSym && rhsSym->getId() == 0 && rhsSym->getName().empty())
-                continue;
-
-            const TSourceLoc& loc = assign->getLoc();
-            TIntermTyped* lhs = assign->getLeft();
-            TIntermTyped* rhs = assign->getRight();
-
-            TType tempType(EbtVoid);
-            tempType.shallowCopy(rhs->getType());
-            tempType.getQualifier().storage = EvqTemporary;
-            tempType.getQualifier().builtIn  = EbvNone;
-
-            TIntermAggregate* replacement = nullptr;
-
-            TIntermTyped* tempSym = intermediate.addSymbol(tempType, loc);
-            TIntermTyped* tmpRHS =
-                intermediate.addAssign(EOpAssign, tempSym, rhs, loc);
-            replacement =
-                intermediate.growAggregate(replacement, tmpRHS, loc);
-
-            TIntermTyped* tempSymL = intermediate.addSymbol(tempType, loc);
-            TIntermTyped* tempSymR = intermediate.addSymbol(tempType, loc);
-            TIntermTyped* index    = intermediate.addConstantUnion(1, loc);
-            TIntermTyped* lhsY     =
-                intermediate.addIndex(EOpIndexDirect, tempSymL, index, loc);
-            TIntermTyped* rhsY     =
-                intermediate.addIndex(EOpIndexDirect, tempSymR, index, loc);
-            const TType compType(rhs->getType(), 0);
-            lhsY->setType(compType);
-            rhsY->setType(compType);
-            TIntermTyped* yNeg =
-                intermediate.addUnaryMath(EOpNegative, rhsY, loc);
-            TIntermTyped* tmpYNeg =
-                intermediate.addAssign(EOpAssign, lhsY, yNeg, loc);
-            replacement =
-                intermediate.growAggregate(replacement, tmpYNeg);
-
-            TIntermTyped* tempSymFinal = intermediate.addSymbol(tempType, loc);
-            TIntermTyped* tmpLHS = intermediate.addAssign(EOpAssign, lhs, tempSymFinal, loc);
-            replacement = intermediate.growAggregate(replacement, tmpLHS);
-
-            replacement->setOperator(EOpSequence);
-            seq[i] = replacement;
+            lastSequence = &seq;
+            lastIndex = i;
         }
         return true;
     }
 
-    TIntermediate& intermediate;
+    TIntermSequence* lastSequence;
+    size_t lastIndex;
 };
 
+// Rewrites the last assignment to gl_Position in the shader as:
+//     temp = rhs; temp.y = -temp.y; gl_Position = temp;
+// so that only the final position handed to the pipeline has Y inverted.
 void TIntermediate::invertPositions(TIntermNode* root)
 {
-    TInvertYTraverser traverser(*this);
+    TInvertYTraverser traverser;
     root->traverse(&traverser);
+
+    if (traverser.lastSequence == nullptr)
+        return;
+
+    TIntermBinary* assign =
+        (*traverser.lastSequence)[traverser.lastIndex]->getAsBinaryNode();
+    assert(assign != nullptr);
+
+    const TSourceLoc& loc = assign->getLoc();
+    TIntermTyped* lhs = assign->getLeft();
+    TIntermTyped* rhs = assign->getRight();
+
+    TType tempType(EbtVoid);
+    tempType.shallowCopy(rhs->getType());
+    tempType.getQualifier().storage = EvqTemporary;
+    tempType.getQualifier().builtIn  = EbvNone;
+
+    TIntermAggregate* replacement = nullptr;
+
+    TIntermTyped* tempSym = addSymbol(tempType, loc);
+    TIntermTyped* tmpRHS = addAssign(EOpAssign, tempSym, rhs, loc);
+    replacement = growAggregate(replacement, tmpRHS, loc);
+
+    TIntermTyped* tempSymL = addSymbol(tempType, loc);
+    TIntermTyped* tempSymR = addSymbol(tempType, loc);
+    TIntermTyped* index    = addConstantUnion(1, loc);
+    TIntermTyped* lhsY     = addIndex(EOpIndexDirect, tempSymL, index, loc);
+    TIntermTyped* rhsY     = addIndex(EOpIndexDirect, tempSymR, index, loc);
+    const TType compType(rhs->getType(), 0);
+    lhsY->setType(compType);
+    rhsY->setType(compType);
+    TIntermTyped* yNeg = addUnaryMath(EOpNegative, rhsY, loc);
+    TIntermTyped* tmpYNeg = addAssign(EOpAssign, lhsY, yNeg, loc);
+    replacement = growAggregate(replacement, tmpYNeg, loc);
+
+    TIntermTyped* tempSymFinal = addSymbol(tempType, loc);
+    TIntermTyped* tmpLHS = addAssign(EOpAssign, lhs, tempSymFinal, loc);
+    replacement = growAggregate(replacement, tmpLHS, loc);
+
+    replacement->setOperator(EOpSequence);
+    (*traverser.lastSequence)[traverser.lastIndex] = replacement;
 }
 
 //

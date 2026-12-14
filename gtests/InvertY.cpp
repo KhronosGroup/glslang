@@ -89,6 +89,18 @@ protected:
 
     // Helper function to check if the given SPIR-V string contains a FNegate instruction.
     bool containsFNegate(const std::string& spirvText) { return containsPattern(spirvText, "FNegate"); }
+
+    // Helper function to count occurrences of a pattern in the SPIR-V text.
+    int countPattern(const std::string& spirvText, const std::string& pattern)
+    {
+        int count = 0;
+        std::string::size_type pos = 0;
+        while ((pos = spirvText.find(pattern, pos)) != std::string::npos) {
+            ++count;
+            pos += pattern.size();
+        }
+        return count;
+    }
 };
 
 // A minimal vertex shader that writes gl_Position.
@@ -100,8 +112,8 @@ void main() {
 }
 )glsl";
 
-// A vertex shader that writes gl_Position multiple times to exercise all
-// assignment sites (braces ensure each branch is a sequence node).
+// A vertex shader that writes gl_Position in both branches of an if/else
+// (braces ensure each branch is a sequence node).
 static const char* kMultiAssignVert = R"glsl(
 #version 450
 layout(location = 0) in vec3 pos;
@@ -112,6 +124,41 @@ void main() {
     } else {
         gl_Position = vec4(-pos, -w);
     }
+}
+)glsl";
+
+// A vertex shader that assigns gl_Position twice in a row. Only the last
+// assignment may be inverted, so exactly one OpFNegate must appear.
+static const char* kSequentialAssignVert = R"glsl(
+#version 450
+layout(location = 0) in vec3 pos;
+layout(location = 1) in float w;
+void main() {
+    gl_Position = vec4(pos, 1.0);
+    gl_Position = vec4(pos * 2.0, w);
+}
+)glsl";
+
+// A vertex shader whose final gl_Position assignment reads gl_Position.
+// Inverting only the last write yields a single inversion of the final value.
+static const char* kReadModifyWriteVert = R"glsl(
+#version 450
+layout(location = 0) in vec3 pos;
+void main() {
+    gl_Position = vec4(pos, 1.0);
+    gl_Position = gl_Position * 2.0;
+}
+)glsl";
+
+// A vertex shader with a component write to gl_Position after the full
+// assignment. The component write is not a whole-position assignment and
+// must not be rewritten; the full assignment is the last one inverted.
+static const char* kComponentWriteVert = R"glsl(
+#version 450
+layout(location = 0) in vec3 pos;
+void main() {
+    gl_Position = vec4(pos, 1.0);
+    gl_Position.y = 0.5;
 }
 )glsl";
 
@@ -155,12 +202,42 @@ TEST_F(InvertYTest, VertexWithoutInvertYNoFNegate)
         << r.spirvText;
 }
 
-TEST_F(InvertYTest, VertexMultipleAssignmentsAllInverted)
+TEST_F(InvertYTest, VertexBranchAssignmentsContainFNegate)
 {
     auto r = compileGlsl(kMultiAssignVert, EShLangVertex, true);
     ASSERT_TRUE(r.success) << r.infoLog;
     EXPECT_TRUE(containsFNegate(r.spirvText))
         << "Expected OpFNegate in SPIR-V for shader with multiple gl_Position assignments.\n"
+        << r.spirvText;
+}
+
+TEST_F(InvertYTest, VertexOnlyLastAssignmentInverted)
+{
+    auto r = compileGlsl(kSequentialAssignVert, EShLangVertex, true);
+    ASSERT_TRUE(r.success) << r.infoLog;
+    EXPECT_EQ(countPattern(r.spirvText, "FNegate"), 1)
+        << "Expected exactly one OpFNegate: only the last gl_Position assignment "
+           "in the shader should be inverted.\n"
+        << r.spirvText;
+}
+
+TEST_F(InvertYTest, VertexReadModifyWriteSingleInversion)
+{
+    auto r = compileGlsl(kReadModifyWriteVert, EShLangVertex, true);
+    ASSERT_TRUE(r.success) << r.infoLog;
+    EXPECT_EQ(countPattern(r.spirvText, "FNegate"), 1)
+        << "Expected exactly one OpFNegate: the last assignment reads gl_Position, "
+           "so inverting it alone must produce a single inversion.\n"
+        << r.spirvText;
+}
+
+TEST_F(InvertYTest, VertexComponentWriteNotRewritten)
+{
+    auto r = compileGlsl(kComponentWriteVert, EShLangVertex, true);
+    ASSERT_TRUE(r.success) << r.infoLog;
+    EXPECT_EQ(countPattern(r.spirvText, "FNegate"), 1)
+        << "Expected exactly one OpFNegate: gl_Position.y = ... is a component write, "
+           "not a whole-position assignment, and must not be inverted itself.\n"
         << r.spirvText;
 }
 
