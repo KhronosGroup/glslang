@@ -3295,6 +3295,39 @@ void TParseContext::builtInOpCheck(const TSourceLoc& loc, const TFunction& fnCan
     }
 
     switch (callNode.getOp()) {
+    case EOpSubpassLoad:
+    case EOpSubpassDepthLoad:
+    case EOpSubpassStencilLoad:
+    {
+        const bool indexed = callNode.getOp() == EOpSubpassLoad &&
+            fnCandidate.getParamCount() == (arg0->getType().getSampler().isMultiSample() ? 3 : 2);
+        const bool heapLoad = indexed || callNode.getOp() != EOpSubpassLoad;
+        if (heapLoad) {
+            requireExtensions(loc, 1, &E_GL_EXT_heap_subpass_inputs, fnCandidate.getName().c_str());
+            requireExtensions(loc, 1, &E_GL_EXT_descriptor_heap, fnCandidate.getName().c_str());
+            requireVulkan(loc, fnCandidate.getName().c_str());
+        }
+        if (indexed)
+            callNode.setOp(EOpSubpassLoadIndex);
+
+        // StencilInputAttachmentKHR requires an integer sampled type.
+        if (callNode.getOp() == EOpSubpassStencilLoad &&
+            arg0->getType().getSampler().type != EbtInt && arg0->getType().getSampler().type != EbtUint)
+            error(loc, "requires an integer subpass input", fnCandidate.getName().c_str(), "");
+
+        // Function parameters are checked after linking, when the descriptors
+        // passed by every caller (including other compilation units) are known.
+        const TIntermTyped* base = TIntermediate::getSubpassInputBase(arg0);
+        if (base && !base->getQualifier().isParamInput()) {
+            const bool fromHeap = base->getQualifier().builtIn == EbvResourceHeapEXT;
+            if (heapLoad && !fromHeap)
+                error(loc, "subpass input must be read from the resource heap", fnCandidate.getName().c_str(), "");
+            if (!heapLoad && fromHeap)
+                error(loc, "heap subpass input requires an attachment index, subpassDepthLoad, or subpassStencilLoad",
+                      fnCandidate.getName().c_str(), "");
+        }
+        break;
+    }
     case EOpDPdx:
     case EOpDPdxFine:
     case EOpDPdxCoarse:
@@ -4944,6 +4977,12 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
     else
         constructorString.append("constructor");
 
+    if (op == EOpConstructNonuniform && function.getParamCount() != 1) {
+        error(loc, function.getParamCount() == 0 ? "not enough data provided for construction" : "too many arguments",
+              constructorString.c_str(), "");
+        return true;
+    }
+
     // See if it's a matrix
     bool constructingMatrix = false;
     switch (op) {
@@ -5043,8 +5082,13 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
             }
         }
     }
-    if (op == EOpConstructNonuniform)
+    if (op == EOpConstructNonuniform) {
         constType = false;
+        // This constructor requalifies a single whole array, rather than
+        // constructing an array from individual element arguments.
+        if (type.isArray() && function.getParamCount() == 1)
+            return false;
+    }
 
     switch (op) {
     case EOpConstructFloat16:
@@ -8765,7 +8809,8 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         if (extensionTurnedOn(E_GL_EXT_shader_tile_image))
             error(loc, "cannot be used with GL_EXT_shader_tile_image enabled", type.getSampler().getString().c_str(),
                   "");
-        if (!qualifier.hasAttachment() && (type.isArray() || !extensionTurnedOn(E_GL_EXT_optional_input_attachment_index)))
+        if (!qualifier.descriptorHeapDescriptorNode && !qualifier.hasAttachment() &&
+            (type.isArray() || !extensionTurnedOn(E_GL_EXT_optional_input_attachment_index)))
             error(loc, "requires an input_attachment_index layout qualifier", "subpass", "");
     } else {
         if (qualifier.hasAttachment())
@@ -10689,6 +10734,9 @@ TIntermTyped* TParseContext::addConstructor(const TSourceLoc& loc, TIntermNode* 
     TIntermAggregate* aggrNode = node->getAsAggregate();
     TOperator op = intermediate.mapTypeToConstructorOp(type);
 
+    if (op == EOpConstructNonuniform)
+        return constructBuiltIn(type, op, node->getAsTyped(), node->getLoc(), false);
+
     // Combined texture-sampler constructors are completely semantic checked
     // in constructorTextureSamplerError()
     if (op == EOpConstructTextureSampler) {
@@ -11320,7 +11368,7 @@ static TBuiltInVariable getDescriptorHeapBuiltIn(const TType& type)
         return EbvResourceHeapEXT;
 
     if (type.getBasicType() == EbtSampler) {
-        if (type.isImage() || type.isTexture())
+        if (type.isImage() || type.isTexture() || type.isSubpass())
             return EbvResourceHeapEXT;
         return EbvSamplerHeapEXT;
     }
@@ -11391,6 +11439,17 @@ bool TParseContext::untypedHeapCheck(TSymbol* symbol, const TType& type, const T
             if (isHeapStruct && type.isArray()) {
                 error(loc, "resourceheap / samplerheap block cannot itself be an array.", name, "");
                 return false;
+            }
+
+            if (type.contains([](const TType* t) { return t->isSubpass(); })) {
+                requireExtensions(loc, 1, &E_GL_EXT_heap_subpass_inputs, "subpass input in a descriptor heap");
+                if (type.getQualifier().storage == EvqSamplerHeap)
+                    error(loc, "subpass inputs must be in the resource heap", name, "");
+                if (extensionTurnedOn(E_GL_EXT_shader_tile_image))
+                    error(loc, "heap subpass inputs cannot be used with GL_EXT_shader_tile_image enabled", name, "");
+                if (type.contains([](const TType* t) { return t->isSubpass() && t->getQualifier().hasAttachment(); }))
+                    error(loc, "heap subpass inputs use the attachment specified by the load function",
+                          "input_attachment_index", "");
             }
 
             descHeapBuiltinRemap(&symbol->getWritableType(), true);

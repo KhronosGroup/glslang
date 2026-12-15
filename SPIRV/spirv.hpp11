@@ -409,6 +409,9 @@ enum class ImageOperandsShift : unsigned {
     ZeroExtend = 13,
     Nontemporal = 14,
     Offsets = 16,
+    DepthInputAttachmentKHR = 18,
+    StencilInputAttachmentKHR = 19,
+    InputAttachmentIndexKHR = 20,
     Max = 0x7fffffff,
 };
 
@@ -434,6 +437,9 @@ enum class ImageOperandsMask : unsigned {
     ZeroExtend = 0x00002000,
     Nontemporal = 0x00004000,
     Offsets = 0x00010000,
+    DepthInputAttachmentKHR = 0x00040000,
+    StencilInputAttachmentKHR = 0x00080000,
+    InputAttachmentIndexKHR = 0x00100000,
 };
 
 enum class FPFastMathModeShift : unsigned {
@@ -1222,6 +1228,7 @@ enum class Capability : unsigned {
     ConstantDataKHR = 5146,
     PoisonFreezeKHR = 5156,
     WeakLinkageAMD = 5181,
+    DescriptorHeapExtendedKHR = 5188,
     RayTracingMultiLevelAccelerationStructureAMDX = 5191,
     RayQueryMultiLevelAccelerationStructureAMDX = 5192,
     SampleMaskOverrideCoverageNV = 5249,
@@ -4467,6 +4474,7 @@ inline const char* CapabilityToString(Capability value) {
     case Capability::BFloat16CooperativeMatrixKHR: return "BFloat16CooperativeMatrixKHR";
     case Capability::AbortKHR: return "AbortKHR";
     case Capability::DescriptorHeapEXT: return "DescriptorHeapEXT";
+    case Capability::DescriptorHeapExtendedKHR: return "DescriptorHeapExtendedKHR";
     case Capability::ConstantDataKHR: return "ConstantDataKHR";
     case Capability::PoisonFreezeKHR: return "PoisonFreezeKHR";
     case Capability::WeakLinkageAMD: return "WeakLinkageAMD";

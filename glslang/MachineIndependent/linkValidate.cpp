@@ -1567,6 +1567,117 @@ void TIntermediate::sharedBlockCheck(TInfoSink& infoSink)
         error(infoSink, "cannot mix use of shared variables inside and outside blocks");
 }
 
+// Subpass inputs can be passed through ordinary function parameters. Their
+// heap/descriptor-set origin is not part of the parameter type, so check it
+// after function bodies and calls from all compilation units have been merged.
+class TSubpassInputTraverser : public TIntermTraverser {
+public:
+    enum Source { Unknown = 0, DescriptorSet = 1, ResourceHeap = 2 };
+    struct Load {
+        TIntermOperator* node;
+        const TIntermTyped* input;
+        bool heap;
+    };
+
+    bool visitAggregate(TVisit, TIntermAggregate* node) override
+    {
+        switch (node->getOp()) {
+        case EOpFunction:
+            parameters[node->getName()] = &node->getSequence()[0]->getAsAggregate()->getSequence();
+            break;
+        case EOpFunctionCall:
+            calls.push_back(node);
+            break;
+        case EOpSubpassLoad:
+        case EOpSubpassLoadMS:
+        case EOpSubpassLoadIndex:
+        case EOpSubpassDepthLoad:
+        case EOpSubpassStencilLoad:
+            addLoad(node, node->getSequence()[0]->getAsTyped());
+            break;
+        default:
+            break;
+        }
+        return true;
+    }
+
+    bool visitUnary(TVisit, TIntermUnary* node) override
+    {
+        switch (node->getOp()) {
+        case EOpSubpassLoad:
+        case EOpSubpassDepthLoad:
+        case EOpSubpassStencilLoad:
+            addLoad(node, node->getOperand());
+            break;
+        default:
+            break;
+        }
+        return true;
+    }
+
+    std::vector<Load> invalidLoads()
+    {
+        for (const auto* call : calls) {
+            auto found = parameters.find(call->getName());
+            if (found == parameters.end())
+                continue; // Missing function bodies are diagnosed separately.
+            const TIntermSequence& params = *found->second;
+            const TIntermSequence& args = call->getSequence();
+            for (size_t i = 0; i < params.size(); ++i) {
+                const auto* param = params[i]->getAsSymbolNode();
+                if (param->getType().contains([](const TType* t) { return t->isSubpass(); }))
+                    arguments[param->getId()].push_back(args[i]->getAsTyped());
+            }
+        }
+
+        std::vector<Load> invalid;
+        for (const auto& load : loads) {
+            std::set<long long> visiting;
+            const unsigned sources = getSources(load.input, visiting);
+            if ((load.heap && (sources & DescriptorSet)) || (!load.heap && (sources & ResourceHeap)))
+                invalid.push_back(load);
+        }
+        return invalid;
+    }
+
+private:
+    void addLoad(TIntermOperator* node, const TIntermTyped* input)
+    {
+        loads.push_back({node, input, node->getOp() != EOpSubpassLoad && node->getOp() != EOpSubpassLoadMS});
+    }
+
+    unsigned getSources(const TIntermTyped* input, std::set<long long>& visiting) const
+    {
+        const TIntermTyped* base = TIntermediate::getSubpassInputBase(input);
+        if (!base)
+            return Unknown;
+        const TIntermSymbol* symbol = base->getAsSymbolNode();
+        if (!symbol)
+            return Unknown;
+        if (!symbol->getQualifier().isParamInput())
+            return symbol->getQualifier().builtIn == EbvResourceHeapEXT ? ResourceHeap : DescriptorSet;
+
+        auto cached = sourceCache.find(symbol->getId());
+        if (cached != sourceCache.end())
+            return cached->second;
+        auto found = arguments.find(symbol->getId());
+        if (found == arguments.end() || !visiting.insert(symbol->getId()).second)
+            return Unknown;
+        unsigned sources = Unknown;
+        for (const auto* argument : found->second)
+            sources |= getSources(argument, visiting);
+        visiting.erase(symbol->getId());
+        sourceCache[symbol->getId()] = sources;
+        return sources;
+    }
+
+    std::map<TString, const TIntermSequence*> parameters;
+    std::vector<TIntermAggregate*> calls;
+    std::map<long long, std::vector<const TIntermTyped*>> arguments;
+    mutable std::map<long long, unsigned> sourceCache;
+    std::vector<Load> loads;
+};
+
 //
 // Do final link-time error checking of a complete (merged) intermediate representation.
 // (Much error checking was done during merging).
@@ -1588,6 +1699,18 @@ void TIntermediate::finalCheck(TInfoSink& infoSink, bool keepUncalled)
 
     // recursion and missing body checking
     checkCallGraphCycles(infoSink);
+
+    // Check all source calls before pruning uncalled functions, just as the
+    // parser checks direct descriptor uses even in an unused function.
+    if (getSource() == EShSourceGlsl && IsRequestedExtension(E_GL_EXT_descriptor_heap)) {
+        TSubpassInputTraverser traverser;
+        getTreeRoot()->traverse(&traverser);
+        for (const auto& load : traverser.invalidLoads()) {
+            error(infoSink, &load.node->getLoc(), EShMsgDefault,
+                  load.heap ? "subpass input must be read from the resource heap" :
+                              "heap subpass input requires an attachment index, subpassDepthLoad, or subpassStencilLoad");
+        }
+    }
     checkCallGraphBodies(infoSink, keepUncalled);
 
     // overlap/alias/missing I/O, etc.

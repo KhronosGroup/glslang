@@ -636,6 +636,7 @@ public:
     TIntermTyped* foldSwizzle(TIntermTyped* node, TSwizzleSelectors<TVectorSelector>& fields, const TSourceLoc&);
 
     // Tree ops
+    static const TIntermTyped* getSubpassInputBase(const TIntermTyped*);
     static const TIntermTyped* traverseLValueBase(const TIntermTyped*, bool swizzleOkay, bool bufferReferenceOk = false,
                                                   std::function<bool(const TIntermNode&)> proc = {});
 

@@ -739,6 +739,9 @@ enum TOperator {
 
     EOpSubpassLoad,
     EOpSubpassLoadMS,
+    EOpSubpassLoadIndex,
+    EOpSubpassDepthLoad,
+    EOpSubpassStencilLoad,
     EOpSparseImageLoad,
     EOpSparseImageLoadLod,
     EOpColorAttachmentReadEXT, // Fragment only
@@ -1715,6 +1718,9 @@ public:
             break;
         case EOpSubpassLoad:
         case EOpSubpassLoadMS:
+        case EOpSubpassLoadIndex:
+        case EOpSubpassDepthLoad:
+        case EOpSubpassStencilLoad:
             cracked.subpass = true;
             break;
         case EOpColorAttachmentReadEXT:

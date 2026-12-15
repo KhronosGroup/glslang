@@ -524,8 +524,9 @@ public:
     Id makeDebugExpression();
     Id makeDebugDeclare(Id const debugLocalVariable, Id const pointer);
     Id makeDebugValue(Id const debugLocalVariable, Id const value);
-    Id makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes);
-    Id makeDebugFunction(Function* function, Id nameId, Id funcTypeId);
+    Id makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes,
+                            const std::vector<Id>& paramDebugTypes = {});
+    Id makeDebugFunction(Function* function, Id nameId, Id funcTypeId, Id debugType = NoType);
     Id makeDebugEntryPoint(Function* function, const char* compilerSignature, const char* commandLineArguments,
                            const char* currentWorkingDirectory = nullptr);
     Id makeDebugLexicalBlock(uint32_t line, uint32_t column);
@@ -535,7 +536,9 @@ public:
     // - The function definition
     // - The function parameters
     void setupFunctionDebugInfo(Function* function, const char* name, const std::vector<Id>& paramTypes,
-                                const std::vector<char const*>& paramNames);
+                                const std::vector<char const*>& paramNames,
+                                const std::vector<Id>& paramDebugTypes = {},
+                                const std::vector<Id>& paramDebugLocations = {});
 
     // accelerationStructureNV type
     Id makeAccelerationStructureType();
@@ -1085,8 +1088,6 @@ public:
             StorageClass descStorageClass;      // for descriptor heap, record its basic storage class.
             bool descReadonly;                  // for decorating OpBufferPointerEXT results.
             bool descWriteonly;                 // for decorating OpBufferPointerEXT results.
-            std::vector<Instruction*> descHeapInstId;
-                                                // for descriptor heap, record its data type for loading/store results.
         };
         DescHeapInfo descHeapInfo;
 

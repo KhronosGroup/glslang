@@ -8031,6 +8031,21 @@ void TBuiltIns::addSubpassSampling(TSampler sampler, const TString& typeName, in
     if (sampler.isMultiSample())
         stageBuiltins[EShLangFragment].append(", int");
     stageBuiltins[EShLangFragment].append(");\n");
+
+    // GL_EXT_heap_subpass_inputs. The attachment index is independent of the
+    // array index used to fetch the descriptor from the resource heap.
+    for (const char* name : { "subpassLoad", "subpassDepthLoad", "subpassStencilLoad" }) {
+        stageBuiltins[EShLangFragment].append(prefixes[sampler.type]);
+        stageBuiltins[EShLangFragment].append("vec4 ");
+        stageBuiltins[EShLangFragment].append(name);
+        stageBuiltins[EShLangFragment].append("(");
+        stageBuiltins[EShLangFragment].append(typeName);
+        if (strcmp(name, "subpassLoad") == 0)
+            stageBuiltins[EShLangFragment].append(", uint");
+        if (sampler.isMultiSample())
+            stageBuiltins[EShLangFragment].append(", int");
+        stageBuiltins[EShLangFragment].append(");\n");
+    }
 }
 
 //
@@ -11500,6 +11515,8 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
 
         symbolTable.relateToOperator("subpassLoad",             EOpSubpassLoad);
         symbolTable.relateToOperator("subpassLoadMS",           EOpSubpassLoadMS);
+        symbolTable.relateToOperator("subpassDepthLoad",        EOpSubpassDepthLoad);
+        symbolTable.relateToOperator("subpassStencilLoad",      EOpSubpassStencilLoad);
 
         symbolTable.relateToOperator("textureGather",           EOpTextureGather);
         symbolTable.relateToOperator("textureGatherOffset",     EOpTextureGatherOffset);

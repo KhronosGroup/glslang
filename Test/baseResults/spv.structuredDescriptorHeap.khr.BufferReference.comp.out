@@ -8,8 +8,10 @@ Validation failed
                               Capability Int8
                               Capability UntypedPointersKHR
                               Capability DescriptorHeapEXT
+                              Capability DescriptorHeapExtendedKHR
                               Capability PhysicalStorageBufferAddressesEXT
                               Extension  "SPV_EXT_descriptor_heap"
+                              Extension  "SPV_KHR_descriptor_heap"
                               Extension  "SPV_KHR_physical_storage_buffer"
                               Extension  "SPV_KHR_untyped_pointers"
                1:             ExtInstImport  "GLSL.std.450"

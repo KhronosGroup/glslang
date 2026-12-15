@@ -52,6 +52,7 @@ if(GLSLANG_TESTS)
             ${CMAKE_CURRENT_SOURCE_DIR}/Disassemble.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/Discard.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/HexFloat.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/HeapSubpassInput.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/Hlsl.FromFile.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/Link.FromFile.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/Link.FromFile.Vk.cpp
@@ -77,7 +78,8 @@ if(GLSLANG_TESTS)
         # case that you want to use the tests from the same source tree.
         target_compile_definitions(glslangtests
                                    PRIVATE GLSLANG_TEST_DIRECTORY="${GLSLANG_TEST_DIRECTORY}"
-                                   PRIVATE GLSLANG_TEST_BUILD=1)
+                                   PRIVATE GLSLANG_TEST_BUILD=1
+                                   PRIVATE SPV_ENABLE_UTILITY_CODE)
         target_include_directories(glslangtests PRIVATE
                                    ${CMAKE_CURRENT_SOURCE_DIR}
                                    ${PROJECT_SOURCE_DIR})

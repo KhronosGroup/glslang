@@ -35,7 +35,9 @@ ERROR: 0:60: 'binding' : sampler/texture/image requires layout(binding=X)
 ERROR: 0:60: 'subpass' : requires an input_attachment_index layout qualifier 
 ERROR: 0:61: 'binding' : sampler/texture/image requires layout(binding=X) 
 ERROR: 0:66: 'subpassLoadMS' : no matching overloaded function found 
-ERROR: 0:67: 'subpassLoad' : no matching overloaded function found 
+ERROR: 0:67: 'subpassLoad' : required extension not requested: GL_EXT_heap_subpass_inputs
+ERROR: 0:67: 'subpassLoad' : required extension not requested: GL_EXT_descriptor_heap
+ERROR: 0:67: 'subpassLoad' : subpass input must be read from the resource heap 
 ERROR: 0:69: 'subpassLoadMS' : no matching overloaded function found 
 ERROR: 0:72: 'subroutine' : not allowed when generating SPIR-V 
 ERROR: 0:72: 'subroutine' : feature not yet implemented 
@@ -56,7 +58,7 @@ ERROR: 0:107: 'noise1' : no matching overloaded function found
 ERROR: 0:108: 'noise2' : no matching overloaded function found 
 ERROR: 0:109: 'noise3' : no matching overloaded function found 
 ERROR: 0:110: 'noise4' : no matching overloaded function found 
-ERROR: 55 compilation errors.  No code generated.
+ERROR: 57 compilation errors.  No code generated.
 
 
 ERROR: Linking fragment stage: Only one push_constant block is allowed per stage

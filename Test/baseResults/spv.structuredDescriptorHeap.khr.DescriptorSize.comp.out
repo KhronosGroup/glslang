@@ -7,7 +7,9 @@ Validation failed
                               Capability Shader
                               Capability UntypedPointersKHR
                               Capability DescriptorHeapEXT
+                              Capability DescriptorHeapExtendedKHR
                               Extension  "SPV_EXT_descriptor_heap"
+                              Extension  "SPV_KHR_descriptor_heap"
                               Extension  "SPV_KHR_untyped_pointers"
                1:             ExtInstImport  "GLSL.std.450"
                               MemoryModel Logical GLSL450

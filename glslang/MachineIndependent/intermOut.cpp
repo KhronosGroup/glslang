@@ -510,6 +510,9 @@ bool TOutputTraverser::visitUnary(TVisit /* visit */, TIntermUnary* node)
 
     case EOpSubpassLoad:   out.debug << "subpassLoad";   break;
     case EOpSubpassLoadMS: out.debug << "subpassLoadMS"; break;
+    case EOpSubpassLoadIndex: out.debug << "subpassLoad (indexed)"; break;
+    case EOpSubpassDepthLoad: out.debug << "subpassDepthLoad"; break;
+    case EOpSubpassStencilLoad: out.debug << "subpassStencilLoad"; break;
 
     case EOpColorAttachmentReadEXT:   out.debug << "colorAttachmentReadEXT";   break;
 
@@ -972,6 +975,9 @@ bool TOutputTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* node
 
     case EOpSubpassLoad:   out.debug << "subpassLoad";   break;
     case EOpSubpassLoadMS: out.debug << "subpassLoadMS"; break;
+    case EOpSubpassLoadIndex: out.debug << "subpassLoad (indexed)"; break;
+    case EOpSubpassDepthLoad: out.debug << "subpassDepthLoad"; break;
+    case EOpSubpassStencilLoad: out.debug << "subpassStencilLoad"; break;
 
     case EOpColorAttachmentReadEXT:   out.debug << "colorAttachmentReadEXT";   break;
 

@@ -90,6 +90,28 @@ using GlslSpirvDebugInfoTest = GlslangTest<::testing::TestWithParam<std::string>
 using GlslNonSemanticShaderDebugInfoTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using GlslNonSemanticShaderDebugInfoVulkanLatestTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using GlslSplitBarrierEXTTest = GlslangTest<::testing::TestWithParam<std::string>>;
+using GlslHeapSubpassInputTest = GlslangTest<::testing::TestWithParam<std::string>>;
+
+TEST_P(GlslHeapSubpassInputTest, FromFile)
+{
+    // The public known_good SPIRV-Tools does not yet support
+    // SPV_KHR_descriptor_heap / DescriptorHeapExtendedKHR. Keep checking the
+    // complete generated module; enable validation once those dependencies land.
+    options().validate = false;
+    loadFileCompileAndCheck(GlobalTestSettings.testRoot, GetParam(), Source::GLSL, Semantics::Vulkan,
+                            glslang::EShTargetVulkan_1_1, glslang::EShTargetSpv_1_4, Target::Spv);
+}
+
+INSTANTIATE_TEST_SUITE_P(Glsl, GlslHeapSubpassInputTest,
+                        ::testing::Values("spv.heapSubpassInput.indexed.frag",
+                                          "spv.heapSubpassInput.indexedMS.frag",
+                                          "spv.heapSubpassInput.depth.frag",
+                                          "spv.heapSubpassInput.depthMS.frag",
+                                          "spv.heapSubpassInput.stencil.frag",
+                                          "spv.heapSubpassInput.stencilMS.frag",
+                                          "spv.heapSubpassInput.structured.frag",
+                                          "spv.heapSubpassInput.functions.frag"),
+                        FileNameAsCustomTestSuffix);
 
 #if ENABLE_OPT
 using CooperativeMatrixSelection = GlslangTest<::testing::TestWithParam<std::string>>;

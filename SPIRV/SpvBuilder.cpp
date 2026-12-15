@@ -895,7 +895,8 @@ Id Builder::makeFunctionType(Id returnType, const std::vector<Id>& paramTypes)
     return type->getResultId();
 }
 
-Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes)
+Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes,
+                                  const std::vector<Id>& paramDebugTypes)
 {
     assert(getDebugType(returnType) != NoType);
 
@@ -906,11 +907,19 @@ Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTyp
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeFunction);
     type->addIdOperand(makeUintConstant(NonSemanticShaderDebugInfoFlagIsPublic));
     type->addIdOperand(getDebugType(returnType));
-    for (auto const paramType : paramTypes) {
-        if (isPointerType(paramType) || isArrayType(paramType)) {
+    for (size_t p = 0; p < paramTypes.size(); ++p) {
+        const Id paramType = paramTypes[p];
+        if (!paramDebugTypes.empty() && paramDebugTypes[p] != NoType) {
+            type->addIdOperand(paramDebugTypes[p]);
+        } else if (isPointerType(paramType) || isArrayType(paramType)) {
             type->addIdOperand(getDebugType(getContainedTypeId(paramType)));
         }
         else {
+            // An erased heap parameter has no SPIR-V pointee type. Its source
+            // type is supplied separately when setting up the debug function.
+            if (isUntypedPointerType(paramType) && getDebugType(paramType) == NoType)
+                debugTypeIdLookup[paramType] = makeForwardPointerDebugType(
+                    module.getStorageClass(paramType), makeOpaqueDebugType("descriptor_heap"));
             type->addIdOperand(getDebugType(paramType));
         }
     }
@@ -1864,6 +1873,15 @@ Id Builder::getResultingAccessChainType() const
     // descriptor type, as in createDescHeapAccessChain().
     if (accessChain.descHeapInfo.descTy != NoResult)
         typeId = accessChain.descHeapInfo.descTy;
+    else if (accessChain.descHeapInfo.descHeapBaseTy != NoResult) {
+        typeId = accessChain.descHeapInfo.descHeapBaseTy;
+        for (Id index : accessChain.descHeapInfo.descHeapIndexChain) {
+            if (isStructType(typeId))
+                typeId = getContainedTypeId(typeId, getConstantScalar(index));
+            else
+                typeId = getContainedTypeId(typeId);
+        }
+    }
     else {
         typeId = getTypeId(accessChain.base);
         assert(isPointerType(typeId));
@@ -2889,7 +2907,9 @@ Function* Builder::makeFunctionEntry(Decoration precision, Id returnType, const 
 }
 
 void Builder::setupFunctionDebugInfo(Function* function, const char* name, const std::vector<Id>& paramTypes,
-                                     const std::vector<char const*>& paramNames)
+                                     const std::vector<char const*>& paramNames,
+                                     const std::vector<Id>& paramDebugTypes,
+                                     const std::vector<Id>& paramDebugLocations)
 {
 
     if (!emitNonSemanticShaderDebugInfo)
@@ -2903,7 +2923,9 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
     assert(funcId != 0);
 
     // Make the debug function instruction
-    Id debugFuncId = makeDebugFunction(function, nameId, funcTypeId);
+    Id debugType = paramDebugTypes.empty() ? NoType :
+        makeDebugFunctionType(function->getReturnType(), paramTypes, paramDebugTypes);
+    Id debugFuncId = makeDebugFunction(function, nameId, funcTypeId, debugType);
     debugFuncIdLookup[funcId] = debugFuncId;
     currentDebugScopeId.push(debugFuncId);
 
@@ -2923,10 +2945,16 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
             }
 
             auto const& paramName = paramNames[p];
-            auto const debugLocalVariableId = createDebugLocalVariable(getDebugType(paramTypeId), paramName, p + 1);
-            auto const paramId = static_cast<Id>(firstParamId + p);
+            Id paramDebugType = !paramDebugTypes.empty() && paramDebugTypes[p] != NoType ?
+                paramDebugTypes[p] : getDebugType(paramTypeId);
+            auto const debugLocalVariableId = createDebugLocalVariable(paramDebugType, paramName, p + 1);
+            auto const paramId = paramDebugLocations.empty() ? static_cast<Id>(firstParamId + p) : paramDebugLocations[p];
+            // A split aggregate has no single address for its source value.
+            // Retain its declaration without binding it to stale heap data.
+            if (paramId == NoResult)
+                continue;
 
-            if (passByRef) {
+            if (passByRef || isUntypedPointerType(paramTypeId)) {
                 makeDebugDeclare(debugLocalVariableId, paramId);
             } else {
                 makeDebugValue(debugLocalVariableId, paramId);
@@ -2939,7 +2967,7 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
         currentDebugScopeId.pop();
 }
 
-Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id funcTypeId)
+Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id funcTypeId, Id debugType)
 {
     assert(function != nullptr);
     assert(nameId != 0);
@@ -2952,7 +2980,7 @@ Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugFunction);
     type->addIdOperand(nameId);
-    type->addIdOperand(getDebugType(funcTypeId));
+    type->addIdOperand(debugType == NoType ? getDebugType(funcTypeId) : debugType);
     type->addIdOperand(makeDebugSource(currentFileId)); // TODO: This points to file of definition instead of declaration
     type->addIdOperand(makeUintConstant(currentLine)); // TODO: This points to line of definition instead of declaration
     type->addIdOperand(makeUintConstant(0)); // column
@@ -3314,26 +3342,29 @@ Id Builder::createLoad(Id lValue, spv::Decoration precision, spv::MemoryAccessMa
 
 Instruction* Builder::createDescHeapLoadStoreBaseRemap(Id baseId, Op op)
 {
-    // could only be untypedAccessChain op.
-    spv::Op instOp = module.getInstruction(baseId)->getOpCode();
-    spv::Id baseVal = baseId;
-    // base type (from run time array)
-    spv::Id resultTy = getIdOperand(baseId, 0);
-    // Descriptor heap using run time array.
-    if (accessChain.descHeapInfo.descStorageClass != StorageClass::Max)
-        resultTy = getIdOperand(resultTy, 0);
-    if (instOp != Op::OpUntypedAccessChainKHR) {
-        assert(false && "Not a untyped load type");
-    }
-
     Instruction* inst = nullptr;
     if (op == Op::OpStore)
         inst = new Instruction(Op::OpStore);
     else {
-        inst = new Instruction(getUniqueId(), resultTy, Op::OpLoad);
-        accessChain.descHeapInfo.descHeapInstId.push_back(inst);
+        // Use the concrete memory type before bool conversion or swizzling.
+        Id resultType = getResultingAccessChainType();
+        switch (getTypeClass(resultType)) {
+        case Op::OpTypeImage:
+        case Op::OpTypeSampler:
+        case Op::OpTypeAccelerationStructureKHR:
+        case Op::OpTypeTensorARM:
+        case Op::OpTypeBufferEXT:
+            break;
+        default:
+            // Reading plain data from a heap is part of the KHR extension,
+            // including copy-in of ordinary fields in mixed parameters.
+            addExtension(E_SPV_KHR_descriptor_heap);
+            addCapability(Capability::DescriptorHeapExtendedKHR);
+            break;
+        }
+        inst = new Instruction(getUniqueId(), resultType, Op::OpLoad);
     }
-    inst->addIdOperand(baseVal);
+    inst->addIdOperand(baseId);
     return inst;
 }
 
@@ -3351,13 +3382,16 @@ spv::Id Builder::getOrCreateDescHeapByteArrayType()
 // Comments in header
 Id Builder::createDescHeapAccessChain()
 {
-    std::vector<Id>& heapOffsets = accessChain.descHeapInfo.descHeapIndexChain;
-    assert(heapOffsets.size() != 0);
+    std::vector<Id> heapOffsets = accessChain.descHeapInfo.descHeapIndexChain;
 
     Id heapBase = accessChain.base;
     Id heapBaseTy = accessChain.descHeapInfo.descHeapBaseTy;
     Id heapBaseOffset = accessChain.descHeapInfo.descHeapBaseOffset;
     StorageClass storageClass = (StorageClass)accessChain.descHeapInfo.descStorageClass;
+    // Vector component selection is accumulated in indexChain. Only buffer
+    // descriptors need to defer those indices until after OpBufferPointerEXT.
+    if (storageClass != StorageClass::Uniform && storageClass != StorageClass::StorageBuffer)
+        heapOffsets.insert(heapOffsets.end(), accessChain.indexChain.begin(), accessChain.indexChain.end());
 
     if (heapBaseOffset != NoResult) {
         const std::pair<Id, Id> cacheKey(heapBase, heapBaseOffset);
@@ -3372,6 +3406,11 @@ Id Builder::createDescHeapAccessChain()
             descHeapShiftedBaseCache.insert(std::make_pair(cacheKey, heapBase));
         }
     }
+
+    // Passing a whole heap array still needs its base offset, even without
+    // selecting an element at the call site.
+    if (heapOffsets.empty())
+        return heapBase;
 
     // First descriptor heap access chain
     Id chain = createUntypedAccessChain(heapBaseTy, heapBase, heapOffsets);
@@ -4874,7 +4913,6 @@ void Builder::clearAccessChain()
     accessChain.descHeapInfo.descStorageClass = StorageClass::Max;
     accessChain.descHeapInfo.descReadonly = false;
     accessChain.descHeapInfo.descWriteonly = false;
-    accessChain.descHeapInfo.descHeapInstId.clear();
 }
 
 // Comments in header
@@ -5090,24 +5128,22 @@ Id Builder::accessChainGetLValue()
 // comment in header
 Id Builder::accessChainGetInferredType()
 {
-    // anything to operate on?
-    // for untyped pointer, it may be remapped to a descriptor heap.
-    // for descriptor heap, its base data type will be determined later,
-    // according to load/store results' types.
-    if (accessChain.base == NoResult || isUntypedPointer(accessChain.base) ||
-    !accessChain.descHeapInfo.descHeapIndexChain.empty())
+    if (accessChain.base == NoResult)
         return NoType;
-    Id type = getTypeId(accessChain.base);
-    // do initial dereference
-    if (! accessChain.isRValue)
-        type = getContainedTypeId(type);
 
-    // dereference each index
-    for (auto it = accessChain.indexChain.cbegin(); it != accessChain.indexChain.cend(); ++it) {
-        if (isStructType(type))
-            type = getContainedTypeId(type, getConstantScalar(*it));
-        else
-            type = getContainedTypeId(type);
+    Id type;
+    if (!accessChain.isRValue) {
+        if (isUntypedPointer(accessChain.base) && accessChain.descHeapInfo.descHeapBaseTy == NoType)
+            return NoType;
+        type = getResultingAccessChainType();
+    } else {
+        type = getTypeId(accessChain.base);
+        for (Id index : accessChain.indexChain) {
+            if (isStructType(type))
+                type = getContainedTypeId(type, getConstantScalar(index));
+            else
+                type = getContainedTypeId(type);
+        }
     }
 
     // dereference swizzle
@@ -5210,7 +5246,8 @@ Id Builder::collapseAccessChain()
     // note that non-trivial swizzling is left pending
 
     // do we have an access chain?
-    if (accessChain.indexChain.size() == 0 && accessChain.descHeapInfo.descHeapIndexChain.empty())
+    if (accessChain.indexChain.size() == 0 && accessChain.descHeapInfo.descHeapIndexChain.empty() &&
+        accessChain.descHeapInfo.descHeapBaseOffset == NoResult)
         return accessChain.base;
 
     // emit the access chain

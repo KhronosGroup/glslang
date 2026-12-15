@@ -69,6 +69,7 @@ static const char* const E_SPV_KHR_integer_dot_product          = "SPV_KHR_integ
 static const char* const E_SPV_NV_cooperative_vector            = "SPV_NV_cooperative_vector";
 static const char* const E_SPV_KHR_bfloat16                     = "SPV_KHR_bfloat16";
 static const char* const E_SPV_EXT_descriptor_heap              = "SPV_EXT_descriptor_heap";
+static const char* const E_SPV_KHR_descriptor_heap              = "SPV_KHR_descriptor_heap";
 static const char* const E_SPV_KHR_untyped_pointers             = "SPV_KHR_untyped_pointers";
 static const char* const E_SPV_KHR_abort                        = "SPV_KHR_abort";
 static const char* const E_SPV_KHR_constant_data                = "SPV_KHR_constant_data";

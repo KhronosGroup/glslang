@@ -234,6 +234,7 @@ const char* const E_GL_EXT_uniform_buffer_unsized_array     = "GL_EXT_uniform_bu
 const char* const E_GL_EXT_conservative_depth               = "GL_EXT_conservative_depth";
 const char* const E_GL_EXT_descriptor_heap                  = "GL_EXT_descriptor_heap";
 const char* const E_GL_EXT_structured_descriptor_heap       = "GL_EXT_structured_descriptor_heap";
+const char* const E_GL_EXT_heap_subpass_inputs               = "GL_EXT_heap_subpass_inputs";
 const char* const E_GL_EXT_split_barrier                    = "GL_EXT_split_barrier";
 const char* const E_GL_EXT_optional_input_attachment_index  = "GL_EXT_optional_input_attachment_index";
 

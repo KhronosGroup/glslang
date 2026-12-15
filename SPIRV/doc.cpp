@@ -671,7 +671,7 @@ const char* ImageChannelDataTypeString(int type)
     }
 }
 
-const int ImageOperandsCeiling = 17;
+const int ImageOperandsCeiling = 21;
 
 const char* ImageOperandsString(int format)
 {
@@ -692,6 +692,9 @@ const char* ImageOperandsString(int format)
     case (int)ImageOperandsShift::ZeroExtend:              return "ZeroExtend";
     case (int)ImageOperandsShift::Nontemporal:             return "Nontemporal";
     case (int)ImageOperandsShift::Offsets:                 return "Offsets";
+    case (int)ImageOperandsShift::DepthInputAttachmentKHR:  return "DepthInputAttachmentKHR";
+    case (int)ImageOperandsShift::StencilInputAttachmentKHR: return "StencilInputAttachmentKHR";
+    case (int)ImageOperandsShift::InputAttachmentIndexKHR:  return "InputAttachmentIndexKHR";
 
     case ImageOperandsCeiling:
     default:
@@ -1124,6 +1127,7 @@ const char* CapabilityString(int info)
     case (int)Capability::QuadControlKHR:                          return "QuadControlKHR";
     case (int)Capability::Int64ImageEXT:                           return "Int64ImageEXT";
     case (int)Capability::DescriptorHeapEXT:                       return "DescriptorHeapEXT";
+    case (int)Capability::DescriptorHeapExtendedKHR:               return "DescriptorHeapExtendedKHR";
     case (int)Capability::UntypedPointersKHR:                      return "UntypedPointersKHR";
 
     case (int)Capability::IntegerFunctions2INTEL:              return "IntegerFunctions2INTEL";

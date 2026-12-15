@@ -2723,6 +2723,35 @@ TIntermTyped* TIntermediate::addSwizzle(TSwizzleSelectors<selectorType>& selecto
     return node;
 }
 
+const TIntermTyped* TIntermediate::getSubpassInputBase(const TIntermTyped* node)
+{
+    // Comma expressions and nonuniformEXT copies preserve descriptor origin,
+    // even though the resulting temporary no longer carries heap qualifiers.
+    while (node) {
+        if (const auto* binary = node->getAsBinaryNode()) {
+            if (binary->getOp() == EOpIndexDirect || binary->getOp() == EOpIndexIndirect ||
+                binary->getOp() == EOpIndexDirectStruct) {
+                node = binary->getLeft();
+                continue;
+            }
+        }
+        if (const auto* aggregate = node->getAsAggregate()) {
+            if (aggregate->getOp() == EOpComma && !aggregate->getSequence().empty()) {
+                node = aggregate->getSequence().back()->getAsTyped();
+                continue;
+            }
+        }
+        if (const auto* unary = node->getAsUnaryNode()) {
+            if (unary->getOp() == EOpCopyObject) {
+                node = unary->getOperand();
+                continue;
+            }
+        }
+        return node;
+    }
+    return nullptr;
+}
+
 //
 // Follow the left branches down to the root of an l-value
 // expression (just "." and []).
