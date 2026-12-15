@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 The Khronos Group Inc.
+// SPDX-License-Identifier: BSD-3-Clause
 // Copyright (C) 2026 The Khronos Group Inc.
 //
 // All rights reserved.
@@ -171,8 +173,9 @@ protected:
             case spv::Op::OpLoad:
                 if (pointerClasses.at(valueTypes.at(words[3])) == spv::StorageClass::UniformConstant) {
                     ++heapLoads;
-                    if (entryPoint != 0)
+                    if (entryPoint != 0) {
                         EXPECT_EQ(currentFunction, entryPoint);
+                    }
                     EXPECT_EQ(boolTypes.count(words[1]), 0u);
                 }
                 break;
@@ -426,8 +429,9 @@ TEST_F(HeapSubpassInputTest, ChecksParameterOriginsAcrossCompilationUnits)
             SCOPED_TRACE(helper + entry);
             const auto result = compile({entry, helper});
             EXPECT_EQ(result.success, heapLoad == heapArgument) << result.log;
-            if (!result.success)
+            if (!result.success) {
                 EXPECT_NE(result.log.find("subpass input"), std::string::npos) << result.log;
+            }
         }
         // A single invalid caller must not be hidden by another valid caller.
         const std::string mixed = preamble + declarations +
