@@ -1968,6 +1968,17 @@ public:
     bool isTensorLayoutNV() const { return getBasicType() == EbtTensorLayoutNV; }
     bool isTensorViewNV() const { return getBasicType() == EbtTensorViewNV; }
 
+    template <typename F>
+    void traverse(F visitor) const
+    {
+        visitor(this);
+
+        const auto funct = [visitor](const TTypeLoc &tl) { return tl.type->traverse(visitor); };
+
+        if (isStruct())
+            std::for_each(structure->begin(), structure->end(), funct);
+    }
+
     // return true if this type contains any subtype which satisfies the given predicate.
     template <typename P>
     bool contains(P predicate) const

@@ -11677,10 +11677,8 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
                 int size;
                 if (!type->isStruct())
                     largestScalar = std::max(largestScalar, TIntermediate::getBaseAlignmentScalar(*type, size));
-                return false;
             };
-            for (const auto& member : typeList)
-                member.type->contains(visit);
+            blockType.traverse(visit);
 
             if (align < largestScalar)
                 error(loc, "must be at least the size of the largest scalar or component type in the block",
