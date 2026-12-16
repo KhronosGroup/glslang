@@ -91,6 +91,11 @@ struct StructMemberDebugInfo {
     spv::Id debugTypeOverride {0};
 };
 
+struct ParameterDebugInfo {
+    Id type = NoType;
+    bool hasLocation = true;
+};
+
 class Builder {
     class CompositeConstantKey {
     public:
@@ -523,8 +528,9 @@ public:
     Id makeDebugExpression();
     Id makeDebugDeclare(Id const debugLocalVariable, Id const pointer);
     Id makeDebugValue(Id const debugLocalVariable, Id const value);
-    Id makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes);
-    Id makeDebugFunction(Function* function, Id nameId, Id funcTypeId);
+    Id makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes,
+                             const std::vector<ParameterDebugInfo>& debugParams = {});
+    Id makeDebugFunction(Function* function, Id nameId, Id debugFuncType);
     Id makeDebugEntryPoint(Function* function, const char* compilerSignature, const char* commandLineArguments,
                            const char* currentWorkingDirectory = nullptr);
     Id makeDebugLexicalBlock(const char* filename, uint32_t line, uint32_t column);
@@ -534,7 +540,8 @@ public:
     // - The function definition
     // - The function parameters
     void setupFunctionDebugInfo(Function* function, const char* name, const std::vector<Id>& paramTypes,
-                                const std::vector<char const*>& paramNames);
+                                const std::vector<char const*>& paramNames,
+                                const std::vector<ParameterDebugInfo>& debugParams = {});
 
     // accelerationStructureNV type
     Id makeAccelerationStructureType();
@@ -620,6 +627,11 @@ public:
     bool isSpecConstant(Id resultId) const { return isSpecConstantOpCode(getOpCode(resultId)); }
     unsigned int getConstantScalar(Id resultId) const
         { return module.getInstruction(resultId)->getImmediateOperand(0); }
+    unsigned long long getConstantScalar64(Id resultId) const
+    {
+        return getConstantScalar(resultId) |
+               (static_cast<unsigned long long>(module.getInstruction(resultId)->getImmediateOperand(1)) << 32);
+    }
     StorageClass getStorageClass(Id resultId) const { return getTypeStorageClass(getTypeId(resultId)); }
 
     bool isVariableOpCode(Op opcode) const { return opcode == Op::OpVariable; }
@@ -798,7 +810,7 @@ public:
 
     // Create a global or function local or IO variable.
     Id createVariable(Decoration precision, StorageClass storageClass, Id type, const char* name = nullptr,
-        Id initializer = NoResult, bool const compilerGenerated = true);
+        Id initializer = NoResult, bool const compilerGenerated = true, Id debugTypeOverride = NoType);
 
     // Create an untyped global or function local or IO variable.
     Id createUntypedVariable(Decoration precision, StorageClass storageClass, const char* name = nullptr,
@@ -1065,6 +1077,7 @@ public:
     struct AccessChain {
         Id base;                       // for l-values, pointer to the base object, for r-values, the base object
         std::vector<Id> indexChain;
+        Id descriptorArrayOffset;      // flattened offset of a partially indexed descriptor array
         Id instr;                      // cache the instruction that generates this access chain
         std::vector<unsigned> swizzle; // each std::vector element selects the next GLSL component number
         Id component;                  // a dynamic component index, can coexist with a swizzle,

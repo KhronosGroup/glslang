@@ -1893,6 +1893,16 @@ public:
     virtual TIntermTyped*  getOuterArrayNode() const { return arraySizes->getOuterNode(); }
     virtual int getCumulativeArraySize()  const { return arraySizes->getCumulativeSize(); }
     bool isArrayOfArrays() const { return arraySizes != nullptr && arraySizes->getNumDims() > 1; }
+    // Descriptor arrays have a single physical array dimension in Vulkan.
+    // Include opaque GLSL function parameters as well as resources.
+    bool isVulkanDescriptorArray() const
+    {
+        if (!isArray() || qualifier.layoutDescriptorHeap)
+            return false;
+        return basicType == EbtSampler || basicType == EbtAccStruct || isTensorARM() ||
+            (basicType == EbtBlock && qualifier.isUniformOrBuffer() &&
+             !qualifier.isShaderRecord() && !qualifier.isPushConstant());
+    }
     virtual int getImplicitArraySize() const { return arraySizes->getImplicitSize(); }
     virtual const TArraySizes* getArraySizes() const { return arraySizes; }
     virtual       TArraySizes* getArraySizes()       { return arraySizes; }
