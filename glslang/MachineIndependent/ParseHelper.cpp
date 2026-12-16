@@ -585,9 +585,9 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
     if (index->getQualifier().isFrontEndConstant()) {
         if (index->getType().contains64BitInt()) {
             indexValue = index->getAsConstantUnion()->getConstArray()[0].getI64Const();
-        } else if (index->getType().getBasicType() == EbtUint) {
+        } else if (isTypeUnsignedInt(index->getType().getBasicType())) {
             indexValue = index->getAsConstantUnion()->getConstArray()[0].getUConst();
-        } else {
+        } else if (isTypeSignedInt(index->getType().getBasicType())) {
             indexValue = index->getAsConstantUnion()->getConstArray()[0].getIConst();
         }
     }
