@@ -1482,9 +1482,6 @@ protected:
     // maps from OpTypeXXX id to DebugTypeXXX id
     std::unordered_map<spv::Id, spv::Id> debugTypeIdLookup;
 
-    // maps signed specialization-constant ids to equivalent unsigned ids used by debug types
-    std::unordered_map<spv::Id, spv::Id> signedToUnsignedSpecConstantIds;
-
     // maps from OpFunction id to DebugFunction id
     std::unordered_map<spv::Id, spv::Id> debugFuncIdLookup;
 

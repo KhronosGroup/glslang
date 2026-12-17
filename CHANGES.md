@@ -7,6 +7,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 * Deprecate the HLSL front-end. It will be removed at the next major version.
   See issue #4210 for details.
+* Implement `GL_EXT_cooperative_vector`.
+* Preserve side effects of the `coopMatLoad` and `coopMatStore` element argument by evaluating it once.
 
 ## 16.7.0 2026-12-01
 

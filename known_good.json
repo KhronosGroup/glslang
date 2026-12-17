@@ -5,14 +5,14 @@
       "site" : "github",
       "subrepo" : "KhronosGroup/SPIRV-Tools",
       "subdir" : "External/spirv-tools",
-      "commit": "21a22b7a3133a4014ecff7da9100cb7eb83f51a1"
+      "commit": "233e5476792e94b8db96db8e6680e3d543537e91"
     },
     {
       "name" : "spirv-tools/external/spirv-headers",
       "site" : "github",
       "subrepo" : "KhronosGroup/SPIRV-Headers",
       "subdir" : "External/spirv-tools/external/spirv-headers",
-      "commit" : "fb7d5ab23313c09950e95d55d88366a2ce6f40c6"
+      "commit" : "7944ae8122329d77f6618b5984bd95335828eb1a"
     },
     {
       "name": "googletest",

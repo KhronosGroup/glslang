@@ -898,10 +898,7 @@ void main()
     EXPECT_EQ(counts["tensorViewNV"], 1u);
 }
 
-// DebugTypeVectorIdEXT requires an unsigned component count. GLSL permits a
-// signed specialization constant for vector<T, N>, so convert it to an
-// equivalent unsigned specialization constant for both the SPIR-V and debug
-// types.
+// The executable and debug types must both reference the declared signed count.
 TEST_F(SpvDebugInfoTest, LongVectorSignedSpecConstCountEmitsDebugTypeVectorIdEXT)
 {
     const std::string source = R"(
@@ -913,15 +910,29 @@ void main() {
     vector<float, N> value = vector<float, N>(1.0);
 }
 )";
-    std::string spirv = compileWithDebugInfo(source);
-    EXPECT_NE(spirv.find("TypeCooperativeVectorNV"), std::string::npos)
-        << "Expected the specialization-sized vector type in disassembly.\nSPIR-V:\n" << spirv;
-    EXPECT_NE(spirv.find("SpecConstantOp"), std::string::npos)
-        << "Expected a specialization-constant operation converting the signed count.\nSPIR-V:\n" << spirv;
-    EXPECT_NE(spirv.find("DebugTypeVectorIdEXT"), std::string::npos)
-        << "Expected DebugTypeVectorIdEXT with an unsigned specialization-constant count.\nSPIR-V:\n" << spirv;
-    EXPECT_EQ(spirv.find("@vector"), std::string::npos)
-        << "Signed specialization-constant counts should not require an opaque debug type.\nSPIR-V:\n" << spirv;
+    std::vector<uint32_t> spirv;
+    std::string error;
+    ASSERT_TRUE(compileToSpirvWithDebugInfo(source, spirv, error)) << error;
+
+    uint32_t signedIntType = 0;
+    uint32_t declaredCount = 0;
+    uint32_t vectorCount = 0;
+    uint32_t debugCount = 0;
+    for (size_t i = 5; i < spirv.size(); i += spirv[i] >> spv::WordCountShift) {
+        const auto opcode = static_cast<spv::Op>(spirv[i] & spv::OpCodeMask);
+        if (opcode == spv::Op::OpTypeInt && spirv[i + 2] == 32 && spirv[i + 3] == 1)
+            signedIntType = spirv[i + 1];
+        if (opcode == spv::Op::OpSpecConstant && spirv[i + 1] == signedIntType && spirv[i + 3] == 8)
+            declaredCount = spirv[i + 2];
+        if (opcode == spv::Op::OpTypeCooperativeVectorNV)
+            vectorCount = spirv[i + 3];
+        if (opcode == spv::Op::OpExtInst && spirv[i + 4] == NonSemanticShaderDebugInfoDebugTypeVectorIdEXT)
+            debugCount = spirv[i + 6];
+    }
+
+    ASSERT_NE(declaredCount, 0u);
+    EXPECT_EQ(vectorCount, declaredCount);
+    EXPECT_EQ(debugCount, declaredCount);
 }
 
 // There is no dedicated NonSemantic debug type for

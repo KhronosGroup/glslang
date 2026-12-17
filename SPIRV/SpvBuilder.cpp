@@ -682,20 +682,6 @@ Id Builder::makeCooperativeMatrixTypeWithSameShape(Id component, Id otherType)
 
 Id Builder::makeCooperativeVectorTypeNV(Id componentType, Id components)
 {
-    if (emitNonSemanticShaderDebugInfo) {
-        const Instruction* countType = module.getInstruction(getTypeId(components));
-        if (countType->getOpCode() == Op::OpTypeInt && countType->getImmediateOperand(1) != 0) {
-            auto converted = signedToUnsignedSpecConstantIds.find(components);
-            if (converted == signedToUnsignedSpecConstantIds.end()) {
-                assert(countType->getImmediateOperand(0) == 32);
-                const Id unsignedCount = createSpecConstantOp(Op::OpIAdd, makeUintType(32),
-                                                              {components, makeUintConstant(0)}, {});
-                converted = signedToUnsignedSpecConstantIds.emplace(components, unsignedCount).first;
-            }
-            components = converted->second;
-        }
-    }
-
     // try to find it
     Instruction* type;
     for (int t = 0; t < (int)groupedTypes[enumCast(Op::OpTypeCooperativeVectorNV)].size(); ++t) {
