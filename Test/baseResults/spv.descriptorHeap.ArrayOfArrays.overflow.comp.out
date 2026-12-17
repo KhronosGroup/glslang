@@ -1,0 +1,4 @@
+spv.descriptorHeap.ArrayOfArrays.overflow.comp
+ERROR: 0:11: flattened descriptor array size exceeds 32 bits
+
+SPIR-V is not generated for failed compile or link

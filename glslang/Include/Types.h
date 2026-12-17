@@ -1893,6 +1893,11 @@ public:
     virtual TIntermTyped*  getOuterArrayNode() const { return arraySizes->getOuterNode(); }
     virtual int getCumulativeArraySize()  const { return arraySizes->getCumulativeSize(); }
     bool isArrayOfArrays() const { return arraySizes != nullptr && arraySizes->getNumDims() > 1; }
+    // Only descriptor leaves in heap views use a flattened array type.
+    bool isDescriptorHeapArray() const
+    {
+        return isArray() && qualifier.layoutDescriptorHeap && qualifier.descriptorHeapDescriptorNode;
+    }
     virtual int getImplicitArraySize() const { return arraySizes->getImplicitSize(); }
     virtual const TArraySizes* getArraySizes() const { return arraySizes; }
     virtual       TArraySizes* getArraySizes()       { return arraySizes; }
@@ -2029,6 +2034,15 @@ public:
     virtual bool containsUnsizedArray() const
     {
         return contains([](const TType* t) { return t->isUnsizedArray(); } );
+    }
+
+    // A buffer descriptor with a runtime-sized payload must retain its
+    // heap access path even when it is nested inside a structure.
+    bool containsRuntimeSizedBuffer() const
+    {
+        return isStruct() && contains([](const TType* member) {
+            return member->getQualifier().isBufferType() && member->containsUnsizedArray();
+        });
     }
 
     virtual bool containsOpaque() const
@@ -2220,8 +2234,9 @@ public:
             int lastMember = (int)structure->size() - 1;
             for (int i = 0; i < lastMember; ++i)
                 (*structure)[i].type->adoptImplicitArraySizes(false);
-            // implement the "last member of an SSBO" policy
-            (*structure)[lastMember].type->adoptImplicitArraySizes(getQualifier().storage == EvqBuffer);
+            // A buffer_type parameter retains the runtime-sized tail of the SSBO.
+            (*structure)[lastMember].type->adoptImplicitArraySizes(getQualifier().storage == EvqBuffer ||
+                                                                    getQualifier().isBufferType());
         }
     }
 

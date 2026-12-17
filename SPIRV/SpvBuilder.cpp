@@ -895,7 +895,8 @@ Id Builder::makeFunctionType(Id returnType, const std::vector<Id>& paramTypes)
     return type->getResultId();
 }
 
-Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes)
+Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes,
+                                  const std::vector<ParameterDebugInfo>& debugParams)
 {
     assert(getDebugType(returnType) != NoType);
 
@@ -906,13 +907,18 @@ Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTyp
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeFunction);
     type->addIdOperand(makeUintConstant(NonSemanticShaderDebugInfoFlagIsPublic));
     type->addIdOperand(getDebugType(returnType));
-    for (auto const paramType : paramTypes) {
-        if (isPointerType(paramType) || isArrayType(paramType)) {
+    for (size_t p = 0; p < paramTypes.size(); ++p) {
+        const Id paramType = paramTypes[p];
+        // Heap variants pass an untyped base pointer as a value. Only create
+        // its debug type when a function actually needs to describe it.
+        if (isUntypedPointerType(paramType) && getDebugType(paramType) == NoType)
+            debugTypeIdLookup[paramType] = makePointerDebugType(getTypeStorageClass(paramType), NoType);
+        if (p < debugParams.size() && debugParams[p].type != NoType)
+            type->addIdOperand(debugParams[p].type);
+        else if (isPointerType(paramType) || isArrayType(paramType))
             type->addIdOperand(getDebugType(getContainedTypeId(paramType)));
-        }
-        else {
+        else
             type->addIdOperand(getDebugType(paramType));
-        }
     }
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
@@ -1429,7 +1435,9 @@ Id Builder::makeOpaqueDebugType(char const* const name)
 
 Id Builder::makePointerDebugType(StorageClass storageClass, Id const baseType)
 {
-    const Id debugBaseType = getDebugType(baseType);
+    // Untyped pointers have no SPIR-V pointee type. DebugInfoNone is the valid
+    // debug operand for that unknown type; NoType itself is not a valid ID.
+    const Id debugBaseType = baseType == NoType ? makeDebugInfoNone() : getDebugType(baseType);
     if (!debugBaseType) {
         return makeDebugInfoNone();
     }
@@ -2890,21 +2898,23 @@ Function* Builder::makeFunctionEntry(Decoration precision, Id returnType, const 
 }
 
 void Builder::setupFunctionDebugInfo(Function* function, const char* name, const std::vector<Id>& paramTypes,
-                                     const std::vector<char const*>& paramNames)
+                                     const std::vector<char const*>& paramNames,
+                                     const std::vector<ParameterDebugInfo>& debugParams)
 {
 
     if (!emitNonSemanticShaderDebugInfo)
         return;
 
     Id nameId = getStringId(unmangleFunctionName(name));
-    Id funcTypeId = function->getFuncTypeId();
-    assert(getDebugType(funcTypeId) != NoType);
+    // Different source shapes can share the same physical function type.
+    const Id debugFuncType = debugParams.empty() ? getDebugType(function->getFuncTypeId())
+        : makeDebugFunctionType(function->getReturnType(), paramTypes, debugParams);
     Id funcId = function->getId();
 
     assert(funcId != 0);
 
     // Make the debug function instruction
-    Id debugFuncId = makeDebugFunction(function, nameId, funcTypeId);
+    Id debugFuncId = makeDebugFunction(function, nameId, debugFuncType);
     debugFuncIdLookup[funcId] = debugFuncId;
     currentDebugScopeId.push(debugFuncId);
 
@@ -2924,7 +2934,11 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
             }
 
             auto const& paramName = paramNames[p];
-            auto const debugLocalVariableId = createDebugLocalVariable(getDebugType(paramTypeId), paramName, p + 1);
+            const auto info = p < debugParams.size() ? debugParams[p] : ParameterDebugInfo{};
+            const Id debugType = info.type != NoType ? info.type : getDebugType(paramTypeId);
+            auto const debugLocalVariableId = createDebugLocalVariable(debugType, paramName, p + 1);
+            if (!info.hasLocation)
+                continue;
             auto const paramId = static_cast<Id>(firstParamId + p);
 
             if (passByRef) {
@@ -2940,12 +2954,11 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
         currentDebugScopeId.pop();
 }
 
-Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id funcTypeId)
+Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id debugFuncType)
 {
     assert(function != nullptr);
     assert(nameId != 0);
-    assert(funcTypeId != 0);
-    assert(getDebugType(funcTypeId) != NoType);
+    assert(debugFuncType != NoType);
 
     Id funcId = getUniqueId();
     auto type = new Instruction(funcId, makeVoidType(), Op::OpExtInst);
@@ -2953,7 +2966,7 @@ Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugFunction);
     type->addIdOperand(nameId);
-    type->addIdOperand(getDebugType(funcTypeId));
+    type->addIdOperand(debugFuncType);
     type->addIdOperand(makeDebugSource(currentFileId)); // TODO: This points to file of definition instead of declaration
     type->addIdOperand(makeUintConstant(currentLine)); // TODO: This points to line of definition instead of declaration
     type->addIdOperand(makeUintConstant(0)); // column
@@ -4860,6 +4873,7 @@ void Builder::clearAccessChain()
 {
     accessChain.base = NoResult;
     accessChain.indexChain.clear();
+    accessChain.descriptorArrayOffset = NoResult;
     accessChain.instr = NoResult;
     accessChain.swizzle.clear();
     accessChain.component = NoResult;
@@ -5091,17 +5105,18 @@ Id Builder::accessChainGetLValue()
 // comment in header
 Id Builder::accessChainGetInferredType()
 {
-    // anything to operate on?
-    // for untyped pointer, it may be remapped to a descriptor heap.
-    // for descriptor heap, its base data type will be determined later,
-    // according to load/store results' types.
-    if (accessChain.base == NoResult || isUntypedPointer(accessChain.base) ||
-    !accessChain.descHeapInfo.descHeapIndexChain.empty())
+    if (accessChain.base == NoResult)
         return NoType;
-    Id type = getTypeId(accessChain.base);
-    // do initial dereference
-    if (! accessChain.isRValue)
-        type = getContainedTypeId(type);
+    // OpBufferPointerEXT supplies a typed pointer into the payload even though
+    // the heap base is untyped. Use its pointee for boolean conversions.
+    Id type = accessChain.descHeapInfo.descTy;
+    if (type == NoType) {
+        if (isUntypedPointer(accessChain.base))
+            return NoType;
+        type = getTypeId(accessChain.base);
+        if (!accessChain.isRValue)
+            type = getContainedTypeId(type);
+    }
 
     // dereference each index
     for (auto it = accessChain.indexChain.cbegin(); it != accessChain.indexChain.cend(); ++it) {
