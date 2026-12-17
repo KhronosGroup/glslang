@@ -1,0 +1,7 @@
+spv.noLinkMissingBody.error.comp
+ERROR: 0:14: 'missingBody' : no function definition (body) found 
+ERROR: 0:20: 'missingElementOp' : no function definition (body) found 
+ERROR: 2 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link

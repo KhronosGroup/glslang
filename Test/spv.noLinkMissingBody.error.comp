@@ -1,0 +1,21 @@
+#version 450 core
+#extension GL_KHR_memory_scope_semantics : enable
+#extension GL_KHR_cooperative_matrix : enable
+#extension GL_EXT_shader_explicit_arithmetic_types : enable
+#extension GL_NV_cooperative_matrix2 : enable
+
+// Compiled without linking, so these prototypes never get a body. SPIR-V
+// generation has no function to call for either use below.
+float missingBody(float a);
+float16_t missingElementOp(const in uint32_t row, const in uint32_t col, const in float16_t x);
+
+float callMissingBody(float a)
+{
+    return missingBody(a);
+}
+
+void passMissingElementOp()
+{
+    coopmat<float16_t, gl_ScopeWorkgroup, 64, 32, gl_MatrixUseAccumulator> acc;
+    coopMatPerElementNV(acc, acc, missingElementOp);
+}
