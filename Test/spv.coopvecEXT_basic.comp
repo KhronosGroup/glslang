@@ -1,0 +1,61 @@
+#version 450 core
+#extension GL_EXT_cooperative_vector : require
+#extension GL_AMD_gpu_shader_half_float : require
+
+layout(local_size_x = 1) in;
+
+layout(set = 0, binding = 0) readonly buffer MatrixBuffer {
+    float data[];
+} matrixBuffer;
+
+layout(set = 0, binding = 1) readonly buffer BiasBuffer {
+    float data[];
+} biasBuffer;
+
+layout(set = 0, binding = 2) buffer AccumulatorBuffer {
+    float data[];
+} accumulatorBuffer;
+
+coopvecmatEXT<gl_ComponentTypeFloat32EXT, 4, 4, gl_MatrixUseA> matrix;
+coopvecmatEXT<gl_ComponentTypeFloat32EXT, 4, 4, gl_MatrixUseAccumulator> accumulator;
+
+struct VectorResultHolder {
+    vec4 value;
+};
+
+void main()
+{
+    vec4 inputVector = vec4(1.0);
+    vec4 result;
+    vec4 resultArray[2];
+    VectorResultHolder resultHolder;
+    uint sideEffectElement = 0;
+    vec4 biasVector = vec4(biasBuffer.data[0], biasBuffer.data[1],
+                           biasBuffer.data[2], biasBuffer.data[3]);
+    ivec4 signedBiasVector = ivec4(1);
+
+    // This shader intentionally does not enable GL_EXT_long_vector or any
+    // explicit-arithmetic-type extension. It exercises ordinary GLSL vector
+    // overload matching independently of those extensions.
+    coopVecMatrixLoadEXT(matrix, matrixBuffer.data, 0u, 4,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(matrix, matrixBuffer.data, sideEffectElement++, 4,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatMulEXT(result, matrix, inputVector, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulAddEXT(result, matrix, inputVector, gl_ComponentTypeFloat32EXT,
+                        biasVector);
+    coopVecMatMulAddEXT(result, matrix, inputVector, gl_ComponentTypeFloat32EXT,
+                        signedBiasVector);
+    coopVecMatMulEXT(resultArray[gl_LocalInvocationIndex], matrix, inputVector,
+                     gl_ComponentTypeFloat32EXT);
+    coopVecMatMulAddEXT(resultHolder.value, matrix, inputVector, gl_ComponentTypeFloat32EXT,
+                        biasVector);
+
+    f16vec4 left = f16vec4(1.0HF);
+    f16vec4 right = f16vec4(2.0HF);
+    coopVecOuterProductEXT(accumulator, left, right);
+    coopVecMatrixAccumulateEXT(accumulator, accumulatorBuffer.data, 0u, 4,
+                               gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+    coopVecMatrixAccumulateEXT(accumulator, accumulatorBuffer.data, sideEffectElement++, 4,
+                               gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+}

@@ -5464,6 +5464,40 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "const int gl_ComponentTypeFloatE5M2NV              = 1000491003;\n"
             "\n"
             );
+
+        // The array element types of these declarations are placeholders.
+        // Function matching accepts any scalar or vector array element type
+        // in the positions permitted by GL_EXT_cooperative_vector.
+        commonBuiltins.append(
+            "void coopVecMatrixLoadEXT(out coopvecmatEXT, const uint[], uint, uint, int, bool);\n"
+            "void coopVecMatrixLoadEXT(out coopvecmatEXT, const uint[], uint64_t, uint, int, bool);\n"
+            "void coopVecMatMulEXT(out vector, coopvecmatEXT, vector, int);\n"
+            "void coopVecMatMulAddEXT(out vector, coopvecmatEXT, vector, int, vector);\n"
+            "void coopVecOuterProductEXT(out coopvecmatEXT, const vector, const vector);\n"
+            "void coopVecMatrixAccumulateEXT(coopvecmatEXT, uint[], uint, uint, int);\n"
+            "void coopVecMatrixAccumulateEXT(coopvecmatEXT, uint[], uint64_t, uint, int);\n"
+            "\n"
+            "const int gl_ComponentTypeFloat16EXT                = 0;\n"
+            "const int gl_ComponentTypeFloat32EXT                = 1;\n"
+            "const int gl_ComponentTypeFloat64EXT                = 2;\n"
+            "const int gl_ComponentTypeSignedInt8EXT             = 3;\n"
+            "const int gl_ComponentTypeSignedInt16EXT            = 4;\n"
+            "const int gl_ComponentTypeSignedInt32EXT            = 5;\n"
+            "const int gl_ComponentTypeSignedInt64EXT            = 6;\n"
+            "const int gl_ComponentTypeUnsignedInt8EXT           = 7;\n"
+            "const int gl_ComponentTypeUnsignedInt16EXT          = 8;\n"
+            "const int gl_ComponentTypeUnsignedInt32EXT          = 9;\n"
+            "const int gl_ComponentTypeUnsignedInt64EXT          = 10;\n"
+            "const int gl_ComponentTypeSignedInt8PackedEXT       = 1000491000;\n"
+            "const int gl_ComponentTypeUnsignedInt8PackedEXT     = 1000491001;\n"
+            "const int gl_ComponentTypeFloatE4M3EXT              = 1000491002;\n"
+            "const int gl_ComponentTypeFloatE5M2EXT              = 1000491003;\n"
+            "\n"
+            "const int gl_CooperativeVectorMatrixLayoutRowMajorEXT           = 0;\n"
+            "const int gl_CooperativeVectorMatrixLayoutColumnMajorEXT        = 1;\n"
+            "const int gl_CooperativeVectorMatrixLayoutInferencingOptimalEXT = 2;\n"
+            "const int gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT    = 3;\n"
+            "\n");
     }
 
     //============================================================================
@@ -10474,6 +10508,20 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
         }
 
         {
+            auto coopVecExtCallback = [](const char *name) -> std::vector<const char *> {
+                std::vector<const char *> ret{E_GL_EXT_cooperative_vector};
+                if (strstr(name, "u641;") != nullptr)
+                    ret.push_back(E_GL_EXT_shader_64bit_indexing);
+                return ret;
+            };
+            symbolTable.setFunctionExtensionsCallback("coopVecMatrixLoadEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatMulEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatMulAddEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecOuterProductEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatrixAccumulateEXT", coopVecExtCallback);
+        }
+
+        {
           symbolTable.setFunctionExtensions("bitcastQCOM", 1, &E_GL_QCOM_cooperative_matrix_conversion);
           symbolTable.setFunctionExtensions("extractSubArrayQCOM", 1, &E_GL_QCOM_cooperative_matrix_conversion);
           symbolTable.setFunctionExtensions("vectorToCoopmatQCOM", 1, &E_GL_QCOM_cooperative_matrix_conversion);
@@ -11808,6 +11856,11 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
         symbolTable.relateToOperator("coopVecStoreNV",               EOpCooperativeVectorStoreNV);
         symbolTable.relateToOperator("coopVecOuterProductAccumulateNV", EOpCooperativeVectorOuterProductAccumulateNV);
         symbolTable.relateToOperator("coopVecReduceSumAccumulateNV",    EOpCooperativeVectorReduceSumAccumulateNV);
+        symbolTable.relateToOperator("coopVecMatrixLoadEXT", EOpCooperativeVectorMatrixLoadEXT);
+        symbolTable.relateToOperator("coopVecMatMulEXT", EOpCooperativeVectorMatrixMulEXT);
+        symbolTable.relateToOperator("coopVecMatMulAddEXT", EOpCooperativeVectorMatrixMulAddEXT);
+        symbolTable.relateToOperator("coopVecOuterProductEXT", EOpCooperativeVectorOuterProductEXT);
+        symbolTable.relateToOperator("coopVecMatrixAccumulateEXT", EOpCooperativeVectorMatrixAccumulateEXT);
     }
 
     switch(language) {

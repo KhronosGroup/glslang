@@ -1,0 +1,147 @@
+#version 450 core
+#extension GL_EXT_cooperative_vector : require
+#extension GL_EXT_long_vector : require
+#extension GL_EXT_shader_explicit_arithmetic_types : require
+
+layout(local_size_x = 1) in;
+
+layout(set = 0, binding = 0) buffer DataBuffer {
+    float data[];
+} dataBuffer;
+
+layout(set = 0, binding = 1) buffer VectorDataBuffer {
+    vec2 data[];
+} vectorDataBuffer;
+
+layout(set = 0, binding = 2) readonly buffer ParameterBuffer {
+    int dynamicInterpretation;
+} parameters;
+
+layout(set = 0, binding = 3) writeonly buffer WriteOnlyBuffer {
+    float data[];
+} writeOnlyBuffer;
+
+layout(set = 0, binding = 4) readonly buffer ReadOnlyBuffer {
+    float data[];
+} readOnlyBuffer;
+
+shared float sharedData[64];
+
+coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> globalMatrix;
+
+void main()
+{
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> matrixA;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseAccumulator> accumulator;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 3, 5, gl_MatrixUseA> matrix3x5;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 3, 9, gl_MatrixUseA> matrix3x9;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 3, 5, gl_MatrixUseAccumulator> accumulator3x5;
+
+    coopvecmatEXT<11, 4, 4, gl_MatrixUseA> badComponentType;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 0, 4, gl_MatrixUseA> zeroRows;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 0, gl_MatrixUseA> zeroColumns;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, -1, gl_MatrixUseA> negativeColumns;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, 1> badUse;
+    coopvecmatEXT missingTypeParameters;
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4> missingTypeParameter;
+
+    coopVecMatrixLoadEXT(accumulator, dataBuffer.data, 0u, 4u,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(matrixA, sharedData, 0u, 4u,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(matrixA, dataBuffer.data, 0u, 4u, parameters.dynamicInterpretation, false);
+    coopVecMatrixLoadEXT(matrixA, dataBuffer.data, 0u, 4u, 17, false);
+    coopVecMatrixLoadEXT(matrixA, dataBuffer.data, 0u, 4u,
+                         gl_CooperativeVectorMatrixLayoutColumnMajorEXT, true);
+    coopVecMatrixLoadEXT(matrixA, dataBuffer.data, 0u, 4u,
+                         gl_CooperativeVectorMatrixLayoutInferencingOptimalEXT,
+                         gl_LocalInvocationIndex != 0);
+    coopVecMatrixLoadEXT(matrixA, dataBuffer.data, uint64_t(0), 4u,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(matrixA, writeOnlyBuffer.data, 0u, 4u,
+                         gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+
+    vec2 wrongResult;
+    vec4 input4 = vec4(1.0);
+    vec3 input3 = vec3(1.0);
+    bvec4 boolVector = bvec4(true);
+    coopVecMatMulEXT(wrongResult, matrixA, input4, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(boolVector, matrixA, input4, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(input4, matrixA, boolVector, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(input3, matrix3x5, input3, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(input3, matrix3x5, input3, parameters.dynamicInterpretation);
+    coopVecMatMulEXT(input3, matrix3x5, input3, 17);
+    coopVecMatMulEXT(input3, matrix3x5, ivec2(1), gl_ComponentTypeSignedInt8PackedEXT);
+    coopVecMatMulEXT(input3, matrix3x9, uvec2(1), gl_ComponentTypeSignedInt8PackedEXT);
+
+    coopVecMatMulAddEXT(input3, matrix3x5, vector<float, 5>(1.0), gl_ComponentTypeFloat32EXT,
+                        1.0);
+    coopVecMatMulAddEXT(input3, matrix3x5, vector<float, 5>(1.0), gl_ComponentTypeFloat32EXT,
+                        bvec3(true));
+    coopVecMatMulAddEXT(input3, matrix3x5, vector<float, 5>(1.0), gl_ComponentTypeFloat32EXT,
+                        input4);
+    coopVecMatMulAddEXT(input3, matrix3x5, vector<float, 5>(1.0), gl_ComponentTypeFloat32EXT,
+                        input3);
+
+    coopVecOuterProductEXT(matrixA, input3, input3);
+    coopVecOuterProductEXT(accumulator3x5, input4, input3);
+    coopVecOuterProductEXT(accumulator3x5, input3, ivec4(1));
+    coopVecOuterProductEXT(accumulator, boolVector, boolVector);
+
+    coopVecMatrixAccumulateEXT(matrixA, dataBuffer.data, 0u, 4u,
+                               gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+    coopVecMatrixAccumulateEXT(accumulator, sharedData, 0u, 4u,
+                               gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+    coopVecMatrixAccumulateEXT(accumulator, dataBuffer.data, 0u, 4u, parameters.dynamicInterpretation);
+    coopVecMatrixAccumulateEXT(accumulator, dataBuffer.data, 0u, 4u, 17);
+    coopVecMatrixAccumulateEXT(accumulator, readOnlyBuffer.data, uint64_t(0), 4u,
+                               gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+
+    matrixA = coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA>(globalMatrix);
+    float component = matrixA[0];
+    matrixA + globalMatrix;
+    matrixA += globalMatrix;
+    -matrixA;
+    bool equal = matrixA == globalMatrix;
+    matrixA = accumulator;
+    matrixA = bvec2(true) ? globalMatrix : matrixA;
+    matrixA = true ? accumulator : matrixA;
+}
+
+shared coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> badSharedMatrix;
+uniform coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> badUniformMatrix;
+
+struct MatrixContainer {
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> matrix;
+};
+shared MatrixContainer badSharedContainer;
+uniform coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> badUniformMatrices[2];
+
+layout(set = 0, binding = 5) buffer BadMatrixBuffer {
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> matrix;
+} badMatrixBuffer;
+
+layout(binding = 6) buffer MemberAccess {
+    readonly float readOnlyData[16];
+    writeonly float writeOnlyData[16];
+    vec4 nestedData[2][4];
+} members;
+
+void invalidOperands()
+{
+    MatrixContainer x, y;
+    MatrixContainer containers[2];
+    bool equal = x == y;
+    bool different = containers != containers;
+
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> matrices[2];
+    coopvecmatEXT<gl_ComponentTypeFloat32EXT, 4, 4, gl_MatrixUseAccumulator> accumulator;
+    vec4 vectors[2];
+    coopVecMatMulEXT(vectors, globalMatrix, vectors[0], gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(vectors[0], globalMatrix, vectors, gl_ComponentTypeFloat32EXT);
+    coopVecMatMulEXT(vectors[0], matrices, vectors[0], gl_ComponentTypeFloat32EXT);
+    coopVecMatrixLoadEXT(matrices, dataBuffer.data, 0u, 4u, gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(globalMatrix, members.nestedData, 0u, 4u, gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixLoadEXT(globalMatrix, members.writeOnlyData, 0u, 4u, gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatrixAccumulateEXT(accumulator, members.readOnlyData, 0u, 4u, gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+}

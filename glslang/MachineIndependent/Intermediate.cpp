@@ -884,6 +884,11 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
         op != glslang::EOpCompositeConstructCoopMatQCOM)
         return nullptr;
 
+    // Cooperative-vector matrix types do not have conversions or
+    // constructors.
+    if (type.isCoopVecMatEXT() || node->getType().isCoopVecMatEXT())
+        return nullptr;
+
     if (node->getType().isTensorLayoutNV() ||
         node->getType().isTensorViewNV())
         return nullptr;
@@ -3380,14 +3385,17 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
     node.setType(left->getType());
     node.getWritableType().getQualifier().clear();
 
+    // Cooperative-vector matrix values only support exact-type assignment.
+    if (left->getType().isCoopVecMatEXT() || right->getType().isCoopVecMatEXT())
+        return op == EOpAssign && left->getType() == right->getType();
+
     // Composite and opaque types don't having pending operator changes, e.g.,
     // array, structure, and samplers.  Just establish final type and correctness.
     if (left->isArray() || left->getBasicType() == EbtStruct || left->getBasicType() == EbtSampler) {
         switch (op) {
         case EOpEqual:
         case EOpNotEqual:
-            if (left->getBasicType() == EbtSampler) {
-                // can't compare samplers
+            if (left->getBasicType() == EbtSampler || left->getType().containsCoopVecMatEXT()) {
                 return false;
             } else {
                 // Promote to conditional

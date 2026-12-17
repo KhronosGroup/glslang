@@ -3601,8 +3601,6 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                                                             // SPIR-V, for an out parameter
     std::vector<spv::Id> temporaryLvalues;                  // temporaries to pass, as proxies for complexLValues
     std::vector<const glslang::TType*> complexLvalueTypes;
-    spv::Builder::AccessChain tensorReadResultLValue = {};
-    tensorReadResultLValue.base = spv::NoResult;            // deferred tensorReadARM out-arg store target
 
     auto resultType = [&invertedType, &node, this](){
         if (invertedType != spv::NoType) {
@@ -4148,6 +4146,11 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
     case glslang::EOpCooperativeVectorStoreNV:
     case glslang::EOpCooperativeVectorOuterProductAccumulateNV:
     case glslang::EOpCooperativeVectorReduceSumAccumulateNV:
+    case glslang::EOpCooperativeVectorMatrixLoadEXT:
+    case glslang::EOpCooperativeVectorMatrixMulEXT:
+    case glslang::EOpCooperativeVectorMatrixMulAddEXT:
+    case glslang::EOpCooperativeVectorOuterProductEXT:
+    case glslang::EOpCooperativeVectorMatrixAccumulateEXT:
         noReturnValue = true;
         break;
     case glslang::EOpBeginInvocationInterlock:
@@ -4366,13 +4369,34 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
     glslang::TIntermSequence& glslangOperands = node->getSequence();
     std::vector<spv::Id> operands;
     std::vector<spv::IdImmediate> memoryAccessOperands;
+    spv::Builder::AccessChain resultLValue = {};
     if (node->getOp() == glslang::EOpAbortEXT) {
         createAbortEXT(glslangOperands);
         return false;
     }
+    const bool isCoopMatMemory = node->getOp() == glslang::EOpCooperativeMatrixLoad ||
+                                 node->getOp() == glslang::EOpCooperativeMatrixStore ||
+                                 node->getOp() == glslang::EOpCooperativeMatrixLoadNV ||
+                                 node->getOp() == glslang::EOpCooperativeMatrixStoreNV ||
+                                 node->getOp() == glslang::EOpCooperativeMatrixLoadTensorNV ||
+                                 node->getOp() == glslang::EOpCooperativeMatrixStoreTensorNV;
+    const bool isCoopVecExtMemory = node->getOp() == glslang::EOpCooperativeVectorMatrixLoadEXT ||
+                                    node->getOp() == glslang::EOpCooperativeVectorMatrixAccumulateEXT;
+    int foldedPointerArg = -1;
+    if (isCoopMatMemory || isCoopVecExtMemory)
+        foldedPointerArg = 1;
+    const int foldedElementArg = foldedPointerArg < 0 ? -1 : foldedPointerArg + 1;
     for (int arg = 0; arg < (int)glslangOperands.size(); ++arg) {
+        // Some GLSL memory built-ins take an array and a separate element
+        // operand, while their SPIR-V instructions take a pointer to that
+        // element. The element is evaluated while processing the pointer, so
+        // skip its original argument slot before traversing it a second time.
+        if (arg == foldedElementArg)
+            continue;
+
         // special case l-value operands; there are just a few
         bool lvalue = false;
+        bool isResultArg = false;
         switch (node->getOp()) {
         case glslang::EOpModf:
             if (arg == 1)
@@ -4545,6 +4569,22 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
             if (arg == 1)
                 lvalue = true;
             break;
+        case glslang::EOpCooperativeVectorMatrixLoadEXT:
+            if (arg == 0 || arg == 1)
+                lvalue = true;
+            break;
+        case glslang::EOpCooperativeVectorOuterProductEXT:
+            if (arg == 0)
+                lvalue = true;
+            break;
+        case glslang::EOpCooperativeVectorMatrixMulEXT:
+        case glslang::EOpCooperativeVectorMatrixMulAddEXT:
+            isResultArg = arg == 0;
+            break;
+        case glslang::EOpCooperativeVectorMatrixAccumulateEXT:
+            if (arg == 1)
+                lvalue = true;
+            break;
         case glslang::EOpCooperativeMatrixReduceNV:
         case glslang::EOpCooperativeMatrixPerElementOpNV:
         case glslang::EOpCooperativeMatrixTransposeNV:
@@ -4568,8 +4608,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                 lvalue = true;
             break;
         case glslang::EOpTensorReadARM:
-            if (arg == 2)
-                lvalue = true;
+            isResultArg = arg == 2;
             break;
         default:
             break;
@@ -4580,33 +4619,31 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
         else
             glslangOperands[arg]->traverse(this);
 
-        bool isCoopMat = node->getOp() == glslang::EOpCooperativeMatrixLoad ||
-                         node->getOp() == glslang::EOpCooperativeMatrixStore ||
-                         node->getOp() == glslang::EOpCooperativeMatrixLoadNV ||
-                         node->getOp() == glslang::EOpCooperativeMatrixStoreNV ||
-                         node->getOp() == glslang::EOpCooperativeMatrixLoadTensorNV ||
-                         node->getOp() == glslang::EOpCooperativeMatrixStoreTensorNV;
+        if (isResultArg) {
+            // Keep the destination's swizzle, alignment, and memory qualifiers for the result store.
+            resultLValue = builder.getAccessChain();
+            operands.push_back(spv::NoResult);
+            continue;
+        }
+
         bool isCoopVec = node->getOp() == glslang::EOpCooperativeVectorLoadNV ||
                          node->getOp() == glslang::EOpCooperativeVectorStoreNV;
-        if (isCoopMat || isCoopVec) {
+        if (arg == foldedPointerArg) {
+            // Fold the element into the pointer passed to the SPIR-V instruction.
+            spv::Builder::AccessChain save = builder.getAccessChain();
+            builder.clearAccessChain();
+            glslangOperands[foldedElementArg]->traverse(this);
+            spv::Id elementId = accessChainLoad(glslangOperands[foldedElementArg]->getAsTyped()->getType());
+            builder.setAccessChain(save);
+            builder.accessChainPush(elementId, TranslateCoherent(glslangOperands[arg]->getAsTyped()->getType()),
+                                    glslangOperands[arg]->getAsTyped()->getType().getBufferReferenceAlignment());
+        }
+        if (!isCoopVecExtMemory && (isCoopMatMemory || isCoopVec)) {
 
             if (arg == 1) {
                 spv::Builder::AccessChain::CoherentFlags coherentFlags {};
                 unsigned int alignment {};
-                if (isCoopMat) {
-                    // fold "element" parameter into the access chain
-                    spv::Builder::AccessChain save = builder.getAccessChain();
-                    builder.clearAccessChain();
-                    glslangOperands[2]->traverse(this);
-
-                    spv::Id elementId = accessChainLoad(glslangOperands[2]->getAsTyped()->getType());
-
-                    builder.setAccessChain(save);
-
-                    // Point to the first element of the array.
-                    builder.accessChainPush(elementId,
-                        TranslateCoherent(glslangOperands[arg]->getAsTyped()->getType()),
-                                          glslangOperands[arg]->getAsTyped()->getType().getBufferReferenceAlignment());
+                if (isCoopMatMemory) {
                     coherentFlags = builder.getAccessChain().coherentFlags;
                     alignment = builder.getAccessChain().alignment;
                 } else {
@@ -4642,8 +4679,6 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                     memoryAccessOperands.push_back(spv::IdImmediate(true,
                         builder.makeUintConstant(TranslateMemoryScope(coherentFlags))));
                 }
-            } else if (isCoopMat && arg == 2) {
-                continue;
             }
         }
 
@@ -4661,17 +4696,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
                     builder.accessChainGetInferredType(), "swizzleTemp"));
                 operands.push_back(temporaryLvalues.back());
             } else {
-                if (node->getOp() == glslang::EOpTensorReadARM && arg == 2) {
-                    // tensorReadARM stores the result after emitting the op, so keep the
-                    // original l-value access chain and avoid materializing a transient
-                    // pointer that may not preserve descriptor-heap indexing.
-                    tensorReadResultLValue = builder.getAccessChain();
-                    // Keep the operand slot so optional tensor operands keep their
-                    // existing indices in the later lowering logic.
-                    operands.push_back(spv::NoResult);
-                } else {
-                    operands.push_back(builder.accessChainGetLValue());
-                }
+                operands.push_back(builder.accessChainGetLValue());
             }
             lvalueCoherentFlags = builder.getAccessChain().coherentFlags;
             lvalueCoherentFlags |= TranslateCoherent(glslangOperands[arg]->getAsTyped()->getType());
@@ -5177,6 +5202,73 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
         idImmOps.push_back(spv::IdImmediate(true, operands[0])); // A
         builder.createNoResultOp(spv::Op::OpCooperativeVectorReduceSumAccumulateNV, idImmOps);
         result = 0;
+    } else if (node->getOp() == glslang::EOpCooperativeVectorMatrixLoadEXT) {
+        builder.addCapability(spv::Capability::CooperativeVectorEXT);
+        builder.addExtension(spv::E_SPV_EXT_cooperative_vector);
+
+        std::vector<spv::Id> idOps{
+            operands[1], // Pointer
+            operands[3], // Memory Layout
+            operands[4], // Transpose
+            operands[2], // Matrix Stride
+        };
+        spv::Id typeId = builder.getContainedTypeId(builder.getTypeId(operands[0]));
+        assert(builder.isCooperativeVectorMatrixTypeEXT(typeId));
+        spv::Id loaded = builder.createOp(spv::Op::OpCooperativeVectorMatrixLoadEXT, typeId, idOps);
+        builder.createStore(loaded, operands[0]);
+        result = 0;
+    } else if (node->getOp() == glslang::EOpCooperativeVectorMatrixMulEXT ||
+               node->getOp() == glslang::EOpCooperativeVectorMatrixMulAddEXT) {
+        builder.addCapability(spv::Capability::CooperativeVectorEXT);
+        builder.addExtension(spv::E_SPV_EXT_cooperative_vector);
+
+        const bool isMulAdd = node->getOp() == glslang::EOpCooperativeVectorMatrixMulAddEXT;
+        auto matrixOperands = spv::CooperativeMatrixOperandsMask::MaskNone;
+        if (isTypeSignedInt(glslangOperands[2]->getAsTyped()->getBasicType()))
+            addMask(matrixOperands, spv::CooperativeMatrixOperandsMask::MatrixBSignedComponentsKHR);
+        if (isMulAdd && isTypeSignedInt(glslangOperands[4]->getAsTyped()->getBasicType()))
+            addMask(matrixOperands, spv::CooperativeMatrixOperandsMask::MatrixCSignedComponentsKHR);
+        if (isTypeSignedInt(glslangOperands[0]->getAsTyped()->getBasicType()))
+            addMask(matrixOperands, spv::CooperativeMatrixOperandsMask::MatrixResultSignedComponentsKHR);
+
+        std::vector<spv::IdImmediate> idImmOps;
+        idImmOps.emplace_back(true, operands[1]); // Matrix
+        idImmOps.emplace_back(true, operands[2]); // Input
+        idImmOps.emplace_back(true, operands[3]); // Input Interpretation
+        if (isMulAdd)
+            idImmOps.emplace_back(true, operands[4]); // Bias
+        if (matrixOperands != spv::CooperativeMatrixOperandsMask::MaskNone)
+            idImmOps.emplace_back(false, matrixOperands);
+
+        const glslang::TType& outType = glslangOperands[0]->getAsTyped()->getType();
+        spv::Id product = builder.createOp(isMulAdd ? spv::Op::OpCooperativeVectorMatrixMulAddEXT
+                                                    : spv::Op::OpCooperativeVectorMatrixMulEXT,
+                                           convertGlslangToSpvType(outType), idImmOps);
+        builder.setAccessChain(resultLValue);
+        accessChainStore(outType, product);
+        result = 0;
+    } else if (node->getOp() == glslang::EOpCooperativeVectorOuterProductEXT) {
+        builder.addCapability(spv::Capability::CooperativeVectorTrainingEXT);
+        builder.addExtension(spv::E_SPV_EXT_cooperative_vector);
+
+        std::vector<spv::Id> idOps{operands[1], operands[2]};
+        spv::Id typeId = builder.getContainedTypeId(builder.getTypeId(operands[0]));
+        assert(builder.isCooperativeVectorMatrixTypeEXT(typeId));
+        spv::Id outerProduct = builder.createOp(spv::Op::OpCooperativeVectorOuterProductEXT, typeId, idOps);
+        builder.createStore(outerProduct, operands[0]);
+        result = 0;
+    } else if (node->getOp() == glslang::EOpCooperativeVectorMatrixAccumulateEXT) {
+        builder.addCapability(spv::Capability::CooperativeVectorTrainingEXT);
+        builder.addExtension(spv::E_SPV_EXT_cooperative_vector);
+
+        std::vector<spv::Id> idOps{
+            operands[1], // Pointer
+            operands[0], // Accumulator
+            operands[3], // Memory Layout
+            operands[2], // Matrix Stride
+        };
+        builder.createNoResultOp(spv::Op::OpCooperativeVectorMatrixAccumulateEXT, idOps);
+        result = 0;
     } else if (node->getOp() == glslang::EOpTensorReadARM ||
                node->getOp() == glslang::EOpTensorWriteARM) {
         const bool isWrite = node->getOp() == glslang::EOpTensorWriteARM;
@@ -5223,8 +5315,8 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
             spv::Id retType = convertGlslangToSpvType(resArgType);
             result = builder.createOp(spv::Op::OpTensorReadARM, retType, idImmOps);
             // Store the result to the result argument.
-            assert(tensorReadResultLValue.base != spv::NoResult);
-            builder.setAccessChain(tensorReadResultLValue);
+            assert(resultLValue.base != spv::NoResult);
+            builder.setAccessChain(resultLValue);
             accessChainStore(resArgType, result);
         }
     } else if (node->getOp() == glslang::EOpTensorSizeARM) {
@@ -6406,6 +6498,22 @@ spv::Id TGlslangToSpvTraverser::convertGlslangToSpvType(const glslang::TType& ty
             permutation.push_back(makeArraySizeId(parameters, i + 2, true));
         }
         spvType = builder.makeTensorViewNVType(dim, hasDimensions, permutation);
+        break;
+    }
+    case glslang::EbtCoopvecmatEXT: {
+        builder.addExtension(spv::E_SPV_EXT_cooperative_vector);
+
+        const glslang::TArraySizes& parameters = *type.getTypeParameters()->arraySizes;
+        if (parameters.getDimNode(3) != nullptr || parameters.getDimSize(3) == 2)
+            builder.addCapability(spv::Capability::CooperativeVectorTrainingEXT);
+        else
+            builder.addCapability(spv::Capability::CooperativeVectorEXT);
+
+        spv::Id componentType = makeArraySizeId(parameters, 0, true);
+        spv::Id rows = makeArraySizeId(parameters, 1);
+        spv::Id cols = makeArraySizeId(parameters, 2);
+        spv::Id use = makeArraySizeId(parameters, 3, true);
+        spvType = builder.makeCooperativeVectorMatrixTypeEXT(componentType, rows, cols, use);
         break;
     }
     default:

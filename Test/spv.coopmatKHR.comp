@@ -59,8 +59,9 @@ void main()
     float x = m[1];
     m[0] = x;
 
-    coopMatLoad(m, block.x, 16, 128, gl_CooperativeMatrixLayoutRowMajor);
-    coopMatStore(m, block.x, 16, 128, gl_CooperativeMatrixLayoutRowMajor);
+    uint sideEffectElement = 0;
+    coopMatLoad(m, block.x, sideEffectElement++, 128, gl_CooperativeMatrixLayoutRowMajor);
+    coopMatStore(m, block.x, sideEffectElement++, 128, gl_CooperativeMatrixLayoutRowMajor);
     coopMatLoad(m2, block16.x, 16, 128, gl_CooperativeMatrixLayoutRowMajor);
     coopMatStore(m2, block16.x, 16, 128, gl_CooperativeMatrixLayoutRowMajor);
     coopMatLoad(m, block16.b.x, 16, 128, gl_CooperativeMatrixLayoutRowMajor);

@@ -1,0 +1,27 @@
+#version 450
+#extension GL_EXT_cooperative_vector : require
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+
+layout(local_size_x = 1) in;
+layout(buffer_reference, std430, buffer_reference_align = 16) buffer Result { vec4 value; };
+layout(push_constant) uniform Params { Result dst; } pc;
+layout(binding = 0, std430) buffer Data {
+    coherent volatile vec4 result;
+    readonly float matrix[];
+} data;
+layout(buffer_reference, std430) buffer Accumulation { float values[]; };
+layout(binding = 1, std430) readonly buffer References { Accumulation target; } refs;
+
+void main()
+{
+    coopvecmatEXT<gl_ComponentTypeFloat32EXT, 4, 4, gl_MatrixUseA> m;
+    coopVecMatrixLoadEXT(m, data.matrix, 0u, 4u, gl_CooperativeVectorMatrixLayoutRowMajorEXT, false);
+    coopVecMatMulEXT(pc.dst.value, m, vec4(1.0), gl_ComponentTypeFloat32EXT);
+    coopVecMatMulAddEXT(data.result, m, vec4(1.0), gl_ComponentTypeFloat32EXT, vec4(2.0));
+    coopVecMatMulEXT(pc.dst.value.wzyx, m, vec4(1.0), gl_ComponentTypeFloat32EXT);
+
+    coopvecmatEXT<gl_ComponentTypeFloat32EXT, 4, 4, gl_MatrixUseAccumulator> accumulator;
+    coopVecOuterProductEXT(accumulator, f16vec4(1.0), f16vec4(1.0));
+    coopVecMatrixAccumulateEXT(accumulator, refs.target.values, 0u, 4u, gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT);
+}

@@ -707,6 +707,32 @@ Id Builder::makeCooperativeVectorTypeNV(Id componentType, Id components)
     return type->getResultId();
 }
 
+Id Builder::makeCooperativeVectorMatrixTypeEXT(Id componentType, Id rows, Id cols, Id use)
+{
+    for (Instruction* type : groupedTypes[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)]) {
+        if (type->getIdOperand(0) == componentType && type->getIdOperand(1) == rows && type->getIdOperand(2) == cols &&
+            type->getIdOperand(3) == use)
+            return type->getResultId();
+    }
+
+    Instruction* type = new Instruction(getUniqueId(), NoType, Op::OpTypeCooperativeVectorMatrixEXT);
+    type->reserveOperands(4);
+    type->addIdOperand(componentType);
+    type->addIdOperand(rows);
+    type->addIdOperand(cols);
+    type->addIdOperand(use);
+    groupedTypes[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].push_back(type);
+    constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
+    module.mapInstruction(type);
+
+    if (emitNonSemanticShaderDebugInfo) {
+        const Id debugType = makeOpaqueDebugType("coopvecmatEXT");
+        debugTypeIdLookup[type->getResultId()] = debugType;
+    }
+
+    return type->getResultId();
+}
+
 Id Builder::makeTensorTypeARM(Id elementType, Id rank)
 {
     // See if an OpTypeTensorARM with same element type and rank already exists.

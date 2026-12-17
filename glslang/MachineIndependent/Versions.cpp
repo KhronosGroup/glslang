@@ -173,6 +173,7 @@ void TParseVersions::initializeExtensionBehavior()
                                    {E_GL_NV_cooperative_matrix2, EShTargetSpv_1_6},
                                    {E_GL_NV_cooperative_matrix_decode_vector, EShTargetSpv_1_6},
                                    {E_GL_EXT_cooperative_matrix_maintenance1, EShTargetSpv_1_3},
+                                   {E_GL_EXT_cooperative_vector, EShTargetSpv_1_3},
                                  };
 
     for (size_t ii = 0; ii < sizeof(exts) / sizeof(exts[0]); ii++) {
@@ -281,6 +282,7 @@ void TParseVersions::initializeExtensionBehavior()
 
     extensionBehavior[E_GL_KHR_cooperative_matrix]                      = EBhDisable;
     extensionBehavior[E_GL_NV_cooperative_vector]                       = EBhDisable;
+    extensionBehavior[E_GL_EXT_cooperative_vector]                      = EBhDisable;
 
     // #line and #include
     extensionBehavior[E_GL_GOOGLE_cpp_style_line_directive]          = EBhDisable;
@@ -589,6 +591,7 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_abort 1\n"
             "#define GL_EXT_split_barrier 1\n"
             "#define GL_EXT_cooperative_matrix_maintenance1 1\n"
+            "#define GL_EXT_cooperative_vector 1\n"
 
             // GL_KHR_shader_subgroup
             "#define GL_KHR_shader_subgroup_basic 1\n"
@@ -1638,6 +1641,14 @@ void TParseVersions::coopvecCheck(const TSourceLoc& loc, const char* op, bool bu
 {
     if (!builtIn) {
         const char* const extensions[] = {E_GL_NV_cooperative_vector};
+        requireExtensions(loc, std::size(extensions), extensions, op);
+    }
+}
+
+void TParseVersions::coopvecmatCheck(const TSourceLoc& loc, const char* op, bool builtIn)
+{
+    if (!builtIn) {
+        const char* const extensions[] = {E_GL_EXT_cooperative_vector};
         requireExtensions(loc, std::size(extensions), extensions, op);
     }
 }
