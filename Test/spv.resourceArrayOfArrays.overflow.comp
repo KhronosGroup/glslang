@@ -1,0 +1,10 @@
+#version 460
+layout(local_size_x = 1) in;
+layout(binding = 0) uniform sampler2D textures[65536][65537];
+layout(binding = 1) buffer Output { vec4 color; };
+
+void main()
+{
+    // The flattened size would silently wrap to 65536.
+    color = texelFetch(textures[0][0], ivec2(0), 0);
+}
