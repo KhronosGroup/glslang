@@ -40,6 +40,10 @@
 
 #include "TestFixture.h"
 
+#if ENABLE_OPT
+#include "spirv-tools/libspirv.hpp"
+#endif
+
 namespace glslangtest {
 namespace {
 
@@ -125,6 +129,135 @@ TEST_P(CompileVulkanToSpirvRelaxSetBindingLimitsTest, FromFile)
                                        Target::Spv, true, "", "/baseResults/",
                                        EShMsgRelaxSetBindingLimits);
 }
+
+using GlslHeapArrayTest = GlslangTest<::testing::Test>;
+
+TEST_F(GlslHeapArrayTest, RuntimeBufferArgument)
+{
+    const std::string source = R"(#version 460
+        #extension GL_EXT_descriptor_heap : require
+        #extension GL_EXT_structured_descriptor_heap : require
+        layout(buffer_type, std430) buffer Data { uint values[]; };
+        struct Item { Data buffers[2][3]; };
+        layout(heap_offset = 0) resourceheap Root { Item items[2]; } heap;
+        uint lengthOf(Item s) { return uint(s.buffers[0][1].values.length()); }
+    )";
+    const auto messages = static_cast<EShMessages>(EShMsgSpvRules | EShMsgVulkanRules);
+    for (const auto* body : {"Item copy = heap.items[0]; lengthOf(copy);", "lengthOf(Item(heap.items[0].buffers));"}) {
+        glslang::TShader shader(EShLangCompute);
+        EXPECT_FALSE(compile(&shader, source + "void main() { " + body + " }", "", messages));
+        EXPECT_NE(std::string::npos, std::string(shader.getInfoLog()).find("runtime-sized buffer"));
+    }
+}
+
+#if ENABLE_OPT
+TEST_F(GlslHeapArrayTest, HeapImageFormatThroughArrayParameter)
+{
+    for (bool formatted : {true, false}) {
+        const std::string source = std::string(R"(#version 460
+            #extension GL_EXT_descriptor_heap : require
+            #extension GL_EXT_structured_descriptor_heap : require
+            layout(heap_offset = 0) resourceheap Heap {
+        )") + (formatted ? "layout(rgba32f)" : "") + R"(
+                writeonly image2D images[2][3];
+            } heap;
+            void store(writeonly image2D image) { imageStore(image, ivec2(0), vec4(1)); }
+            void row(writeonly image2D images[3]) { store(images[2]); }
+            void main() { row(heap.images[1]); }
+        )";
+        glslang::TShader shader(EShLangCompute);
+        shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_4);
+        shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_6);
+        const auto messages = static_cast<EShMessages>(EShMsgSpvRules | EShMsgVulkanRules);
+        ASSERT_TRUE(compile(&shader, source, "", messages)) << shader.getInfoLog();
+        glslang::TProgram program;
+        program.addShader(&shader);
+        ASSERT_TRUE(program.link(messages)) << program.getInfoLog();
+        glslang::SpvOptions options;
+        options.optimizeSize = true;
+        options.disableOptimizer = false;
+        std::vector<uint32_t> spirv;
+        glslang::GlslangToSpv(*program.getIntermediate(EShLangCompute), spirv, &options);
+        spvtools::SpirvTools tools(SPV_ENV_VULKAN_1_4);
+        ASSERT_TRUE(tools.Validate(spirv));
+        std::string text;
+        ASSERT_TRUE(tools.Disassemble(spirv, &text));
+        EXPECT_NE(std::string::npos, text.find("OpImageWrite"));
+        EXPECT_EQ(!formatted, text.find("StorageImageWriteWithoutFormat") != std::string::npos);
+    }
+}
+
+TEST_F(GlslHeapArrayTest, NestedBufferDescriptorParameters)
+{
+    for (int dimensions : {0, 1, 2}) {
+        SCOPED_TRACE(dimensions);
+        const std::string declaration = dimensions == 0 ? "" : dimensions == 1 ? "[3]" : "[2][3]";
+        const std::string subscript = dimensions == 0 ? "" : dimensions == 1 ? "[2]" : "[1][2]";
+        const std::string source = R"(#version 460
+            #extension GL_EXT_descriptor_heap : require
+            #extension GL_EXT_structured_descriptor_heap : require
+            layout(local_size_x = 1) in;
+            layout(buffer_type, std430) buffer Data { uint value; };
+            struct Item { Data buffers)" + declaration + R"(; };
+            layout(heap_offset = 0) resourceheap Heap { Item items[2]; } heap;
+            layout(binding = 0) buffer Output { uint value; };
+            uint readOne(Item item) { return item.buffers)" + subscript + R"(.value; }
+            uint readGroup(Item items[2], uint i) { return readOne(items[i]); }
+            void main() { value = readGroup(heap.items, 1); }
+        )";
+        for (bool debug : {false, true}) {
+            SCOPED_TRACE(debug);
+            glslang::TShader shader(EShLangCompute);
+            shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_4);
+            shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_6);
+            const auto messages = static_cast<EShMessages>(EShMsgSpvRules | EShMsgVulkanRules |
+                                                         (debug ? EShMsgDebugInfo : 0));
+            const std::string name = "nested-buffer.comp";
+            shader.setDebugInfo(debug);
+            ASSERT_TRUE(compile(&shader, source, "", messages, nullptr, &name)) << shader.getInfoLog();
+            glslang::TProgram program;
+            program.addShader(&shader);
+            ASSERT_TRUE(program.link(messages)) << program.getInfoLog();
+            glslang::SpvOptions options;
+            // Optimization would hide the invalid unused generic function.
+            options.disableOptimizer = true;
+            options.emitNonSemanticShaderDebugInfo = debug;
+            options.emitNonSemanticShaderDebugSource = debug;
+            std::vector<uint32_t> spirv;
+            glslang::GlslangToSpv(*program.getIntermediate(EShLangCompute), spirv, &options);
+            spvtools::SpirvTools tools(SPV_ENV_VULKAN_1_4);
+            ASSERT_TRUE(tools.Validate(spirv));
+        }
+    }
+}
+#endif
+
+#if ENABLE_OPT
+TEST_F(GlslHeapArrayTest, ExportDescriptorHeaps)
+{
+    const std::string source = R"(#version 460
+        #extension GL_EXT_descriptor_heap : require
+        layout(descriptor_heap) uniform texture2D images[2][3];
+        layout(descriptor_heap) uniform sampler states[2][3];
+        vec4 readHeap(uint i) {
+            return textureLod(sampler2D(images[i][1], states[i][1]), vec2(0.0), 0.0);
+        }
+    )";
+    glslang::TShader shader(EShLangCompute);
+    shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetVulkan_1_3);
+    shader.setEnvTarget(glslang::EShTargetSpv, glslang::EShTargetSpv_1_4);
+    shader.setCompileOnly();
+    ASSERT_TRUE(compile(&shader, source, "", static_cast<EShMessages>(EShMsgSpvRules | EShMsgVulkanRules)))
+        << shader.getInfoLog();
+
+    // Linkage modules have no entry point and use the universal SPIR-V environment.
+    glslang::SpvOptions library;
+    library.compileOnly = true;
+    std::vector<uint32_t> spirv;
+    glslang::GlslangToSpv(*shader.getIntermediate(), spirv, &library);
+    EXPECT_TRUE(spvtools::SpirvTools(SPV_ENV_UNIVERSAL_1_4).Validate(spirv));
+}
+#endif
 
 // Compiling GLSL to SPIR-V under Vulkan semantics without linking. Expected to successfully generate SPIR-V.
 TEST_P(CompileVulkanToSpirvTestNoLink, FromFile)
@@ -1031,9 +1164,13 @@ INSTANTIATE_TEST_SUITE_P(
 
         // SPV_EXT_descriptor_heap
 
+        "spv.descriptorHeap.ArrayOfArrays.comp",
+        "spv.descriptorHeap.ArrayOfArrays.functions.comp",
+        "spv.descriptorHeap.ArrayOfArrays.overflow.comp",
         "spv.descriptorHeap.AtomicImage.comp",
         "spv.descriptorHeap.AtomicImage.error.comp",
         "spv.descriptorHeap.Buffer.comp",
+        "spv.descriptorHeap.BufferArrayData.comp",
         "spv.descriptorHeap.BufferStruct.comp",
         "spv.descriptorHeap.BufferQualifiers.frag",
         "spv.descriptorHeap.CombinedSampler.error.frag",
@@ -1055,6 +1192,9 @@ INSTANTIATE_TEST_SUITE_P(
 
         // SPV_EXT_structured_descriptor_heap
         "spv.structuredDescriptorHeap.AccelerationStructure.comp",
+        "spv.structuredDescriptorHeap.ArrayOfArrays.comp",
+        "spv.structuredDescriptorHeap.ArrayOfArrays.functions.comp",
+        "spv.structuredDescriptorHeap.ArrayOfArrays.runtimeBuffer.comp",
         "spv.structuredDescriptorHeap.Buffer.comp",
         "spv.structuredDescriptorHeap.Uniform.comp",
         "spv.structuredDescriptorHeap.ConstantFolding.comp",
@@ -1461,6 +1601,7 @@ INSTANTIATE_TEST_SUITE_P(
 INSTANTIATE_TEST_SUITE_P(
     Glsl, GlslNonSemanticShaderDebugInfoVulkanLatestTest,
     ::testing::ValuesIn(std::vector<std::string>({
+        "spv.debuginfo.descriptor_heap.array_functions.glsl.comp",
         "spv.debuginfo.descriptor_heap.glsl.comp",
         "spv.debuginfo.descriptor_heap.unused_16bit.glsl.comp",
         "spv.debuginfo.descriptor_heap.unused_8bit.glsl.comp",
