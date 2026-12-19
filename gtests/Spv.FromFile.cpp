@@ -571,6 +571,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.paramMemory.420.frag",
         "spv.precision.frag",
         "spv.precisionArgs.frag",
+        "spv.precisionConstructor.frag",
         "spv.precisionNonESSamp.frag",
         "spv.precisionTexture.frag",
         "spv.prepost.frag",
