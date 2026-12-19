@@ -69,6 +69,7 @@ using CompileVulkanToSpirvTest = GlslangTest<::testing::TestWithParam<std::strin
 using CompileVulkanToSpirvRelaxSetBindingLimitsTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkanToSpirvTestNoLink = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileToSpirv14TestNoLink = GlslangTest<::testing::TestWithParam<std::string>>;
+using CompileToSpirv16TestNoLink = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkanToSpirvDeadCodeElimTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkan1_1ToSpirvTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileToSpirv14Test = GlslangTest<::testing::TestWithParam<std::string>>;
@@ -142,6 +143,14 @@ TEST_P(CompileToSpirv14TestNoLink, FromFile)
     options().compileOnly = true;
     loadFileCompileAndCheck(GlobalTestSettings.testRoot, GetParam(), Source::GLSL, Semantics::Vulkan,
                             glslang::EShTargetVulkan_1_3, glslang::EShTargetSpv_1_4, Target::Spv);
+}
+
+// Compiling GLSL to SPIR-V 1.6 without linking, for features that require SPIR-V 1.6.
+TEST_P(CompileToSpirv16TestNoLink, FromFile)
+{
+    options().compileOnly = true;
+    loadFileCompileAndCheck(GlobalTestSettings.testRoot, GetParam(), Source::GLSL, Semantics::Vulkan,
+                            glslang::EShTargetVulkan_1_3, glslang::EShTargetSpv_1_6, Target::Spv);
 }
 
 TEST_P(CompileVulkanToSpirvDeadCodeElimTest, FromFile)
@@ -715,6 +724,14 @@ INSTANTIATE_TEST_SUITE_P(
     Glsl, CompileToSpirv14TestNoLink,
     ::testing::ValuesIn(std::vector<std::string>({
         "spv.WorkgroupMemoryExplicitLayout.NoLink.comp",
+    })),
+    FileNameAsCustomTestSuffix
+);
+
+INSTANTIATE_TEST_SUITE_P(
+    Glsl, CompileToSpirv16TestNoLink,
+    ::testing::ValuesIn(std::vector<std::string>({
+        "spv.noLinkMissingBody.error.comp",
     })),
     FileNameAsCustomTestSuffix
 );
