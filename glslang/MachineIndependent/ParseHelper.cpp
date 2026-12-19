@@ -11030,6 +11030,10 @@ TIntermTyped* TParseContext::addConstructor(const TSourceLoc& loc, TIntermNode* 
         if (newNode && (type.isArray() || op == EOpConstructStruct))
             newNode = intermediate.setAggregateOperator(newNode, EOpConstructStruct, type, loc);
 
+        TIntermAggregate* constructor = newNode ? newNode->getAsAggregate() : nullptr;
+        if (constructor && (constructor->isVector() || constructor->isArray() || constructor->isMatrix()))
+            constructor->updatePrecision();
+
         return newNode;
     }
 

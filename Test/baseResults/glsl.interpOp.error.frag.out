@@ -17,22 +17,22 @@ ERROR: node is still EOpNull!
 0:27    Function Parameters: 
 0:32    Sequence
 0:32      Sequence
-0:32        move second child to first child ( temp mediump 4-component vector of float)
+0:32        move second child to first child ( temp highp 4-component vector of float)
 0:32          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:32          Construct vec4 ( temp mediump 4-component vector of float)
+0:32          Construct vec4 ( temp highp 4-component vector of float)
 0:32            interpolateAtCentroid ( global highp float)
 0:32              'v' (layout( location=2) smooth in highp float)
-0:33        move second child to first child ( temp mediump 4-component vector of float)
+0:33        move second child to first child ( temp highp 4-component vector of float)
 0:33          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:33          Construct vec4 ( temp mediump 4-component vector of float)
+0:33          Construct vec4 ( temp highp 4-component vector of float)
 0:33            interpolateAtCentroid ( global highp float)
 0:33              x: direct index for structure ( in highp float)
 0:33                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
 0:33                Constant:
 0:33                  0 (const uint)
-0:34        move second child to first child ( temp mediump 4-component vector of float)
+0:34        move second child to first child ( temp highp 4-component vector of float)
 0:34          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:34          Construct vec4 ( temp mediump 4-component vector of float)
+0:34          Construct vec4 ( temp highp 4-component vector of float)
 0:34            interpolateAtCentroid ( global highp float)
 0:34              direct index (layout( location=7) smooth temp highp float)
 0:34                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -52,25 +52,25 @@ ERROR: node is still EOpNull!
 0:36                  1 (const uint)
 0:36              Constant:
 0:36                0 (const int)
-0:39        move second child to first child ( temp mediump 4-component vector of float)
+0:39        move second child to first child ( temp highp 4-component vector of float)
 0:39          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:39          Construct vec4 ( temp mediump 4-component vector of float)
+0:39          Construct vec4 ( temp highp 4-component vector of float)
 0:39            interpolateAtCentroid ( global highp float)
 0:39              a: direct index for structure ( global highp float)
 0:39                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
 0:39                Constant:
 0:39                  0 (const int)
-0:40        move second child to first child ( temp mediump 4-component vector of float)
+0:40        move second child to first child ( temp highp 4-component vector of float)
 0:40          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:40          Construct vec4 ( temp mediump 4-component vector of float)
+0:40          Construct vec4 ( temp highp 4-component vector of float)
 0:40            interpolateAtCentroid ( global highp float)
 0:40              direct index ( temp highp float)
 0:40                'w' (layout( location=8) smooth in highp 4-component vector of float)
 0:40                Constant:
 0:40                  0 (const int)
-0:41        move second child to first child ( temp mediump 4-component vector of float)
+0:41        move second child to first child ( temp highp 4-component vector of float)
 0:41          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:41          Construct vec4 ( temp mediump 4-component vector of float)
+0:41          Construct vec4 ( temp highp 4-component vector of float)
 0:41            interpolateAtCentroid ( global highp 4-component vector of float)
 0:41              s_v: direct index for structure ( global highp 4-component vector of float)
 0:41                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
@@ -80,16 +80,16 @@ ERROR: node is still EOpNull!
 0:41                Constant:
 0:41                  0 (const int)
 0:47      Sequence
-0:47        move second child to first child ( temp mediump 4-component vector of float)
+0:47        move second child to first child ( temp highp 4-component vector of float)
 0:47          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:47          Construct vec4 ( temp mediump 4-component vector of float)
+0:47          Construct vec4 ( temp highp 4-component vector of float)
 0:47            interpolateAtSample ( global highp float)
 0:47              'v' (layout( location=2) smooth in highp float)
 0:47              Constant:
 0:47                0 (const int)
-0:48        move second child to first child ( temp mediump 4-component vector of float)
+0:48        move second child to first child ( temp highp 4-component vector of float)
 0:48          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:48          Construct vec4 ( temp mediump 4-component vector of float)
+0:48          Construct vec4 ( temp highp 4-component vector of float)
 0:48            interpolateAtSample ( global highp float)
 0:48              x: direct index for structure ( in highp float)
 0:48                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
@@ -97,9 +97,9 @@ ERROR: node is still EOpNull!
 0:48                  0 (const uint)
 0:48              Constant:
 0:48                0 (const int)
-0:49        move second child to first child ( temp mediump 4-component vector of float)
+0:49        move second child to first child ( temp highp 4-component vector of float)
 0:49          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:49          Construct vec4 ( temp mediump 4-component vector of float)
+0:49          Construct vec4 ( temp highp 4-component vector of float)
 0:49            interpolateAtSample ( global highp float)
 0:49              direct index (layout( location=7) smooth temp highp float)
 0:49                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -125,9 +125,9 @@ ERROR: node is still EOpNull!
 0:51                0 (const int)
 0:51            Constant:
 0:51              0 (const int)
-0:54        move second child to first child ( temp mediump 4-component vector of float)
+0:54        move second child to first child ( temp highp 4-component vector of float)
 0:54          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:54          Construct vec4 ( temp mediump 4-component vector of float)
+0:54          Construct vec4 ( temp highp 4-component vector of float)
 0:54            interpolateAtSample ( global highp float)
 0:54              a: direct index for structure ( global highp float)
 0:54                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
@@ -135,9 +135,9 @@ ERROR: node is still EOpNull!
 0:54                  0 (const int)
 0:54              Constant:
 0:54                0 (const int)
-0:55        move second child to first child ( temp mediump 4-component vector of float)
+0:55        move second child to first child ( temp highp 4-component vector of float)
 0:55          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:55          Construct vec4 ( temp mediump 4-component vector of float)
+0:55          Construct vec4 ( temp highp 4-component vector of float)
 0:55            interpolateAtSample ( global highp float)
 0:55              direct index ( temp highp float)
 0:55                'w' (layout( location=8) smooth in highp 4-component vector of float)
@@ -145,9 +145,9 @@ ERROR: node is still EOpNull!
 0:55                  0 (const int)
 0:55              Constant:
 0:55                0 (const int)
-0:56        move second child to first child ( temp mediump 4-component vector of float)
+0:56        move second child to first child ( temp highp 4-component vector of float)
 0:56          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:56          Construct vec4 ( temp mediump 4-component vector of float)
+0:56          Construct vec4 ( temp highp 4-component vector of float)
 0:56            interpolateAtSample ( global highp 4-component vector of float)
 0:56              s_v: direct index for structure ( global highp 4-component vector of float)
 0:56                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
@@ -159,17 +159,17 @@ ERROR: node is still EOpNull!
 0:56              Constant:
 0:56                0 (const int)
 0:62      Sequence
-0:62        move second child to first child ( temp mediump 4-component vector of float)
+0:62        move second child to first child ( temp highp 4-component vector of float)
 0:62          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:62          Construct vec4 ( temp mediump 4-component vector of float)
+0:62          Construct vec4 ( temp highp 4-component vector of float)
 0:62            interpolateAtOffset ( global highp float)
 0:62              'v' (layout( location=2) smooth in highp float)
 0:62              Constant:
 0:62                0.000000
 0:62                0.000000
-0:63        move second child to first child ( temp mediump 4-component vector of float)
+0:63        move second child to first child ( temp highp 4-component vector of float)
 0:63          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:63          Construct vec4 ( temp mediump 4-component vector of float)
+0:63          Construct vec4 ( temp highp 4-component vector of float)
 0:63            interpolateAtOffset ( global highp float)
 0:63              x: direct index for structure ( in highp float)
 0:63                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
@@ -178,9 +178,9 @@ ERROR: node is still EOpNull!
 0:63              Constant:
 0:63                0.000000
 0:63                0.000000
-0:64        move second child to first child ( temp mediump 4-component vector of float)
+0:64        move second child to first child ( temp highp 4-component vector of float)
 0:64          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:64          Construct vec4 ( temp mediump 4-component vector of float)
+0:64          Construct vec4 ( temp highp 4-component vector of float)
 0:64            interpolateAtOffset ( global highp float)
 0:64              direct index (layout( location=7) smooth temp highp float)
 0:64                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -209,9 +209,9 @@ ERROR: node is still EOpNull!
 0:66            Constant:
 0:66              0.000000
 0:66              0.000000
-0:69        move second child to first child ( temp mediump 4-component vector of float)
+0:69        move second child to first child ( temp highp 4-component vector of float)
 0:69          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:69          Construct vec4 ( temp mediump 4-component vector of float)
+0:69          Construct vec4 ( temp highp 4-component vector of float)
 0:69            interpolateAtOffset ( global highp float)
 0:69              a: direct index for structure ( global highp float)
 0:69                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
@@ -220,9 +220,9 @@ ERROR: node is still EOpNull!
 0:69              Constant:
 0:69                0.000000
 0:69                0.000000
-0:70        move second child to first child ( temp mediump 4-component vector of float)
+0:70        move second child to first child ( temp highp 4-component vector of float)
 0:70          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:70          Construct vec4 ( temp mediump 4-component vector of float)
+0:70          Construct vec4 ( temp highp 4-component vector of float)
 0:70            interpolateAtOffset ( global highp float)
 0:70              direct index ( temp highp float)
 0:70                'w' (layout( location=8) smooth in highp 4-component vector of float)
@@ -231,9 +231,9 @@ ERROR: node is still EOpNull!
 0:70              Constant:
 0:70                0.000000
 0:70                0.000000
-0:71        move second child to first child ( temp mediump 4-component vector of float)
+0:71        move second child to first child ( temp highp 4-component vector of float)
 0:71          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:71          Construct vec4 ( temp mediump 4-component vector of float)
+0:71          Construct vec4 ( temp highp 4-component vector of float)
 0:71            interpolateAtOffset ( global highp 4-component vector of float)
 0:71              s_v: direct index for structure ( global highp 4-component vector of float)
 0:71                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
@@ -263,22 +263,22 @@ ERROR: node is still EOpNull!
 0:27    Function Parameters: 
 0:32    Sequence
 0:32      Sequence
-0:32        move second child to first child ( temp mediump 4-component vector of float)
+0:32        move second child to first child ( temp highp 4-component vector of float)
 0:32          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:32          Construct vec4 ( temp mediump 4-component vector of float)
+0:32          Construct vec4 ( temp highp 4-component vector of float)
 0:32            interpolateAtCentroid ( global highp float)
 0:32              'v' (layout( location=2) smooth in highp float)
-0:33        move second child to first child ( temp mediump 4-component vector of float)
+0:33        move second child to first child ( temp highp 4-component vector of float)
 0:33          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:33          Construct vec4 ( temp mediump 4-component vector of float)
+0:33          Construct vec4 ( temp highp 4-component vector of float)
 0:33            interpolateAtCentroid ( global highp float)
 0:33              x: direct index for structure ( in highp float)
 0:33                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
 0:33                Constant:
 0:33                  0 (const uint)
-0:34        move second child to first child ( temp mediump 4-component vector of float)
+0:34        move second child to first child ( temp highp 4-component vector of float)
 0:34          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:34          Construct vec4 ( temp mediump 4-component vector of float)
+0:34          Construct vec4 ( temp highp 4-component vector of float)
 0:34            interpolateAtCentroid ( global highp float)
 0:34              direct index (layout( location=7) smooth temp highp float)
 0:34                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -298,25 +298,25 @@ ERROR: node is still EOpNull!
 0:36                  1 (const uint)
 0:36              Constant:
 0:36                0 (const int)
-0:39        move second child to first child ( temp mediump 4-component vector of float)
+0:39        move second child to first child ( temp highp 4-component vector of float)
 0:39          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:39          Construct vec4 ( temp mediump 4-component vector of float)
+0:39          Construct vec4 ( temp highp 4-component vector of float)
 0:39            interpolateAtCentroid ( global highp float)
 0:39              a: direct index for structure ( global highp float)
 0:39                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
 0:39                Constant:
 0:39                  0 (const int)
-0:40        move second child to first child ( temp mediump 4-component vector of float)
+0:40        move second child to first child ( temp highp 4-component vector of float)
 0:40          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:40          Construct vec4 ( temp mediump 4-component vector of float)
+0:40          Construct vec4 ( temp highp 4-component vector of float)
 0:40            interpolateAtCentroid ( global highp float)
 0:40              direct index ( temp highp float)
 0:40                'w' (layout( location=8) smooth in highp 4-component vector of float)
 0:40                Constant:
 0:40                  0 (const int)
-0:41        move second child to first child ( temp mediump 4-component vector of float)
+0:41        move second child to first child ( temp highp 4-component vector of float)
 0:41          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:41          Construct vec4 ( temp mediump 4-component vector of float)
+0:41          Construct vec4 ( temp highp 4-component vector of float)
 0:41            interpolateAtCentroid ( global highp 4-component vector of float)
 0:41              s_v: direct index for structure ( global highp 4-component vector of float)
 0:41                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
@@ -326,16 +326,16 @@ ERROR: node is still EOpNull!
 0:41                Constant:
 0:41                  0 (const int)
 0:47      Sequence
-0:47        move second child to first child ( temp mediump 4-component vector of float)
+0:47        move second child to first child ( temp highp 4-component vector of float)
 0:47          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:47          Construct vec4 ( temp mediump 4-component vector of float)
+0:47          Construct vec4 ( temp highp 4-component vector of float)
 0:47            interpolateAtSample ( global highp float)
 0:47              'v' (layout( location=2) smooth in highp float)
 0:47              Constant:
 0:47                0 (const int)
-0:48        move second child to first child ( temp mediump 4-component vector of float)
+0:48        move second child to first child ( temp highp 4-component vector of float)
 0:48          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:48          Construct vec4 ( temp mediump 4-component vector of float)
+0:48          Construct vec4 ( temp highp 4-component vector of float)
 0:48            interpolateAtSample ( global highp float)
 0:48              x: direct index for structure ( in highp float)
 0:48                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
@@ -343,9 +343,9 @@ ERROR: node is still EOpNull!
 0:48                  0 (const uint)
 0:48              Constant:
 0:48                0 (const int)
-0:49        move second child to first child ( temp mediump 4-component vector of float)
+0:49        move second child to first child ( temp highp 4-component vector of float)
 0:49          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:49          Construct vec4 ( temp mediump 4-component vector of float)
+0:49          Construct vec4 ( temp highp 4-component vector of float)
 0:49            interpolateAtSample ( global highp float)
 0:49              direct index (layout( location=7) smooth temp highp float)
 0:49                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -371,9 +371,9 @@ ERROR: node is still EOpNull!
 0:51                0 (const int)
 0:51            Constant:
 0:51              0 (const int)
-0:54        move second child to first child ( temp mediump 4-component vector of float)
+0:54        move second child to first child ( temp highp 4-component vector of float)
 0:54          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:54          Construct vec4 ( temp mediump 4-component vector of float)
+0:54          Construct vec4 ( temp highp 4-component vector of float)
 0:54            interpolateAtSample ( global highp float)
 0:54              a: direct index for structure ( global highp float)
 0:54                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
@@ -381,9 +381,9 @@ ERROR: node is still EOpNull!
 0:54                  0 (const int)
 0:54              Constant:
 0:54                0 (const int)
-0:55        move second child to first child ( temp mediump 4-component vector of float)
+0:55        move second child to first child ( temp highp 4-component vector of float)
 0:55          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:55          Construct vec4 ( temp mediump 4-component vector of float)
+0:55          Construct vec4 ( temp highp 4-component vector of float)
 0:55            interpolateAtSample ( global highp float)
 0:55              direct index ( temp highp float)
 0:55                'w' (layout( location=8) smooth in highp 4-component vector of float)
@@ -391,9 +391,9 @@ ERROR: node is still EOpNull!
 0:55                  0 (const int)
 0:55              Constant:
 0:55                0 (const int)
-0:56        move second child to first child ( temp mediump 4-component vector of float)
+0:56        move second child to first child ( temp highp 4-component vector of float)
 0:56          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:56          Construct vec4 ( temp mediump 4-component vector of float)
+0:56          Construct vec4 ( temp highp 4-component vector of float)
 0:56            interpolateAtSample ( global highp 4-component vector of float)
 0:56              s_v: direct index for structure ( global highp 4-component vector of float)
 0:56                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
@@ -405,17 +405,17 @@ ERROR: node is still EOpNull!
 0:56              Constant:
 0:56                0 (const int)
 0:62      Sequence
-0:62        move second child to first child ( temp mediump 4-component vector of float)
+0:62        move second child to first child ( temp highp 4-component vector of float)
 0:62          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:62          Construct vec4 ( temp mediump 4-component vector of float)
+0:62          Construct vec4 ( temp highp 4-component vector of float)
 0:62            interpolateAtOffset ( global highp float)
 0:62              'v' (layout( location=2) smooth in highp float)
 0:62              Constant:
 0:62                0.000000
 0:62                0.000000
-0:63        move second child to first child ( temp mediump 4-component vector of float)
+0:63        move second child to first child ( temp highp 4-component vector of float)
 0:63          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:63          Construct vec4 ( temp mediump 4-component vector of float)
+0:63          Construct vec4 ( temp highp 4-component vector of float)
 0:63            interpolateAtOffset ( global highp float)
 0:63              x: direct index for structure ( in highp float)
 0:63                'anon@0' (layout( location=3) in block{ in highp float x,  in 1-element array of highp 4-component vector of float xyz,  in structure{ global highp 4-component vector of float s_v} s0})
@@ -424,9 +424,9 @@ ERROR: node is still EOpNull!
 0:63              Constant:
 0:63                0.000000
 0:63                0.000000
-0:64        move second child to first child ( temp mediump 4-component vector of float)
+0:64        move second child to first child ( temp highp 4-component vector of float)
 0:64          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:64          Construct vec4 ( temp mediump 4-component vector of float)
+0:64          Construct vec4 ( temp highp 4-component vector of float)
 0:64            interpolateAtOffset ( global highp float)
 0:64              direct index (layout( location=7) smooth temp highp float)
 0:64                'z' (layout( location=7) smooth in 1-element array of highp float)
@@ -455,9 +455,9 @@ ERROR: node is still EOpNull!
 0:66            Constant:
 0:66              0.000000
 0:66              0.000000
-0:69        move second child to first child ( temp mediump 4-component vector of float)
+0:69        move second child to first child ( temp highp 4-component vector of float)
 0:69          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:69          Construct vec4 ( temp mediump 4-component vector of float)
+0:69          Construct vec4 ( temp highp 4-component vector of float)
 0:69            interpolateAtOffset ( global highp float)
 0:69              a: direct index for structure ( global highp float)
 0:69                'v_var' (layout( location=0) smooth in structure{ global highp float a,  global highp float b})
@@ -466,9 +466,9 @@ ERROR: node is still EOpNull!
 0:69              Constant:
 0:69                0.000000
 0:69                0.000000
-0:70        move second child to first child ( temp mediump 4-component vector of float)
+0:70        move second child to first child ( temp highp 4-component vector of float)
 0:70          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:70          Construct vec4 ( temp mediump 4-component vector of float)
+0:70          Construct vec4 ( temp highp 4-component vector of float)
 0:70            interpolateAtOffset ( global highp float)
 0:70              direct index ( temp highp float)
 0:70                'w' (layout( location=8) smooth in highp 4-component vector of float)
@@ -477,9 +477,9 @@ ERROR: node is still EOpNull!
 0:70              Constant:
 0:70                0.000000
 0:70                0.000000
-0:71        move second child to first child ( temp mediump 4-component vector of float)
+0:71        move second child to first child ( temp highp 4-component vector of float)
 0:71          'fragColor' (layout( location=0) out mediump 4-component vector of float)
-0:71          Construct vec4 ( temp mediump 4-component vector of float)
+0:71          Construct vec4 ( temp highp 4-component vector of float)
 0:71            interpolateAtOffset ( global highp 4-component vector of float)
 0:71              s_v: direct index for structure ( global highp 4-component vector of float)
 0:71                s0: direct index for structure ( in structure{ global highp 4-component vector of float s_v})
