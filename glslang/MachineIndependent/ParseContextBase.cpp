@@ -654,7 +654,7 @@ void TParseContextBase::parseSwizzleSelector(const TSourceLoc& loc, const TStrin
     }
 
     // Additional error checking.
-    for (int i = 0; i < selector.size(); ++i) {
+    for (int i = 0; i < size; ++i) {
         if (fieldSet[i] == ebadswizzle) {
             error(loc, "unknown swizzle selection", compString.c_str(), "");
             selector.resize(i);
