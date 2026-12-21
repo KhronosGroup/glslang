@@ -226,6 +226,7 @@ INSTANTIATE_TEST_SUITE_P(
         "structure.frag",
         "swizzle.frag",
         "invalidSwizzle.vert",
+        "invalidSwizzleSelector.frag",
         "syntaxError.frag",
         "test.frag",
         "texture.frag",
