@@ -4913,8 +4913,18 @@ bool TParseContext::lValueErrorCheck(const TSourceLoc& loc, const char* op, TInt
         }
     }
 
-    if (binaryNode && binaryNode->getOp() == EOpIndexDirectStruct && binaryNode->getLeft()->isReference())
+    if (binaryNode && binaryNode->getOp() == EOpIndexDirectStruct && binaryNode->getLeft()->isReference()) {
+        // The declared member inherits block qualifiers, but not those of the buffer holding a reference.
+        const TTypeList& members = *binaryNode->getLeft()->getType().getReferentType()->getStruct();
+        const int index = binaryNode->getRight()->getAsConstantUnion()->getConstArray()[0].getIConst();
+        const TType& member = *members[index].type;
+        if (member.getQualifier().isReadOnly()) {
+            error(loc, " l-value required", op, "\"%s\" (can't modify a readonly buffer)",
+                  member.getFieldName().c_str());
+            return true;
+        }
         return false;
+    }
 
     // Let the base class check errors
     if (TParseContextBase::lValueErrorCheck(loc, op, node))
