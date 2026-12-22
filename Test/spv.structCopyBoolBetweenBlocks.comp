@@ -1,0 +1,34 @@
+#version 460
+#extension GL_EXT_buffer_reference2 : require
+
+// Copy structs that hold bool members between blocks with different layouts.
+// In a block, a bool is stored as a uint. Below SPIR-V 1.4 the copy is done
+// member by member, and each member is already a uint. It must be stored as
+// is, not used as an OpSelect condition (#2323, #4086).
+
+struct Inner { bool b; bvec4 v; };
+struct S {
+    float f;
+    bool b;
+    bvec2 v2;
+    bvec3 v3;
+    bool arr[2];
+    Inner inner;
+    Inner inners[2];
+};
+
+layout(binding = 0, std140) uniform UBO { S s; } ubo;
+layout(binding = 1, std430) buffer SSBO { S s; S t; } ssbo;
+
+layout(buffer_reference, std430) buffer Ref { S s; };
+layout(push_constant) uniform PC { Ref ref; } pc;
+
+layout(local_size_x = 1) in;
+void main()
+{
+    ssbo.s = ubo.s;       // std140 uniform to std430 buffer (#2323)
+    pc.ref.s = ubo.s;     // std140 uniform to buffer reference
+    ssbo.t = ssbo.s;      // same type: plain store
+    S local = ubo.s;      // decode to real bools
+    ssbo.t = local;       // encode from real bools
+}
