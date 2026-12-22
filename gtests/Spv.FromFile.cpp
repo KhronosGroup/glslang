@@ -596,6 +596,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.sparseTextureClamp.frag",
         "spv.structAssignment.frag",
         "spv.structCopy.comp",
+        "spv.structCopyBoolBetweenBlocks.comp",
         "spv.structDeref.frag",
         "spv.structure.frag",
         "spv.switch.frag",
