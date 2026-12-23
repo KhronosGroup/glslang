@@ -300,11 +300,32 @@ TIntermTyped* TIntermediate::addAssign(TOperator op, TIntermTyped* left, TInterm
         if (!(right->getType().isScalar() && right->getType().isIntegerDomain()))
             return nullptr;
 
+        TIntermSymbol* symbol = left->getAsSymbolNode();
+        if (symbol == nullptr) {
+            // The l-value is an expression, as a member or an array element, which is
+            // not to be evaluated twice. So keep the compound assignment, and make its
+            // right side the offset in bytes, as addBinaryMath() does for
+            // "reference + int"; the back end does the address arithmetic.
+            if (left->getType().getReferentType()->containsUnsizedArray())
+                return nullptr;
+            TIntermConstantUnion* size =
+                addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(left->getType()), loc, true);
+            if (right->getBasicType() != EbtInt64)
+                right = createConversion(EbtInt64, right);
+            right = addBinaryMath(EOpMul, right, size, loc);
+            if (right == nullptr)
+                return nullptr;
+
+            TIntermBinary* assign = addBinaryNode(op, left, right, loc);
+            assign->setType(left->getType());
+            assign->getWritableType().getQualifier().clear();
+            return assign;
+        }
+
         TIntermTyped* node = addBinaryMath(op == EOpAddAssign ? EOpAdd : EOpSub, left, right, loc);
         if (!node)
             return nullptr;
 
-        TIntermSymbol* symbol = left->getAsSymbolNode();
         left = addSymbol(*symbol);
 
         node = addAssign(EOpAssign, left, node, loc);
