@@ -452,6 +452,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.bufferhandle30.frag",
         "spv.bufferhandleRuntimeArray.frag",
         "spv.bufferhandleUvec2.frag",
+        "spv.bufferReferenceInt64Offset.comp",
         "spv.bufferhandleSwizzle.frag",
         "spv.bufferhandle_Error.frag",
         "spv.bufferReferenceForwardDecl.comp",

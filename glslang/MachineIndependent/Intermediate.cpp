@@ -138,7 +138,9 @@ TIntermTyped* TIntermediate::addBinaryMath(TOperator op, TIntermTyped* left, TIn
             TIntermConstantUnion* size = addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(left->getType()), loc, true);
             left  = addBuiltInFunctionCall(loc, EOpConvPtrToUint64, true, left, TType(EbtUint64));
 
-            right = createConversion(EbtInt64, right);
+            // An int64_t needs no conversion, and one to its own type is invalid SPIR-V.
+            if (right->getBasicType() != EbtInt64)
+                right = createConversion(EbtInt64, right);
             right = addBinaryMath(EOpMul, right, size, loc);
 
             TIntermTyped *node = addBinaryMath(op, left, right, loc);
@@ -153,7 +155,8 @@ TIntermTyped* TIntermediate::addBinaryMath(TOperator op, TIntermTyped* left, TIn
             addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(right->getType()), loc, true);
         right = addBuiltInFunctionCall(loc, EOpConvPtrToUint64, true, right, TType(EbtUint64));
 
-        left  = createConversion(EbtInt64, left);
+        if (left->getBasicType() != EbtInt64)
+            left = createConversion(EbtInt64, left);
         left  = addBinaryMath(EOpMul, left, size, loc);
 
         TIntermTyped *node = addBinaryMath(op, left, right, loc);
