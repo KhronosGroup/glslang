@@ -4338,6 +4338,23 @@ Id Builder::createCompositeCompare(Decoration precision, Id value1, Id value2, b
     // Scalars and Vectors
 
     if (isScalarType(valueType) || isVectorType(valueType)) {
+        if (valueType != getTypeId(value2)) {
+            // One of the two is a bool or bvec that a block keeps as a uint or uvec:
+            // compare both as bools.
+            const auto asBool = [&](Id value) {
+                const Id type = getTypeId(value);
+                if (getMostBasicTypeClass(type) == Op::OpTypeBool)
+                    return value;
+                if (isScalarType(type))
+                    return createBinOp(Op::OpINotEqual, boolType, value, makeUintConstant(0));
+                const std::vector<Id> zeros(numConstituents, makeUintConstant(0));
+                return createBinOp(Op::OpINotEqual, makeVectorType(boolType, numConstituents), value,
+                                   makeCompositeConstant(type, zeros));
+            };
+            value1 = asBool(value1);
+            value2 = asBool(value2);
+            valueType = getTypeId(value1);
+        }
         assert(valueType == getTypeId(value2));
         // These just need a single comparison, just have
         // to figure out what it is.
