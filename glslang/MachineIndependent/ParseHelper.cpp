@@ -1610,6 +1610,10 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                         intermediate.addToCallGraph(infoSink, "main(", fnCandidate->getMangledName());
                     } else
                         intermediate.addToCallGraph(infoSink, currentCaller, fnCandidate->getMangledName());
+                    // The body can still come later in the shader, so only remember the call
+                    // here; finish() reports the ones that never got one.
+                    if (compileOnly && ! fnCandidate->isDefined())
+                        unresolvedCalls.push_back(TUnresolvedCall{loc, fnCandidate});
                 }
 
                 if (builtIn)
@@ -1779,6 +1783,13 @@ void TParseContext::handleCoopMat2FunctionCall(const TSourceLoc& loc, const TFun
 
                 // Add the function to the callgraph
                 intermediate.addToCallGraph(infoSink, currentCaller, param->getAsSymbolNode()->getMangledName());
+
+                if (compileOnly) {
+                    const TSymbol* symbol = symbolTable.find(param->getAsSymbolNode()->getMangledName());
+                    const TFunction* passedFunction = symbol ? symbol->getAsFunction() : nullptr;
+                    if (passedFunction != nullptr && ! passedFunction->isDefined())
+                        unresolvedCalls.push_back(TUnresolvedCall{loc, passedFunction});
+                }
 
                 // error checking that all parameters are 'const in'
                 if (fnCandidate->getBuiltInOp() == EOpCooperativeMatrixLoadTensorNV ||
@@ -7643,6 +7654,15 @@ void TParseContext::finish()
     // Check on array indexes for ES 2.0 (version 100) limitations.
     for (size_t i = 0; i < needsIndexLimitationChecking.size(); ++i)
         constantIndexExpressionCheck(needsIndexLimitationChecking[i]);
+
+    // Compile-only mode has no link step, so the call-graph check that normally reports
+    // a call to a function that is never given a body does not run. SPIR-V generation
+    // has no function to call for it and dereferences a null instruction instead.
+    for (size_t i = 0; i < unresolvedCalls.size(); ++i) {
+        if (! unresolvedCalls[i].function->isDefined())
+            error(unresolvedCalls[i].loc, "no function definition (body) found",
+                  unresolvedCalls[i].function->getName().c_str(), "");
+    }
 
     // Check for stages that are enabled by extension.
     // Can't do this at the beginning, it is chicken and egg to add a stage by
