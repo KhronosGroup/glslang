@@ -8967,10 +8967,14 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         }
     }
 
-    // some things can't have arrays of arrays
-    if (type.isArrayOfArrays()) {
+    // Conventional Vulkan descriptor arrays are flattened during SPIR-V generation.
+    // Descriptor heap arrays still use the existing array-of-arrays lowering.
+    // Structured heap members receive layoutDescriptorHeap after this check.
+    const bool descriptorHeap = qualifier.layoutDescriptorHeap ||
+        qualifier.storage == EvqResourceHeap || qualifier.storage == EvqSamplerHeap;
+    if (type.isArrayOfArrays() && descriptorHeap) {
         if (spvVersion.vulkan > 0) {
-            if (type.isOpaque() || (type.getQualifier().isUniformOrBuffer() && type.getBasicType() == EbtBlock))
+            if (type.isOpaque() || (qualifier.isUniformOrBuffer() && type.getBasicType() == EbtBlock))
                 warn(loc, "Generating SPIR-V array-of-arrays, but Vulkan only supports single array level for this resource", "[][]", "");
         }
     }

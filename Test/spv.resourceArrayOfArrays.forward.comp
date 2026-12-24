@@ -1,0 +1,26 @@
+#version 460
+layout(local_size_x = 1) in;
+layout(binding = 0) uniform samplerBuffer inputs[3][4];
+layout(binding = 1, rgba32f) writeonly uniform image2D outputs[2][3];
+
+vec4 readRow(samplerBuffer row[4])
+{
+    return texelFetch(row[2], 0);
+}
+
+void writePixel(writeonly image2D dst, vec4 value)
+{
+    imageStore(dst, ivec2(0), value);
+}
+
+void writeRow(writeonly image2D row[3], vec4 value)
+{
+    // The scalar argument must retain the actual image format.
+    writePixel(row[2], value);
+}
+
+void main()
+{
+    // Both texel buffer indices must remain constants (6 and 10).
+    writeRow(outputs[1], readRow(inputs[1]) + readRow(inputs[2]));
+}
