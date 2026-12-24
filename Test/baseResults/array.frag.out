@@ -11,7 +11,6 @@ ERROR: 0:52: '[' :  array index out of range '2'
 ERROR: 0:54: 'const' : non-matching or non-convertible constant type for const initializer 
 ERROR: 0:56: '=' :  cannot convert from ' const 2-element array of int' to ' temp 3-element array of int'
 ERROR: 0:57: '[]' : scalar integer expression required 
-ERROR: 0:57: '[' :  index out of range '-858993459'
 ERROR: 0:58: '[]' : scalar integer expression required 
 ERROR: 0:61: '' : array size required 
 ERROR: 0:62: '' : array size required 
@@ -28,7 +27,7 @@ ERROR: 0:106: 'constructor' : array argument must be sized
 ERROR: 0:111: 'variable index' : required extension not requested: GL_EXT_nonuniform_qualifier
 ERROR: 0:111: 'variable indexing sampler array' : not supported with this profile: none
 ERROR: 0:112: '[]' : array initializer must be sized 
-ERROR: 29 compilation errors.  No code generated.
+ERROR: 28 compilation errors.  No code generated.
 
 
 Shader version: 130
