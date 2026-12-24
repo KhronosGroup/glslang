@@ -1,0 +1,14 @@
+spv.bufferReferenceReadonlyLvalue.comp
+ERROR: 0:41: 'assign' :  l-value required "count" (can't modify a readonly buffer)
+ERROR: 0:42: 'assign' :  l-value required "s" (can't modify a readonly buffer)
+ERROR: 0:43: 'assign' :  l-value required "next" (can't modify a readonly buffer)
+ERROR: 0:44: 'assign' :  l-value required "x" (can't modify a readonly buffer)
+ERROR: 0:45: 'assign' :  l-value required "x" (can't modify a readonly buffer)
+ERROR: 0:45: 'out' : Non-L-value cannot be passed for 'out' or 'inout' parameters. 
+ERROR: 0:46: 'assign' :  l-value required "count" (can't modify a readonly buffer)
+ERROR: 0:46: 'out' : Non-L-value cannot be passed for 'out' or 'inout' parameters. 
+ERROR: 0:48: 'assign' :  l-value required "count" (can't modify a readonly buffer)
+ERROR: 9 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link

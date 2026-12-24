@@ -1,0 +1,49 @@
+#version 460
+
+#extension GL_EXT_buffer_reference : enable
+
+layout(local_size_x = 1) in;
+
+struct S { vec4 v; };
+
+layout(buffer_reference, std430) buffer Writable {
+    float x;
+    float at[];
+};
+
+layout(buffer_reference, std430) readonly buffer ReadonlyBlock {
+    uint count;
+    Writable next;
+    S s[];
+};
+
+layout(buffer_reference, std430) buffer ReadonlyMember {
+    readonly float x;
+    float y;
+};
+
+layout(push_constant) uniform Pass {
+    ReadonlyBlock block;
+    ReadonlyMember member;
+} pass;
+
+void set(out float value) { value = 1.0; }
+
+void main()
+{
+    // Allowed: readonly covers the block that declares it, not a buffer
+    // reached through a reference that block holds.
+    pass.block.next.x = 1.0;
+    pass.block.next.at[3] = 1.0;
+    pass.member.y = pass.member.x;
+
+    // Errors: a write to a readonly member through a reference.
+    pass.block.count = 1u;
+    pass.block.s[2].v.x = 1.0;
+    pass.block.next = pass.block.next;
+    pass.member.x = 1.0;
+    set(pass.member.x);
+    atomicAdd(pass.block.count, 1u);
+    ReadonlyBlock local = pass.block;
+    local.count += 1u;
+}
