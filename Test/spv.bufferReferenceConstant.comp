@@ -1,0 +1,56 @@
+#version 450
+
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference2 : require
+#extension GL_EXT_buffer_reference_uvec2 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+layout(local_size_x = 1) in;
+
+layout(buffer_reference, std430) buffer Ref {
+    int v;
+    int a[3];
+};
+
+struct Holder {
+    Ref ref;
+    int n;
+};
+
+layout(push_constant) uniform Pass {
+    Ref dst;
+    int i;
+} pass;
+
+int twice(int x) { return 2 * x; }
+
+void main()
+{
+    // A member reached through a reference made from a constant is read from
+    // memory: it is not folded, and has the member's type.
+    pass.dst.v = Ref(uint64_t(64)).v;
+    pass.dst.v = Ref(uint64_t(64)).a[2];
+    pass.dst.v = Ref(uint64_t(64)).v + 1;
+    pass.dst.v = twice(Ref(uint64_t(64)).v);
+    Ref(uint64_t(64)).v = 1;
+
+    // Indexing a reference is address arithmetic: 64 + 2 * 16 is 96.
+    pass.dst.v = Ref(uint64_t(64))[2].v;
+
+    // With an index that is not a constant, neither is the sum.
+    pass.dst.v = Ref(uint64_t(64))[pass.i].v;
+    pass.dst.v = Holder(Ref(uint64_t(64))[pass.i], 1).ref.v;
+
+    // A reference held by a constant struct or array is still folded out of it.
+    pass.dst.v = Holder(Ref(uint64_t(64)), 1).ref.v;
+    pass.dst.v = Ref[2](Ref(uint64_t(64)), Ref(uint64_t(96)))[1].v;
+
+    // A conversion between a reference and a uvec2 is not folded, so its result
+    // is not a constant either.
+    pass.dst.v = Ref(uvec2(64u, 0u)).v;
+    Ref(uvec2(64u, 0u)).v = 1;
+    pass.dst.v = Ref(uvec2(64u, 0u))[2].v;
+    pass.dst.v = Holder(Ref(uvec2(64u, 0u)), 1).ref.v;
+    pass.dst.v = Ref[2](Ref(uvec2(64u, 0u)), Ref(uvec2(96u, 0u)))[1].v;
+    pass.dst.v = int(uvec2(Ref(uint64_t(64))).x);
+}
