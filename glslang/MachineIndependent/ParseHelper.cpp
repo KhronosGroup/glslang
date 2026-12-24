@@ -11792,8 +11792,17 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
             error(memberLoc, "member cannot have a spirv_decorate_id qualifier", memberType.getFieldName().c_str(), "");
         if ((currentBlockQualifier.storage == EvqUniform || currentBlockQualifier.storage == EvqBuffer) && (memberQualifier.isInterpolation() || memberQualifier.isAuxiliary()))
             error(memberLoc, "member of uniform or buffer block cannot have an auxiliary or interpolation qualifier", memberType.getFieldName().c_str(), "");
-        if (memberType.isArray())
-            arraySizesCheck(memberLoc, currentBlockQualifier, memberType.getArraySizes(), nullptr, member == typeList.size() - 1);
+        if (memberType.isArray()) {
+            const bool lastMember = member == typeList.size() - 1;
+            arraySizesCheck(memberLoc, currentBlockQualifier, memberType.getArraySizes(), nullptr, lastMember);
+            // Desktop sizes an unsized array from its use, but nothing does so for the
+            // type a buffer_reference block declares: there it stays run-time sized,
+            // which only the last member can be.
+            if (currentBlockQualifier.hasBufferReference() && !lastMember && memberType.isUnsizedArray() &&
+                !isEsProfile())
+                error(memberLoc, "only the last member of a buffer_reference block can be an unsized array",
+                      memberType.getFieldName().c_str(), "");
+        }
         if (memberQualifier.hasOffset()) {
             if (spvVersion.spv == 0) {
                 profileRequires(memberLoc, ~EEsProfile, 440, E_GL_ARB_enhanced_layouts, "\"offset\" on block member");

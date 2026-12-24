@@ -1,0 +1,8 @@
+spv.bufferReferenceUnsizedArray_Error.comp
+ERROR: 0:11: 'values' : only the last member of a buffer_reference block can be an unsized array 
+ERROR: 0:16: 'values' : only the last member of a buffer_reference block can be an unsized array 
+ERROR: 0:21: 'values' : only the last member of a buffer_reference block can be an unsized array 
+ERROR: 3 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
