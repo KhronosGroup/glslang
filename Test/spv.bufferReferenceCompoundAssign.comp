@@ -1,0 +1,64 @@
+#version 450
+
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference2 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+layout(local_size_x = 1) in;
+
+layout(buffer_reference) buffer Node;
+layout(buffer_reference, std430) buffer Node {
+    Node next;
+    int value;
+};
+
+struct Holder {
+    Node node;
+    int count;
+};
+
+layout(push_constant) uniform Pass {
+    Node node;
+    int i;
+} pass;
+
+layout(set = 0, binding = 0, std430) buffer Kept {
+    Node node;
+    Node nodes[4];
+    Holder holder;
+} kept;
+
+int calls = 0;
+
+int counted(int i)
+{
+    ++calls;
+    return i & 3;
+}
+
+void main()
+{
+    // "reference += int" and "reference -= int" where the reference is not a
+    // variable: a member of a block, reached through a reference or not, ...
+    pass.node.next += pass.i;
+    kept.node -= 2;
+    kept.holder.node += 1;
+
+    // ... an array element, whose index is evaluated once, ...
+    kept.nodes[pass.i] += 1;
+    kept.nodes[counted(pass.i)] -= pass.i;
+
+    Node local[2] = Node[2](pass.node, pass.node);
+    int i = 0;
+    local[i++] += 3;
+
+    // ... and a member of a local struct.
+    Holder holder = Holder(pass.node, 1);
+    holder.node += holder.count;
+
+    // A 64-bit offset needs no conversion.
+    kept.node += int64_t(pass.i);
+
+    // The assignment's value is the new reference.
+    (kept.node += 1).value = local[i].value + holder.node.value + calls;
+}

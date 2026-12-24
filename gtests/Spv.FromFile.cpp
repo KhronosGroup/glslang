@@ -459,6 +459,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.bufferReferenceReadonlyLvalue.comp",
         "spv.bufferReferenceStorageBool.comp",
         "spv.bufferReferenceWriteonlyRvalue.frag",
+        "spv.bufferReferenceCompoundAssign.comp",
         "spv.builtInXFB.vert",
         "spv.conditionalDemote.frag",
         "spv.conditionalDiscard.frag",
