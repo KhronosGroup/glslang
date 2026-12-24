@@ -1517,6 +1517,20 @@ TIntermTyped* TParseContext::handleFunctionCall(const TSourceLoc& loc, TFunction
                     }
                     const TType& argType = arg->getAsTyped()->getType();
                     const TQualifier& argQualifier = argType.getQualifier();
+                    if (!builtIn && (*fnCandidate)[i].type->containsRuntimeSizedBuffer()) {
+                        // A local copy or constructor cannot supply a heap address.
+                        const TIntermTyped* base = arg->getAsTyped();
+                        while (const auto* access = base->getAsBinaryNode()) {
+                            if (access->getOp() != EOpIndexDirectStruct && access->getOp() != EOpIndexDirect &&
+                                access->getOp() != EOpIndexIndirect)
+                                break;
+                            base = access->getLeft();
+                        }
+                        if (!base->getAsSymbolNode() || (base->getQualifier().storage != EvqResourceHeap &&
+                                                        !base->getQualifier().isParamInput()))
+                            error(arg->getLoc(), "runtime-sized buffer argument must come from a resource heap or parameter",
+                                  fnCandidate->getName().c_str(), "");
+                    }
                     bool containsBindlessSampler = intermediate.getBindlessMode() && argType.containsSampler();
                     if (argQualifier.isMemory() && !containsBindlessSampler && (argType.containsOpaque() || argType.isReference())) {
                         const char* message = "argument cannot drop memory qualifier when passed to formal parameter";
@@ -5202,6 +5216,12 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
     else
         constructorString.append("constructor");
 
+    // A runtime-sized buffer descriptor has no value component count.
+    if (type.containsRuntimeSizedBuffer()) {
+        error(loc, "cannot construct a runtime-sized buffer", constructorString.c_str(), "");
+        return true;
+    }
+
     // See if it's a matrix
     bool constructingMatrix = false;
     switch (op) {
@@ -5261,6 +5281,10 @@ bool TParseContext::constructorError(const TSourceLoc& loc, TIntermNode* node, T
                 return true;
             }
             arrayArg = true;
+        }
+        if (function[arg].type->containsRuntimeSizedBuffer()) {
+            error(loc, "cannot construct from a runtime-sized buffer", constructorString.c_str(), "");
+            return true;
         }
         if (function[arg].type->getBasicType() == EbtString) {
             error(loc, "cannot convert a string", constructorString.c_str(), "");
@@ -8967,13 +8991,14 @@ void TParseContext::layoutTypeCheck(const TSourceLoc& loc, const TType& type)
         }
     }
 
-    // some things can't have arrays of arrays
-    if (type.isArrayOfArrays()) {
-        if (spvVersion.vulkan > 0) {
-            if (type.isOpaque() || (type.getQualifier().isUniformOrBuffer() && type.getBasicType() == EbtBlock))
-                warn(loc, "Generating SPIR-V array-of-arrays, but Vulkan only supports single array level for this resource", "[][]", "");
-        }
-    }
+    // Heap descriptor arrays are flattened during SPIR-V generation.
+    // Conventional descriptors retain their array-of-arrays diagnostic.
+    // Structured heap members receive layoutDescriptorHeap after this check.
+    const bool descriptorHeap = qualifier.layoutDescriptorHeap ||
+        qualifier.storage == EvqResourceHeap || qualifier.storage == EvqSamplerHeap;
+    if (type.isArrayOfArrays() && !descriptorHeap && spvVersion.vulkan > 0 &&
+        (type.isOpaque() || (qualifier.isUniformOrBuffer() && type.getBasicType() == EbtBlock)))
+        warn(loc, "Generating SPIR-V array-of-arrays, but Vulkan only supports single array level for this resource", "[][]", "");
 
     // "The offset qualifier can only be used on block members of blocks..."
     if (qualifier.hasOffset()) {
@@ -11679,10 +11704,26 @@ void TParseContext::descHeapBuiltinRemap(TType* type, bool rootNode)
         qualifier->builtIn = heapBuiltIn;
 
     if (type->isStruct() && !qualifier->isUniformOrBuffer()) {
-        TTypeList* types = type->getWritableStruct();
-        for (auto typeLoc : *types) {
-            descHeapBuiltinRemap(typeLoc.type, false);
+        // A structure declaration may also be used as an ordinary function
+        // parameter. Qualify a separate member list for its heap layout.
+        if (!rootNode) {
+            const TTypeList* source = type->getStruct();
+            TTypeList*& members = heapStructCopies[source];
+            if (members) {
+                type->setStruct(members);
+                return;
+            }
+            members = new TTypeList(*source);
+            for (auto& member : *members) {
+                TType* copy = new TType;
+                copy->shallowCopy(*member.type);
+                member.type = copy;
+            }
+            type->setStruct(members);
+            intermediate.recordStructSource(members, source);
         }
+        for (auto typeLoc : *type->getWritableStruct())
+            descHeapBuiltinRemap(typeLoc.type, false);
 
         return;
     }

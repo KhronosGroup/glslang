@@ -1,0 +1,72 @@
+#version 460
+#extension GL_EXT_descriptor_heap : require
+#extension GL_EXT_structured_descriptor_heap : require
+#extension GL_EXT_samplerless_texture_functions : require
+
+layout(local_size_x = 1) in;
+
+layout(buffer_type, std430) buffer Data {
+    uint column;
+};
+
+struct Material {
+    texture2D textures[2][3];
+    Data buffers[2][3];
+};
+
+struct BufferSet {
+    Data buffers[2][3];
+};
+
+layout(heap_offset = 4096) resourceheap Resources {
+    Material materials[2];
+    BufferSet sets[2];
+} resources;
+
+layout(descriptor_heap, std430) buffer Flags {
+    bool enabled;
+    bool values[2];
+} flags[2][3];
+
+layout(binding = 0) buffer Output {
+    vec4 color;
+} result;
+
+vec4 fetch(texture2D tex)
+{
+    return texelFetch(tex, ivec2(0), 0);
+}
+
+vec4 fetchRow(texture2D row[3], uint column)
+{
+    return fetch(row[column]);
+}
+
+uint updateColumn(Data buffers[2][3])
+{
+    buffers[0][0].column = 2u;
+    return buffers[1][2].column;
+}
+
+uint getColumn(BufferSet sets[2])
+{
+    // No texture is present to mark this structure as opaque.
+    return updateColumn(sets[1].buffers);
+}
+
+vec4 fetchMaterial(Material inputs[2], uint i)
+{
+    // The heap access keeps both the material index and the member index.
+    inputs[i].buffers[0][0].column = 1u;
+    uint column = inputs[i].buffers[1][2].column % 3u;
+    return fetchRow(inputs[i].textures[1], column);
+}
+
+void main()
+{
+    // The buffer payload stores bool as uint in both directions.
+    flags[1][2].enabled = !flags[0][0].enabled;
+    bool values[2] = flags[1][2].values;
+    flags[0][1].values = values;
+    result.color = fetchMaterial(resources.materials, getColumn(resources.sets) & 1u);
+}

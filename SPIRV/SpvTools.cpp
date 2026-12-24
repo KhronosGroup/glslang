@@ -43,6 +43,7 @@
 #include <iostream>
 
 #include "SpvTools.h"
+#include "spirv.hpp11"
 #include "spirv-tools/optimizer.hpp"
 #include "glslang/MachineIndependent/localintermediate.h"
 
@@ -204,6 +205,21 @@ void SpirvToolsTransform(const glslang::TIntermediate& intermediate, std::vector
         optimizer.RegisterPerformancePasses();
     if (options->optimizeSize)
         optimizer.RegisterSizePasses();
+
+    // An unspecialized image parameter may need formatless access. Once
+    // optimization leaves only formatted variants, trim unused capabilities.
+    if (!prelegalization && (options->optimizeSize || options->optimizePerformance)) {
+        // Capabilities immediately follow the five-word module header.
+        constexpr unsigned opCapability = (2u << spv::WordCountShift) | static_cast<unsigned>(spv::Op::OpCapability);
+        for (size_t i = 5; i + 1 < spirv.size() && spirv[i] == opCapability; i += 2) {
+            const auto capability = static_cast<spv::Capability>(spirv[i + 1]);
+            if (capability == spv::Capability::StorageImageWriteWithoutFormat ||
+                capability == spv::Capability::StorageImageReadWithoutFormat) {
+                optimizer.RegisterPass(spvtools::CreateTrimCapabilitiesPass());
+                break;
+            }
+        }
+    }
 
     spvtools::OptimizerOptions spvOptOptions;
     if (options->optimizerAllowExpandedIDBound)
