@@ -1,0 +1,25 @@
+#version 450 core
+
+#extension GL_EXT_spirv_intrinsics: enable
+
+layout(local_size_x = 1) in;
+
+// The formal image parameters have no format, so they accept images of any format.
+spirv_instruction(id = 99) // OpImageWrite
+void imageWriteAny(uimage2D image, ivec2 coord, uvec4 texel);
+
+spirv_instruction(id = 98) // OpImageRead
+uvec4 imageReadAny(uimage2D image, ivec2 coord);
+
+spirv_instruction(id = 99) // OpImageWrite
+void imageWriteAnyF(image2D image, ivec2 coord, vec4 texel);
+
+layout(set = 0, binding = 0, r32ui) uniform uimage2D uimg;
+layout(set = 0, binding = 1, rgba8) uniform image2D fimg;
+
+void main()
+{
+    uvec4 v = imageReadAny(uimg, ivec2(1));
+    imageWriteAny(uimg, ivec2(0), v);
+    imageWriteAnyF(fimg, ivec2(0), vec4(1.0));
+}
