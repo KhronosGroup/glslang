@@ -4984,17 +4984,43 @@ void Builder::accessChainStore(Id rvalue, Decoration nonUniform, spv::MemoryAcce
             memoryAccess = (spv::MemoryAccessMask)(memoryAccess | spv::MemoryAccessMask::Aligned);
         }
 
-        // If swizzle still exists, it may be out-of-order, we must load the target vector,
-        // extract and insert elements to perform writeMask and/or swizzle.
+        // If swizzle still exists, it may be out-of-order. If it overwrites every component
+        // of the target vector, permute the source directly without loading the target.
+        // Otherwise, we must load the target vector, extract and insert elements to perform
+        // writeMask and/or swizzle.
         if (accessChain.swizzle.size() > 0) {
-            // The read-modify-write load hits the same pointer as the store, so it needs the
-            // same memory operands (while flipping MakePointerAvailable to Visible).
-            // In particular a PhysicalStorageBuffer access must carry Aligned.
-            auto loadAccess = memoryAccess & ~spv::MemoryAccessMask::MakePointerAvailableKHR;
-            if (anySet(memoryAccess, spv::MemoryAccessMask::MakePointerAvailableKHR))
-                loadAccess = loadAccess | spv::MemoryAccessMask::MakePointerVisibleKHR;
-            Id tempBaseId = createLoad(base, spv::NoPrecision, loadAccess, scope, alignment);
-            source = createLvalueSwizzle(getTypeId(tempBaseId), tempBaseId, source, accessChain.swizzle);
+            Id targetType = getDerefTypeId(base);
+            unsigned int numTargetComponents = getNumTypeComponents(targetType);
+            std::vector<unsigned> inverseSwizzle;
+            bool fullOverwrite = false;
+            if (isVectorType(targetType) && isVector(source) &&
+                accessChain.swizzle.size() == numTargetComponents &&
+                getNumComponents(source) == numTargetComponents) {
+                inverseSwizzle.resize(numTargetComponents);
+                std::vector<bool> written(numTargetComponents, false);
+                fullOverwrite = true;
+                for (unsigned int i = 0; i < numTargetComponents; ++i) {
+                    if (accessChain.swizzle[i] >= numTargetComponents || written[accessChain.swizzle[i]]) {
+                        fullOverwrite = false;
+                        break;
+                    }
+                    written[accessChain.swizzle[i]] = true;
+                    inverseSwizzle[accessChain.swizzle[i]] = i;
+                }
+            }
+
+            if (fullOverwrite) {
+                source = createRvalueSwizzle(spv::NoPrecision, targetType, source, inverseSwizzle);
+            } else {
+                // The read-modify-write load hits the same pointer as the store, so it needs the
+                // same memory operands (while flipping MakePointerAvailable to Visible).
+                // In particular a PhysicalStorageBuffer access must carry Aligned.
+                auto loadAccess = memoryAccess & ~spv::MemoryAccessMask::MakePointerAvailableKHR;
+                if (anySet(memoryAccess, spv::MemoryAccessMask::MakePointerAvailableKHR))
+                    loadAccess = loadAccess | spv::MemoryAccessMask::MakePointerVisibleKHR;
+                Id tempBaseId = createLoad(base, spv::NoPrecision, loadAccess, scope, alignment);
+                source = createLvalueSwizzle(getTypeId(tempBaseId), tempBaseId, source, accessChain.swizzle);
+            }
         }
 
         createStore(source, base, memoryAccess, scope, alignment);

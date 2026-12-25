@@ -503,6 +503,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.fragmentDensity-neg.frag",
         "spv.fsi.frag",
         "spv.fsi_Error.frag",
+        "spv.fullSwizzleStore.vert",
         "spv.fullyCovered.frag",
         "spv.functionCall.frag",
         "spv.functionControlAttributes.frag",
