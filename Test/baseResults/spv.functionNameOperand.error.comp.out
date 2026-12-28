@@ -1,0 +1,13 @@
+spv.functionNameOperand.error.comp
+ERROR: 0:31: ':' :  wrong operand types: no operation ':' exists that takes a left-hand operand of type ' temp unknown type' and a right operand of type ' temp unknown type' (or there is no acceptable conversion)
+ERROR: 0:32: 'assign' :  cannot convert from ' temp unknown type' to ' temp unknown type'
+ERROR: 0:33: '==' :  wrong operand types: no operation '==' exists that takes a left-hand operand of type ' temp unknown type' and a right operand of type ' temp unknown type' (or there is no acceptable conversion)
+ERROR: 0:34: '!=' :  wrong operand types: no operation '!=' exists that takes a left-hand operand of type ' temp unknown type' and a right operand of type ' temp unknown type' (or there is no acceptable conversion)
+ERROR: 0:37: ':' :  wrong operand types: no operation ':' exists that takes a left-hand operand of type ' temp unknown type' and a right operand of type ' temp unknown type' (or there is no acceptable conversion)
+ERROR: 0:38: 'coopMatPerElementNV' : function argument must be a function name 
+ERROR: 0:39: 'coopMatReduceNV' : function argument must be a function name 
+ERROR: 0:40: 'coopMatLoadTensorNV' : function argument must be a function name 
+ERROR: 8 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link

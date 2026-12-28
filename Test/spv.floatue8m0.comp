@@ -74,4 +74,5 @@ void main()
     f8_3 = uintBitsToFloatue8m0EXT(u8_3);
     f8_4 = uintBitsToFloatue8m0EXT(u8_4);
     f8_5 = uintBitsToFloatue8m0EXT(u8_5);
+    buf.b2 = fue8m0vec2(b, 1.0);
 }

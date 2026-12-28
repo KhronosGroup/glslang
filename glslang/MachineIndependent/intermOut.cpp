@@ -1012,6 +1012,15 @@ bool TOutputTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* node
     case EOpRayQueryGetWorldRayOrigin:                                     out.debug << "rayQueryGetWorldRayOriginEXT"; break;
     case EOpRayQueryGetIntersectionObjectToWorld:                          out.debug << "rayQueryGetIntersectionObjectToWorldEXT"; break;
     case EOpRayQueryGetIntersectionWorldToObject:                          out.debug << "rayQueryGetIntersectionWorldToObjectEXT"; break;
+    case EOpGetInstanceCustomIndexAtLevelAMDX:                             out.debug << "getInstanceCustomIndexAtLevelAMDX"; break;
+    case EOpGetInstanceIdAtLevelAMDX:                                      out.debug << "getInstanceIdAtLevelAMDX"; break;
+    case EOpGetObjectToWorldAtLevelAMDX:                                   out.debug << "getObjectToWorldAtLevelAMDX"; break;
+    case EOpGetWorldToObjectAtLevelAMDX:                                   out.debug << "getWorldToObjectAtLevelAMDX"; break;
+    case EOpRayQueryGetIntersectionInstanceLevelAMDX:                      out.debug << "rayQueryGetIntersectionInstanceLevelAMDX"; break;
+    case EOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX:          out.debug << "rayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX"; break;
+    case EOpRayQueryGetIntersectionInstanceIdAtLevelAMDX:                   out.debug << "rayQueryGetIntersectionInstanceIdAtLevelAMDX"; break;
+    case EOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX:                out.debug << "rayQueryGetIntersectionObjectToWorldAtLevelAMDX"; break;
+    case EOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX:                out.debug << "rayQueryGetIntersectionWorldToObjectAtLevelAMDX"; break;
     case EOpRayQueryGetIntersectionTriangleVertexPositionsEXT:             out.debug << "rayQueryGetIntersectionTriangleVertexPositionsEXT"; break;
     case EOpRayQueryGetIntersectionClusterIdNV:                            out.debug << "rayQueryGetIntersectionClusterIdNV"; break;
     case EOpRayQueryGetIntersectionSpherePositionNV:                       out.debug << "rayQueryGetIntersectionSpherePositionNV"; break;
@@ -1041,6 +1050,11 @@ bool TOutputTraverser::visitAggregate(TVisit /* visit */, TIntermAggregate* node
     case EOpCooperativeVectorStoreNV:  out.debug << "Store cooperative vector NV"; break;
     case EOpCooperativeVectorOuterProductAccumulateNV: out.debug << "Cooperative vector outer product accumulate NV"; break;
     case EOpCooperativeVectorReduceSumAccumulateNV: out.debug << "Cooperative vector reduce sum accumulate NV"; break;
+    case EOpCooperativeVectorMatrixLoadEXT: out.debug << "Load cooperative-vector matrix EXT"; break;
+    case EOpCooperativeVectorMatrixMulEXT: out.debug << "Cooperative vector matrix multiply EXT"; break;
+    case EOpCooperativeVectorMatrixMulAddEXT: out.debug << "Cooperative vector matrix multiply add EXT"; break;
+    case EOpCooperativeVectorOuterProductEXT: out.debug << "Cooperative vector outer product EXT"; break;
+    case EOpCooperativeVectorMatrixAccumulateEXT: out.debug << "Accumulate cooperative-vector matrix EXT"; break;
 
     case EOpTensorReadARM:   out.debug << "Read from tensor";  break;
     case EOpTensorWriteARM:  out.debug << "Write to tensor";  break;

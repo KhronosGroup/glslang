@@ -10,7 +10,7 @@ ERROR: node is still EOpNull!
 0:9    Sequence
 0:9      move second child to first child ( temp highp 4-component vector of float)
 0:9        'gl_Position' ( gl_Position highp 4-component vector of float Position)
-0:9        Construct vec4 ( temp highp 4-component vector of float)
+0:9        Construct vec4 ( temp mediump 4-component vector of float)
 0:9          textureOffset ( global mediump float)
 0:9            's' ( uniform mediump sampler2DArrayShadow)
 0:9            Constant:
@@ -41,7 +41,7 @@ ERROR: node is still EOpNull!
 0:9    Sequence
 0:9      move second child to first child ( temp highp 4-component vector of float)
 0:9        'gl_Position' ( gl_Position highp 4-component vector of float Position)
-0:9        Construct vec4 ( temp highp 4-component vector of float)
+0:9        Construct vec4 ( temp mediump 4-component vector of float)
 0:9          textureOffset ( global mediump float)
 0:9            's' ( uniform mediump sampler2DArrayShadow)
 0:9            Constant:

@@ -701,53 +701,6 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
         "f16vec4   fwidthCoarse(f16vec4);"
     );
 
-    TString derivativesAndControl64bits (
-        "float64_t dFdx(float64_t);"
-        "f64vec2   dFdx(f64vec2);"
-        "f64vec3   dFdx(f64vec3);"
-        "f64vec4   dFdx(f64vec4);"
-
-        "float64_t dFdy(float64_t);"
-        "f64vec2   dFdy(f64vec2);"
-        "f64vec3   dFdy(f64vec3);"
-        "f64vec4   dFdy(f64vec4);"
-
-        "float64_t dFdxFine(float64_t);"
-        "f64vec2   dFdxFine(f64vec2);"
-        "f64vec3   dFdxFine(f64vec3);"
-        "f64vec4   dFdxFine(f64vec4);"
-
-        "float64_t dFdyFine(float64_t);"
-        "f64vec2   dFdyFine(f64vec2);"
-        "f64vec3   dFdyFine(f64vec3);"
-        "f64vec4   dFdyFine(f64vec4);"
-
-        "float64_t dFdxCoarse(float64_t);"
-        "f64vec2   dFdxCoarse(f64vec2);"
-        "f64vec3   dFdxCoarse(f64vec3);"
-        "f64vec4   dFdxCoarse(f64vec4);"
-
-        "float64_t dFdyCoarse(float64_t);"
-        "f64vec2   dFdyCoarse(f64vec2);"
-        "f64vec3   dFdyCoarse(f64vec3);"
-        "f64vec4   dFdyCoarse(f64vec4);"
-
-        "float64_t fwidth(float64_t);"
-        "f64vec2   fwidth(f64vec2);"
-        "f64vec3   fwidth(f64vec3);"
-        "f64vec4   fwidth(f64vec4);"
-
-        "float64_t fwidthFine(float64_t);"
-        "f64vec2   fwidthFine(f64vec2);"
-        "f64vec3   fwidthFine(f64vec3);"
-        "f64vec4   fwidthFine(f64vec4);"
-
-        "float64_t fwidthCoarse(float64_t);"
-        "f64vec2   fwidthCoarse(f64vec2);"
-        "f64vec3   fwidthCoarse(f64vec3);"
-        "f64vec4   fwidthCoarse(f64vec4);"
-    );
-
     //============================================================================
     //
     // Prototypes for built-in functions seen by both vertex and fragment shaders.
@@ -4744,28 +4697,6 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "\n");
     }
 
-    if (profile != EEsProfile && version >= 450) {
-        stageBuiltins[EShLangFragment].append(derivativesAndControl64bits);
-        stageBuiltins[EShLangFragment].append(
-            "float64_t interpolateAtCentroid(float64_t);"
-            "f64vec2   interpolateAtCentroid(f64vec2);"
-            "f64vec3   interpolateAtCentroid(f64vec3);"
-            "f64vec4   interpolateAtCentroid(f64vec4);"
-
-            "float64_t interpolateAtSample(float64_t, int);"
-            "f64vec2   interpolateAtSample(f64vec2,   int);"
-            "f64vec3   interpolateAtSample(f64vec3,   int);"
-            "f64vec4   interpolateAtSample(f64vec4,   int);"
-
-            "float64_t interpolateAtOffset(float64_t, f64vec2);"
-            "f64vec2   interpolateAtOffset(f64vec2,   f64vec2);"
-            "f64vec3   interpolateAtOffset(f64vec3,   f64vec2);"
-            "f64vec4   interpolateAtOffset(f64vec4,   f64vec2);"
-
-            "\n");
-
-    }
-
     // GL_EXT_expect_assume
     if ((profile == EEsProfile && version >= 310) ||
          ((profile != EEsProfile && version >= 140))) {
@@ -4971,6 +4902,9 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
         // adding it introduces undesirable tempArgs on the stack. What we want
         // is more like "buf" thought of as a pointer value being an in parameter.
         stageBuiltins[EShLangCompute].append(
+            "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal floate4m3_t[] buf, uint element, uint stride, bool colMajor);\n"
+            "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal floate5m2_t[] buf, uint element, uint stride, bool colMajor);\n"
+            "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal bfloat16_t[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal float16_t[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal float[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal uint8_t[] buf, uint element, uint stride, bool colMajor);\n"
@@ -4980,6 +4914,9 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal uvec2[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatLoadNV(out fcoopmatNV m, volatile coherent nontemporal uvec4[] buf, uint element, uint stride, bool colMajor);\n"
 
+            "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal floate4m3_t[] buf, uint element, uint stride, bool colMajor);\n"
+            "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal floate5m2_t[] buf, uint element, uint stride, bool colMajor);\n"
+            "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal bfloat16_t[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal float16_t[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal float[] buf, uint element, uint stride, bool colMajor);\n"
             "void coopMatStoreNV(fcoopmatNV m, volatile coherent nontemporal float64_t[] buf, uint element, uint stride, bool colMajor);\n"
@@ -5527,6 +5464,40 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "const int gl_ComponentTypeFloatE5M2NV              = 1000491003;\n"
             "\n"
             );
+
+        // The array element types of these declarations are placeholders.
+        // Function matching accepts any scalar or vector array element type
+        // in the positions permitted by GL_EXT_cooperative_vector.
+        commonBuiltins.append(
+            "void coopVecMatrixLoadEXT(out coopvecmatEXT, const uint[], uint, uint, int, bool);\n"
+            "void coopVecMatrixLoadEXT(out coopvecmatEXT, const uint[], uint64_t, uint, int, bool);\n"
+            "void coopVecMatMulEXT(out vector, coopvecmatEXT, vector, int);\n"
+            "void coopVecMatMulAddEXT(out vector, coopvecmatEXT, vector, int, vector);\n"
+            "void coopVecOuterProductEXT(out coopvecmatEXT, const vector, const vector);\n"
+            "void coopVecMatrixAccumulateEXT(coopvecmatEXT, uint[], uint, uint, int);\n"
+            "void coopVecMatrixAccumulateEXT(coopvecmatEXT, uint[], uint64_t, uint, int);\n"
+            "\n"
+            "const int gl_ComponentTypeFloat16EXT                = 0;\n"
+            "const int gl_ComponentTypeFloat32EXT                = 1;\n"
+            "const int gl_ComponentTypeFloat64EXT                = 2;\n"
+            "const int gl_ComponentTypeSignedInt8EXT             = 3;\n"
+            "const int gl_ComponentTypeSignedInt16EXT            = 4;\n"
+            "const int gl_ComponentTypeSignedInt32EXT            = 5;\n"
+            "const int gl_ComponentTypeSignedInt64EXT            = 6;\n"
+            "const int gl_ComponentTypeUnsignedInt8EXT           = 7;\n"
+            "const int gl_ComponentTypeUnsignedInt16EXT          = 8;\n"
+            "const int gl_ComponentTypeUnsignedInt32EXT          = 9;\n"
+            "const int gl_ComponentTypeUnsignedInt64EXT          = 10;\n"
+            "const int gl_ComponentTypeSignedInt8PackedEXT       = 1000491000;\n"
+            "const int gl_ComponentTypeUnsignedInt8PackedEXT     = 1000491001;\n"
+            "const int gl_ComponentTypeFloatE4M3EXT              = 1000491002;\n"
+            "const int gl_ComponentTypeFloatE5M2EXT              = 1000491003;\n"
+            "\n"
+            "const int gl_CooperativeVectorMatrixLayoutRowMajorEXT           = 0;\n"
+            "const int gl_CooperativeVectorMatrixLayoutColumnMajorEXT        = 1;\n"
+            "const int gl_CooperativeVectorMatrixLayoutInferencingOptimalEXT = 2;\n"
+            "const int gl_CooperativeVectorMatrixLayoutTrainingOptimalEXT    = 3;\n"
+            "\n");
     }
 
     //============================================================================
@@ -5700,7 +5671,7 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
     }
 
     // Builtins for GL_NV_ray_tracing/GL_NV_ray_tracing_motion_blur/GL_EXT_ray_tracing/GL_EXT_ray_query/
-    // GL_NV_shader_invocation_reorder/GL_KHR_ray_tracing_position_Fetch
+    // GL_NV_shader_invocation_reorder/GL_KHR_ray_tracing_position_Fetch/GL_AMDX_multi_level_acceleration_structure
     if (profile != EEsProfile && version >= 460) {
          commonBuiltins.append("void rayQueryInitializeEXT(rayQueryEXT, accelerationStructureEXT, uint, uint, vec3, float, vec3, float);"
             "void rayQueryTerminateEXT(rayQueryEXT);"
@@ -5725,6 +5696,11 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "vec3 rayQueryGetIntersectionObjectRayOriginEXT(rayQueryEXT, bool);"
             "mat4x3 rayQueryGetIntersectionObjectToWorldEXT(rayQueryEXT, bool);"
             "mat4x3 rayQueryGetIntersectionWorldToObjectEXT(rayQueryEXT, bool);"
+            "uint rayQueryGetIntersectionInstanceLevelAMDX(rayQueryEXT, bool);"
+            "int rayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX(rayQueryEXT, bool, uint);"
+            "int rayQueryGetIntersectionInstanceIdAtLevelAMDX(rayQueryEXT, bool, uint);"
+            "mat4x3 rayQueryGetIntersectionObjectToWorldAtLevelAMDX(rayQueryEXT, bool, uint);"
+            "mat4x3 rayQueryGetIntersectionWorldToObjectAtLevelAMDX(rayQueryEXT, bool, uint);"
             "void rayQueryGetIntersectionTriangleVertexPositionsEXT(rayQueryEXT, bool, out vec3[3]);"
             "int rayQueryGetIntersectionClusterIdNV(rayQueryEXT, bool);"
             "vec3 rayQueryGetIntersectionSpherePositionNV(rayQueryEXT, bool);"
@@ -5829,6 +5805,15 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
             "bool reportIntersectionNV(float, uint);"
             "bool reportIntersectionEXT(float, uint);"
             "\n");
+        const char *mlasFunctions =
+            "int getInstanceCustomIndexAtLevelAMDX(uint);"
+            "int getInstanceIdAtLevelAMDX(uint);"
+            "mat4x3 getObjectToWorldAtLevelAMDX(uint);"
+            "mat4x3 getWorldToObjectAtLevelAMDX(uint);"
+            "\n";
+        stageBuiltins[EShLangIntersect].append(mlasFunctions);
+        stageBuiltins[EShLangAnyHit].append(mlasFunctions);
+        stageBuiltins[EShLangClosestHit].append(mlasFunctions);
         stageBuiltins[EShLangAnyHit].append(
             "void ignoreIntersectionNV();"
             "void terminateRayNV();"
@@ -6009,13 +5994,10 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
     }
     if (profile != EEsProfile && version >= 450) {
         stageBuiltins[EShLangCompute].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangCompute].append(derivativesAndControl64bits);
         stageBuiltins[EShLangCompute].append("\n");
         stageBuiltins[EShLangTask].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangTask].append(derivativesAndControl64bits);
         stageBuiltins[EShLangTask].append("\n");
         stageBuiltins[EShLangMesh].append(derivativesAndControl16bits);
-        stageBuiltins[EShLangMesh].append(derivativesAndControl64bits);
         stageBuiltins[EShLangMesh].append("\n");
     }
 
@@ -7409,6 +7391,10 @@ void TBuiltIns::initialize(int version, EProfile profile, const SpvVersion& spvV
         stageBuiltins[EShLangIntersect].append(intersectDecls);
         stageBuiltins[EShLangAnyHit].append(hitDecls);
         stageBuiltins[EShLangClosestHit].append(hitDecls);
+        const char *mlasDecls = "in uint gl_HitInstanceLevelAMDX;\n";
+        stageBuiltins[EShLangIntersect].append(mlasDecls);
+        stageBuiltins[EShLangAnyHit].append(mlasDecls);
+        stageBuiltins[EShLangClosestHit].append(mlasDecls);
         stageBuiltins[EShLangMiss].append(missDecls);
         stageBuiltins[EShLangCallable].append(callableDecls);
 
@@ -9697,6 +9683,11 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
             symbolTable.setFunctionExtensions("rayQueryGetIntersectionObjectRayOriginEXT",                        1, &E_GL_EXT_ray_query);
             symbolTable.setFunctionExtensions("rayQueryGetIntersectionObjectToWorldEXT",                          1, &E_GL_EXT_ray_query);
             symbolTable.setFunctionExtensions("rayQueryGetIntersectionWorldToObjectEXT",                          1, &E_GL_EXT_ray_query);
+            symbolTable.setFunctionExtensions("rayQueryGetIntersectionInstanceLevelAMDX",                         1, &E_GL_AMDX_multi_level_acceleration_structure);
+            symbolTable.setFunctionExtensions("rayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX",            1, &E_GL_AMDX_multi_level_acceleration_structure);
+            symbolTable.setFunctionExtensions("rayQueryGetIntersectionInstanceIdAtLevelAMDX",                     1, &E_GL_AMDX_multi_level_acceleration_structure);
+            symbolTable.setFunctionExtensions("rayQueryGetIntersectionObjectToWorldAtLevelAMDX",                  1, &E_GL_AMDX_multi_level_acceleration_structure);
+            symbolTable.setFunctionExtensions("rayQueryGetIntersectionWorldToObjectAtLevelAMDX",                  1, &E_GL_AMDX_multi_level_acceleration_structure);
             symbolTable.setFunctionExtensions("rayQueryGetWorldRayOriginEXT",                                     1, &E_GL_EXT_ray_query);
             symbolTable.setFunctionExtensions("rayQueryGetWorldRayDirectionEXT",                                  1, &E_GL_EXT_ray_query);
             symbolTable.setFunctionExtensions("rayQueryGetIntersectionTriangleVertexPositionsEXT",                1, &E_GL_EXT_ray_tracing_position_fetch);
@@ -10514,6 +10505,20 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
             symbolTable.setFunctionExtensionsCallback("coopVecStoreNV", coopVecCallback);
             symbolTable.setFunctionExtensionsCallback("coopVecOuterProductAccumulateNV", coopVecCallback);
             symbolTable.setFunctionExtensionsCallback("coopVecReduceSumAccumulateNV", coopVecCallback);
+        }
+
+        {
+            auto coopVecExtCallback = [](const char *name) -> std::vector<const char *> {
+                std::vector<const char *> ret{E_GL_EXT_cooperative_vector};
+                if (strstr(name, "u641;") != nullptr)
+                    ret.push_back(E_GL_EXT_shader_64bit_indexing);
+                return ret;
+            };
+            symbolTable.setFunctionExtensionsCallback("coopVecMatrixLoadEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatMulEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatMulAddEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecOuterProductEXT", coopVecExtCallback);
+            symbolTable.setFunctionExtensionsCallback("coopVecMatrixAccumulateEXT", coopVecExtCallback);
         }
 
         {
@@ -11851,6 +11856,11 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
         symbolTable.relateToOperator("coopVecStoreNV",               EOpCooperativeVectorStoreNV);
         symbolTable.relateToOperator("coopVecOuterProductAccumulateNV", EOpCooperativeVectorOuterProductAccumulateNV);
         symbolTable.relateToOperator("coopVecReduceSumAccumulateNV",    EOpCooperativeVectorReduceSumAccumulateNV);
+        symbolTable.relateToOperator("coopVecMatrixLoadEXT", EOpCooperativeVectorMatrixLoadEXT);
+        symbolTable.relateToOperator("coopVecMatMulEXT", EOpCooperativeVectorMatrixMulEXT);
+        symbolTable.relateToOperator("coopVecMatMulAddEXT", EOpCooperativeVectorMatrixMulAddEXT);
+        symbolTable.relateToOperator("coopVecOuterProductEXT", EOpCooperativeVectorOuterProductEXT);
+        symbolTable.relateToOperator("coopVecMatrixAccumulateEXT", EOpCooperativeVectorMatrixAccumulateEXT);
     }
 
     switch(language) {
@@ -11902,6 +11912,11 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
             symbolTable.relateToOperator("rayQueryGetWorldRayOriginEXT",                                      EOpRayQueryGetWorldRayOrigin);
             symbolTable.relateToOperator("rayQueryGetIntersectionObjectToWorldEXT",                           EOpRayQueryGetIntersectionObjectToWorld);
             symbolTable.relateToOperator("rayQueryGetIntersectionWorldToObjectEXT",                           EOpRayQueryGetIntersectionWorldToObject);
+            symbolTable.relateToOperator("rayQueryGetIntersectionInstanceLevelAMDX",                          EOpRayQueryGetIntersectionInstanceLevelAMDX);
+            symbolTable.relateToOperator("rayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX",             EOpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX);
+            symbolTable.relateToOperator("rayQueryGetIntersectionInstanceIdAtLevelAMDX",                      EOpRayQueryGetIntersectionInstanceIdAtLevelAMDX);
+            symbolTable.relateToOperator("rayQueryGetIntersectionObjectToWorldAtLevelAMDX",                   EOpRayQueryGetIntersectionObjectToWorldAtLevelAMDX);
+            symbolTable.relateToOperator("rayQueryGetIntersectionWorldToObjectAtLevelAMDX",                   EOpRayQueryGetIntersectionWorldToObjectAtLevelAMDX);
             symbolTable.relateToOperator("rayQueryGetIntersectionTriangleVertexPositionsEXT",                 EOpRayQueryGetIntersectionTriangleVertexPositionsEXT);
             symbolTable.relateToOperator("rayQueryGetIntersectionClusterIdNV",                                EOpRayQueryGetIntersectionClusterIdNV);
             symbolTable.relateToOperator("rayQueryGetIntersectionSpherePositionNV",                           EOpRayQueryGetIntersectionSpherePositionNV);
@@ -12128,6 +12143,20 @@ void TBuiltIns::identifyBuiltIns(int version, EProfile profile, const SpvVersion
 
     default:
         assert(false && "Language not supported");
+    }
+
+    if (profile != EEsProfile && version >= 460 &&
+        (language == EShLangIntersect || language == EShLangAnyHit || language == EShLangClosestHit)) {
+        symbolTable.setVariableExtensions("gl_HitInstanceLevelAMDX", 1, &E_GL_AMDX_multi_level_acceleration_structure);
+        BuiltInVariable("gl_HitInstanceLevelAMDX", EbvHitInstanceLevelAMDX, symbolTable);
+        symbolTable.setFunctionExtensions("getInstanceCustomIndexAtLevelAMDX", 1, &E_GL_AMDX_multi_level_acceleration_structure);
+        symbolTable.setFunctionExtensions("getInstanceIdAtLevelAMDX",          1, &E_GL_AMDX_multi_level_acceleration_structure);
+        symbolTable.setFunctionExtensions("getObjectToWorldAtLevelAMDX",       1, &E_GL_AMDX_multi_level_acceleration_structure);
+        symbolTable.setFunctionExtensions("getWorldToObjectAtLevelAMDX",       1, &E_GL_AMDX_multi_level_acceleration_structure);
+        symbolTable.relateToOperator("getInstanceCustomIndexAtLevelAMDX", EOpGetInstanceCustomIndexAtLevelAMDX);
+        symbolTable.relateToOperator("getInstanceIdAtLevelAMDX",          EOpGetInstanceIdAtLevelAMDX);
+        symbolTable.relateToOperator("getObjectToWorldAtLevelAMDX",       EOpGetObjectToWorldAtLevelAMDX);
+        symbolTable.relateToOperator("getWorldToObjectAtLevelAMDX",       EOpGetWorldToObjectAtLevelAMDX);
     }
 }
 

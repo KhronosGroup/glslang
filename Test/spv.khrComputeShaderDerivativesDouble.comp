@@ -1,0 +1,16 @@
+#version 450
+#extension GL_KHR_compute_shader_derivatives : require
+
+layout(local_size_x = 2, local_size_y = 2) in;
+layout(derivative_group_quadsKHR) in;
+
+layout(binding = 0) buffer block {
+    double d;
+    double dd;
+};
+
+void main()
+{
+    // No derivative overloads exist for double.
+    dd = dFdx(d) + dFdy(d) + fwidth(d);
+}

@@ -62,8 +62,9 @@ void main()
     float x = m[1];
     m[0] = x;
 
-    coopMatLoadNV(m, block.x, 16, 128, false);
-    coopMatStoreNV(m, block.x, 16, 128, false);
+    uint sideEffectElement = 0;
+    coopMatLoadNV(m, block.x, sideEffectElement++, 128, false);
+    coopMatStoreNV(m, block.x, sideEffectElement++, 128, false);
     coopMatLoadNV(m2, block16.x, 16, 128, false);
     coopMatStoreNV(m2, block16.x, 16, 128, false);
     coopMatLoadNV(m, block16.b.x, 16, 128, false);

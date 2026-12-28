@@ -861,6 +861,106 @@ void main() {
         << "Expected DebugTypeVectorIdEXT with spec-constant count.\nSPIR-V:\n" << spirv;
 }
 
+TEST_F(SpvDebugInfoTest, CooperativeMatrix2TensorAddressingEmitsDebugTypes)
+{
+    const std::string source = R"(
+#version 450 core
+#extension GL_KHR_memory_scope_semantics : require
+#extension GL_KHR_cooperative_matrix : require
+#extension GL_NV_cooperative_matrix2 : require
+layout(local_size_x = 32) in;
+layout(set = 0, binding = 0) buffer B { float data[]; } buf;
+layout(constant_id = 0) const uint Clamp = gl_CooperativeMatrixClampModeConstantNV;
+
+tensorViewNV<2, true, 1, 0> setDimensions(tensorViewNV<2, true, 1, 0> view)
+{
+    return setTensorViewDimensionsNV(view, 16, 16);
+}
+
+void main()
+{
+    tensorLayoutNV<2, Clamp> layoutInfo = createTensorLayoutNV(2, Clamp);
+    layoutInfo = setTensorLayoutDimensionNV(layoutInfo, 16, 16);
+    tensorViewNV<2, true, 1, 0> view = setDimensions(createTensorViewNV(2, true, 1, 0));
+    coopmat<float, gl_ScopeSubgroup, 16, 16, gl_MatrixUseAccumulator> m;
+    coopMatLoadTensorNV(m, buf.data, 0, layoutInfo, view);
+    coopMatStoreTensorNV(m, buf.data, 0, layoutInfo, view);
+}
+)";
+    vulkanVersion = glslang::EShTargetVulkan_1_3;
+    spirvVersion = glslang::EShTargetSpv_1_6;
+    std::vector<uint32_t> spirv;
+    std::string error;
+    ASSERT_TRUE(compileToSpirvWithDebugInfo(source, spirv, error)) << error;
+
+    auto counts = countDebugTypes(spirv, NonSemanticShaderDebugInfoDebugTypeComposite);
+    EXPECT_EQ(counts["tensorLayoutNV"], 1u);
+    EXPECT_EQ(counts["tensorViewNV"], 1u);
+}
+
+// The executable and debug types must both reference the declared signed count.
+TEST_F(SpvDebugInfoTest, LongVectorSignedSpecConstCountEmitsDebugTypeVectorIdEXT)
+{
+    const std::string source = R"(
+#version 450 core
+#extension GL_EXT_long_vector : enable
+layout(local_size_x = 1) in;
+layout(constant_id = 0) const int N = 8;
+void main() {
+    vector<float, N> value = vector<float, N>(1.0);
+}
+)";
+    std::vector<uint32_t> spirv;
+    std::string error;
+    ASSERT_TRUE(compileToSpirvWithDebugInfo(source, spirv, error)) << error;
+
+    uint32_t signedIntType = 0;
+    uint32_t declaredCount = 0;
+    uint32_t vectorCount = 0;
+    uint32_t debugCount = 0;
+    for (size_t i = 5; i < spirv.size(); i += spirv[i] >> spv::WordCountShift) {
+        const auto opcode = static_cast<spv::Op>(spirv[i] & spv::OpCodeMask);
+        if (opcode == spv::Op::OpTypeInt && spirv[i + 2] == 32 && spirv[i + 3] == 1)
+            signedIntType = spirv[i + 1];
+        if (opcode == spv::Op::OpSpecConstant && spirv[i + 1] == signedIntType && spirv[i + 3] == 8)
+            declaredCount = spirv[i + 2];
+        if (opcode == spv::Op::OpTypeCooperativeVectorNV)
+            vectorCount = spirv[i + 3];
+        if (opcode == spv::Op::OpExtInst && spirv[i + 4] == NonSemanticShaderDebugInfoDebugTypeVectorIdEXT)
+            debugCount = spirv[i + 6];
+    }
+
+    ASSERT_NE(declaredCount, 0u);
+    EXPECT_EQ(vectorCount, declaredCount);
+    EXPECT_EQ(debugCount, declaredCount);
+}
+
+// There is no dedicated NonSemantic debug type for
+// OpTypeCooperativeVectorMatrixEXT, so use the standard opaque-type encoding.
+// A function parameter and return value exercise the debug function type's
+// references to the opaque type.
+TEST_F(SpvDebugInfoTest, CooperativeVectorMatrixEXTEmitsOpaqueDebugType)
+{
+    const std::string source = R"(
+#version 450 core
+#extension GL_EXT_cooperative_vector : enable
+layout(local_size_x = 1) in;
+coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> passMatrix(
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> value) {
+    return value;
+}
+void main() {
+    coopvecmatEXT<gl_ComponentTypeFloat16EXT, 4, 4, gl_MatrixUseA> matrix;
+    matrix = passMatrix(matrix);
+}
+)";
+    std::string spirv = compileWithDebugInfo(source);
+    EXPECT_NE(spirv.find("TypeCooperativeVectorMatrixEXT"), std::string::npos)
+        << "Expected TypeCooperativeVectorMatrixEXT in disassembly.\nSPIR-V:\n" << spirv;
+    EXPECT_NE(spirv.find("@coopvecmatEXT"), std::string::npos)
+        << "Expected an opaque coopvecmatEXT debug type.\nSPIR-V:\n" << spirv;
+}
+
 // DebugTypeCooperativeMatrixKHR (opcode 110) must replace the former
 // opaque-composite workaround for OpTypeCooperativeMatrixKHR.
 TEST_F(SpvDebugInfoTest, CooperativeMatrixKHREmitsDebugTypeCooperativeMatrixKHR)

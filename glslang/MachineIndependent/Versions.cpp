@@ -167,11 +167,13 @@ void TParseVersions::initializeExtensionBehavior()
     } extensionData;
 
     const extensionData exts[] = { {E_GL_EXT_ray_tracing, EShTargetSpv_1_4},
+                                   {E_GL_AMDX_multi_level_acceleration_structure, EShTargetSpv_1_4},
                                    {E_GL_NV_ray_tracing_motion_blur, EShTargetSpv_1_4},
                                    {E_GL_EXT_mesh_shader, EShTargetSpv_1_4},
                                    {E_GL_NV_cooperative_matrix2, EShTargetSpv_1_6},
                                    {E_GL_NV_cooperative_matrix_decode_vector, EShTargetSpv_1_6},
                                    {E_GL_EXT_cooperative_matrix_maintenance1, EShTargetSpv_1_3},
+                                   {E_GL_EXT_cooperative_vector, EShTargetSpv_1_3},
                                  };
 
     for (size_t ii = 0; ii < sizeof(exts) / sizeof(exts[0]); ii++) {
@@ -280,6 +282,7 @@ void TParseVersions::initializeExtensionBehavior()
 
     extensionBehavior[E_GL_KHR_cooperative_matrix]                      = EBhDisable;
     extensionBehavior[E_GL_NV_cooperative_vector]                       = EBhDisable;
+    extensionBehavior[E_GL_EXT_cooperative_vector]                      = EBhDisable;
 
     // #line and #include
     extensionBehavior[E_GL_GOOGLE_cpp_style_line_directive]          = EBhDisable;
@@ -399,6 +402,7 @@ void TParseVersions::initializeExtensionBehavior()
     extensionBehavior[E_GL_EXT_opacity_micromap_ray_query_mode] = EBhDisable;
     extensionBehavior[E_GL_EXT_shader_quad_control]         = EBhDisable;
     extensionBehavior[E_GL_EXT_ray_tracing_position_fetch]  = EBhDisable;
+    extensionBehavior[E_GL_AMDX_multi_level_acceleration_structure] = EBhDisable;
     extensionBehavior[E_GL_EXT_shader_tile_image]           = EBhDisable;
     extensionBehavior[E_GL_EXT_texture_shadow_lod]          = EBhDisable;
     extensionBehavior[E_GL_EXT_draw_instanced]              = EBhDisable;
@@ -587,6 +591,7 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_abort 1\n"
             "#define GL_EXT_split_barrier 1\n"
             "#define GL_EXT_cooperative_matrix_maintenance1 1\n"
+            "#define GL_EXT_cooperative_vector 1\n"
 
             // GL_KHR_shader_subgroup
             "#define GL_KHR_shader_subgroup_basic 1\n"
@@ -608,6 +613,7 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_ray_flags_primitive_culling 1\n"
             "#define GL_EXT_ray_cull_mask 1\n"
             "#define GL_EXT_ray_tracing_position_fetch 1\n"
+            "#define GL_AMDX_multi_level_acceleration_structure 1\n"
             "#define GL_EXT_spirv_intrinsics 1\n"
             "#define GL_EXT_mesh_shader 1\n"
 
@@ -683,11 +689,6 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_float_e4m3 1\n"
             "#define GL_EXT_uniform_buffer_unsized_array 1\n"
             "#define GL_EXT_shader_64bit_indexing 1\n"
-            "#define GL_EXT_float_e2m1 1\n"
-            "#define GL_EXT_float_e3m2 1\n"
-            "#define GL_EXT_float_e2m3 1\n"
-            "#define GL_EXT_float_ue8m0 1\n"
-            "#define GL_EXT_float_mxint8 1\n"
 
             "#define GL_EXT_shader_invocation_reorder 1\n"
             "#define GL_EXT_descriptor_heap 1\n"
@@ -722,6 +723,15 @@ void TParseVersions::getPreamble(std::string& preamble)
                 "#define GL_ARM_tensors_float_e4m3 1\n"
                 ;
         }
+    }
+
+    if ((!isEsProfile() && version >= 450) || (isEsProfile() && version >= 320)) {
+        preamble +=
+            "#define GL_EXT_float_e2m1 1\n"
+            "#define GL_EXT_float_e3m2 1\n"
+            "#define GL_EXT_float_e2m3 1\n"
+            "#define GL_EXT_float_ue8m0 1\n"
+            "#define GL_EXT_float_mxint8 1\n";
     }
 
     if ((!isEsProfile() && version >= 460) ||
@@ -1418,6 +1428,8 @@ void TParseVersions::floate4m3ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate2m1ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e2m1,
                                          };
@@ -1428,6 +1440,8 @@ void TParseVersions::floate2m1ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate3m2ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e3m2,
                                          };
@@ -1438,6 +1452,8 @@ void TParseVersions::floate3m2ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floate2m3ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_e2m3,
                                          };
@@ -1448,6 +1464,8 @@ void TParseVersions::floate2m3ScalarVectorCheck(const TSourceLoc& loc, const cha
 void TParseVersions::floatue8m0ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_ue8m0,
                                          };
@@ -1458,6 +1476,8 @@ void TParseVersions::floatue8m0ScalarVectorCheck(const TSourceLoc& loc, const ch
 void TParseVersions::floatmxint8ScalarVectorCheck(const TSourceLoc& loc, const char* op, bool builtIn)
 {
     if (!builtIn) {
+        profileRequires(loc, ~EEsProfile, 450, nullptr, op);
+        profileRequires(loc, EEsProfile, 320, nullptr, op);
         const char* const extensions[] = {
                                            E_GL_EXT_float_mxint8,
                                          };
@@ -1621,6 +1641,14 @@ void TParseVersions::coopvecCheck(const TSourceLoc& loc, const char* op, bool bu
 {
     if (!builtIn) {
         const char* const extensions[] = {E_GL_NV_cooperative_vector};
+        requireExtensions(loc, std::size(extensions), extensions, op);
+    }
+}
+
+void TParseVersions::coopvecmatCheck(const TSourceLoc& loc, const char* op, bool builtIn)
+{
+    if (!builtIn) {
+        const char* const extensions[] = {E_GL_EXT_cooperative_vector};
         requireExtensions(loc, std::size(extensions), extensions, op);
     }
 }

@@ -5,7 +5,8 @@ ERROR: 0:21: 'perviewNV' : requires a view array dimension
 ERROR: 0:25: '[]' : only outermost dimension of an array of arrays can be implicitly sized 
 ERROR: 0:26: '[]' : mesh view output array size must be gl_MaxMeshViewCountNV or implicitly sized 
 ERROR: 0:27: 'perviewNV' : requires a view array dimension 
-ERROR: 6 compilation errors.  No code generated.
+ERROR: 0:31: 'gl_PositionPerViewNV' : cannot change arrayness of redeclared block member 
+ERROR: 7 compilation errors.  No code generated.
 
 
 SPIR-V is not generated for failed compile or link

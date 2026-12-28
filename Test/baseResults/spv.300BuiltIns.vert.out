@@ -23,6 +23,7 @@ spv.300BuiltIns.vert
                               Decorate 14(ps) RelaxedPrecision
                               Decorate 14(ps) Location 0
                               Decorate 15 RelaxedPrecision
+                              Decorate 16 RelaxedPrecision
                               Decorate 21(gl_VertexIndex) BuiltIn VertexIndex
                               Decorate 30 RelaxedPrecision
                               Decorate 34(gl_InstanceIndex) BuiltIn InstanceIndex

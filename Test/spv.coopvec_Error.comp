@@ -3,7 +3,7 @@
 #extension GL_NV_cooperative_vector : enable
 #extension GL_EXT_shader_explicit_arithmetic_types : enable
 #extension GL_EXT_buffer_reference : enable
-
+#extension GL_EXT_float_e2m1 : require
 layout (local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
 
 coopvecNV<float16_t, 1> foo(coopvecNV<float16_t, 1> x) { return x; }
@@ -27,6 +27,7 @@ void main()
     coopvecNV<float, 5> v;
     v.x;
     v[5] = 0.0;
+    coopvecNV<floate2m1_t, 5>(v);
 
     coopvecNV<float> v2;
     coopvecNV<float, 0> v3;

@@ -84,6 +84,7 @@ typedef enum {
 
 struct StructMemberDebugInfo {
     std::string name {};
+    std::string file {};
     int line {0};
     int column {0};
     // Set if the caller knows a better debug type than what is associated with the functional SPIR-V type.
@@ -365,9 +366,7 @@ public:
                 // TODO: This is special handling of some AST nodes having (untracked) line 0.
                 //       But they should have a valid line number.
                 currentLine = line;
-                if (filename) {
-                    currentFileId = getStringId(filename);
-                }
+                currentFileId = filename ? getStringId(filename) : mainFileId;
             }
         }
     }
@@ -491,8 +490,11 @@ public:
     Id makeCooperativeMatrixTypeNV(Id component, Id scope, Id rows, Id cols);
     Id makeCooperativeMatrixTypeWithSameShape(Id component, Id otherType);
     Id makeCooperativeVectorTypeNV(Id componentType, Id components);
+    Id makeCooperativeVectorMatrixTypeEXT(Id componentType, Id rows, Id cols, Id use);
     Id makeTensorTypeARM(Id elementType, Id rank);
-    Id makeGenericType(spv::Op opcode, std::vector<spv::IdImmediate>& operands);
+    Id makeTensorLayoutNVType(Id dim, Id clampMode);
+    Id makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>& permutation);
+    Id makeGenericType(spv::Op opcode, const std::vector<spv::IdImmediate>& operands);
 
     // SPIR-V NonSemantic Shader DebugInfo Instructions
     Id makeDebugInfoNone();
@@ -526,7 +528,7 @@ public:
     Id makeDebugFunction(Function* function, Id nameId, Id funcTypeId);
     Id makeDebugEntryPoint(Function* function, const char* compilerSignature, const char* commandLineArguments,
                            const char* currentWorkingDirectory = nullptr);
-    Id makeDebugLexicalBlock(uint32_t line, uint32_t column);
+    Id makeDebugLexicalBlock(const char* filename, uint32_t line, uint32_t column);
     std::string unmangleFunctionName(std::string const& name) const;
 
     // Initialize non-semantic debug information for a function, including those of:
@@ -603,9 +605,10 @@ public:
     }
     bool isTensorViewType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeTensorViewNV; }
     bool isCooperativeVectorType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeCooperativeVectorNV; }
+    bool isCooperativeVectorMatrixTypeEXT(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeCooperativeVectorMatrixEXT; }
     bool isTensorTypeARM(Id typeId)    const { return getTypeClass(typeId) == Op::OpTypeTensorARM; }
     bool isAggregateType(Id typeId)    const
-        { return isArrayType(typeId) || isStructType(typeId) || isCooperativeMatrixType(typeId); }
+        { return isArrayType(typeId) || isStructType(typeId) || isCooperativeMatrixType(typeId) || isCooperativeVectorMatrixTypeEXT(typeId); }
     bool isImageType(Id typeId)        const { return getTypeClass(typeId) == Op::OpTypeImage; }
     bool isSamplerType(Id typeId)      const { return getTypeClass(typeId) == Op::OpTypeSampler; }
     bool isSampledImageType(Id typeId) const { return getTypeClass(typeId) == Op::OpTypeSampledImage; }
@@ -772,7 +775,7 @@ public:
     void makeReturn(bool implicit, Id retVal = 0);
 
     // Initialize state and generate instructions for new lexical scope
-    void enterLexicalBlock(uint32_t line, uint32_t column);
+    void enterLexicalBlock(const char* filename, uint32_t line, uint32_t column);
 
     // Set state and generate instructions to exit current lexical scope
     void leaveLexicalBlock();

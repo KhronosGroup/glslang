@@ -187,6 +187,7 @@ extern int yylex(YYSTYPE*, TParseContext&);
 %token <lex> FCOOPMATNV ICOOPMATNV UCOOPMATNV
 %token <lex> COOPMAT
 %token <lex> COOPVECNV
+%token <lex> COOPVECMATEXT
 %token <lex> VECTOR
 %token <lex> HITOBJECTNV HITOBJECTATTRNV HITOBJECTEXT HITOBJECTATTREXT
 %token <lex> TENSORLAYOUTNV TENSORVIEWNV
@@ -626,20 +627,15 @@ unary_expression
         $$ = parseContext.handleUnaryMath($1.loc, "--", EOpPreDecrement, $2);
     }
     | unary_operator unary_expression {
-        if ($1.op != EOpNull) {
-            char errorOp[2] = {0, 0};
-            switch($1.op) {
-            case EOpNegative:   errorOp[0] = '-'; break;
-            case EOpLogicalNot: errorOp[0] = '!'; break;
-            case EOpBitwiseNot: errorOp[0] = '~'; break;
-            default: break; // some compilers want this
-            }
-            $$ = parseContext.handleUnaryMath($1.loc, errorOp, $1.op, $2);
-        } else {
-            $$ = $2;
-            if ($$->getAsConstantUnion())
-                $$->getAsConstantUnion()->setExpression();
+        char errorOp[2] = {0, 0};
+        switch ($1.op) {
+        case EOpNull:       errorOp[0] = '+'; break;
+        case EOpNegative:   errorOp[0] = '-'; break;
+        case EOpLogicalNot: errorOp[0] = '!'; break;
+        case EOpBitwiseNot: errorOp[0] = '~'; break;
+        default: break; // some compilers want this
         }
+        $$ = parseContext.handleUnaryMath($1.loc, errorOp, $1.op, $2);
     }
     | LEFT_PAREN type_specifier_nonarray RIGHT_PAREN unary_expression {
         $$ = parseContext.handleTypeCast($1.loc, new TType($2), $4);
@@ -3804,6 +3800,11 @@ type_specifier_nonarray
         $$.init($1.loc, parseContext.symbolTable.atGlobalLevel());
         $$.basicType = EbtCoopvecNV;
         $$.coopvecNV = true;
+    }
+    | COOPVECMATEXT {
+        parseContext.coopvecmatCheck($1.loc, "coopvecmatEXT", parseContext.symbolTable.atBuiltInLevel());
+        $$.init($1.loc, parseContext.symbolTable.atGlobalLevel());
+        $$.basicType = EbtCoopvecmatEXT;
     }
     | TENSORARM {
         parseContext.tensorCheckARM($1.loc, "tensorARM", parseContext.symbolTable.atBuiltInLevel());

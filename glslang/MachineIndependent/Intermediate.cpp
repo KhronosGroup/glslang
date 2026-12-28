@@ -138,7 +138,9 @@ TIntermTyped* TIntermediate::addBinaryMath(TOperator op, TIntermTyped* left, TIn
             TIntermConstantUnion* size = addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(left->getType()), loc, true);
             left  = addBuiltInFunctionCall(loc, EOpConvPtrToUint64, true, left, TType(EbtUint64));
 
-            right = createConversion(EbtInt64, right);
+            // An int64_t needs no conversion, and one to its own type is invalid SPIR-V.
+            if (right->getBasicType() != EbtInt64)
+                right = createConversion(EbtInt64, right);
             right = addBinaryMath(EOpMul, right, size, loc);
 
             TIntermTyped *node = addBinaryMath(op, left, right, loc);
@@ -153,7 +155,8 @@ TIntermTyped* TIntermediate::addBinaryMath(TOperator op, TIntermTyped* left, TIn
             addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(right->getType()), loc, true);
         right = addBuiltInFunctionCall(loc, EOpConvPtrToUint64, true, right, TType(EbtUint64));
 
-        left  = createConversion(EbtInt64, left);
+        if (left->getBasicType() != EbtInt64)
+            left = createConversion(EbtInt64, left);
         left  = addBinaryMath(EOpMul, left, size, loc);
 
         TIntermTyped *node = addBinaryMath(op, left, right, loc);
@@ -564,6 +567,11 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
     switch (node->getBasicType()) {
     case EbtVoid:
         return false;
+    case EbtFunction:
+        // function names can only be passed as arguments to the built-ins that take one
+        if (op == EOpFunctionCall)
+            break;
+        return false;
     case EbtAtomicUint:
     case EbtSampler:
     case EbtAccStruct:
@@ -599,13 +607,13 @@ bool TIntermediate::isConversionAllowed(TOperator op, TIntermTyped* node) const
 bool TIntermediate::buildConvertOp(TBasicType dst, TBasicType src, TOperator& newOp) const
 {
     // (bfloat16_t,fp8) <-> bool not supported
-    if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3 || isTypeOcpMicroscalingFloat(src)) && dst == EbtBool) ||
-        ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3 || isTypeOcpMicroscalingFloat(dst)) && src == EbtBool)) {
+    if (((src == EbtBFloat16 || src == EbtFloatE5M2 || src == EbtFloatE4M3) && dst == EbtBool) ||
+        ((dst == EbtBFloat16 || dst == EbtFloatE5M2 || dst == EbtFloatE4M3) && src == EbtBool)) {
         return false;
     }
 
-    // no type conversions to microscaling types
-    if (isTypeOcpMicroscalingFloat(dst) && src != dst) {
+    // Microscaling values can only be converted to other floating-point types at run time.
+    if ((isTypeOcpMicroscalingFloat(dst) && src != dst) || (isTypeOcpMicroscalingFloat(src) && !isTypeFloat(dst))) {
         return false;
     }
 
@@ -884,6 +892,11 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
         op != glslang::EOpCompositeConstructCoopMatQCOM)
         return nullptr;
 
+    // Cooperative-vector matrix types do not have conversions or
+    // constructors.
+    if (type.isCoopVecMatEXT() || node->getType().isCoopVecMatEXT())
+        return nullptr;
+
     if (node->getType().isTensorLayoutNV() ||
         node->getType().isTensorViewNV())
         return nullptr;
@@ -901,9 +914,18 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     // Explicit conversions (unary operations)
     //
     case EOpConstructBool:
-    case EOpConstructFloat:
     case EOpConstructInt:
     case EOpConstructUint:
+    case EOpConstructInt8:
+    case EOpConstructUint8:
+    case EOpConstructInt16:
+    case EOpConstructUint16:
+    case EOpConstructInt64:
+    case EOpConstructUint64:
+        if (isTypeOcpMicroscalingFloat(node->getBasicType()))
+            return nullptr;
+        break;
+    case EOpConstructFloat:
     case EOpConstructDouble:
     case EOpConstructFloat16:
     case EOpConstructBFloat16:
@@ -914,12 +936,6 @@ TIntermTyped* TIntermediate::addConversion(TOperator op, const TType& type, TInt
     case EOpConstructFloatE2M3:
     case EOpConstructFloatUE8M0:
     case EOpConstructFloatMXINT8:
-    case EOpConstructInt8:
-    case EOpConstructUint8:
-    case EOpConstructInt16:
-    case EOpConstructUint16:
-    case EOpConstructInt64:
-    case EOpConstructUint64:
     case EOpConstructSaturated:
         break;
 
@@ -3377,14 +3393,17 @@ bool TIntermediate::promoteBinary(TIntermBinary& node)
     node.setType(left->getType());
     node.getWritableType().getQualifier().clear();
 
+    // Cooperative-vector matrix values only support exact-type assignment.
+    if (left->getType().isCoopVecMatEXT() || right->getType().isCoopVecMatEXT())
+        return op == EOpAssign && left->getType() == right->getType();
+
     // Composite and opaque types don't having pending operator changes, e.g.,
     // array, structure, and samplers.  Just establish final type and correctness.
     if (left->isArray() || left->getBasicType() == EbtStruct || left->getBasicType() == EbtSampler) {
         switch (op) {
         case EOpEqual:
         case EOpNotEqual:
-            if (left->getBasicType() == EbtSampler) {
-                // can't compare samplers
+            if (left->getBasicType() == EbtSampler || left->getType().containsCoopVecMatEXT()) {
                 return false;
             } else {
                 // Promote to conditional

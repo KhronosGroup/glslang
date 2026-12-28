@@ -1585,11 +1585,12 @@ public:
     bool isCoopmatNV() const { return coopmatNV; }
     bool isCoopmatKHR() const { return coopmatKHR; }
     bool isCoopvecNV() const { return coopvecNV; }
+    bool isCoopvecmatEXT() const { return basicType == EbtCoopvecmatEXT; }
     bool isCoopmatOrvec() const { return isCoopmat() || isCoopvecNV() || isLongVector(); }
     bool isLongVector() const { return longVector; }
     bool isCoopvecOrLongVector() const { return isCoopvecNV() || isLongVector(); }
     bool isTensorARM() const { return tensorRankARM; }
-    bool hasTypeParameter() const { return isCoopmat() || isCoopvecNV() || isLongVector() || isTensorARM(); }
+    bool hasTypeParameter() const { return isCoopmat() || isCoopvecNV() || isCoopvecmatEXT() || isLongVector() || isTensorARM(); }
 
     bool isTensorLayoutNV() const { return basicType == EbtTensorLayoutNV; }
     bool isTensorViewNV() const { return basicType == EbtTensorViewNV; }
@@ -1954,12 +1955,13 @@ public:
     bool isCoopMatNV() const { return coopmatNV; }
     bool isCoopMatKHR() const { return coopmatKHR; }
     bool isCoopVecNV() const { return coopvecNV; }
+    bool isCoopVecMatEXT() const { return basicType == EbtCoopvecmatEXT; }
     bool isCoopMatOrVec() const { return isCoopMat() || isCoopVecNV() || isLongVector(); }
     bool isLongVector() const { return longVector; }
     bool isCoopVecOrLongVector() const { return isCoopVecNV() || isLongVector(); }
     bool isTileAttachmentQCOM() const { return tileAttachmentQCOM; }
     bool isTensorARM() const { return tensorRankARM; }
-    bool hasTypeParameter() const { return isCoopMat() || isCoopVecNV() || isLongVector() || isTensorARM(); }
+    bool hasTypeParameter() const { return isCoopMat() || isCoopVecNV() || isCoopVecMatEXT() || isLongVector() || isTensorARM(); }
     int getTensorRankARM() const { return static_cast<int>(tensorRankARM); }
     bool isReference() const { return getBasicType() == EbtReference; }
     bool isSpirvType() const { return getBasicType() == EbtSpirvType; }
@@ -1967,6 +1969,17 @@ public:
 
     bool isTensorLayoutNV() const { return getBasicType() == EbtTensorLayoutNV; }
     bool isTensorViewNV() const { return getBasicType() == EbtTensorViewNV; }
+
+    template <typename F>
+    void traverse(F visitor) const
+    {
+        visitor(this);
+
+        const auto funct = [visitor](const TTypeLoc &tl) { return tl.type->traverse(visitor); };
+
+        if (isStruct())
+            std::for_each(structure->begin(), structure->end(), funct);
+    }
 
     // return true if this type contains any subtype which satisfies the given predicate.
     template <typename P>
@@ -2131,6 +2144,10 @@ public:
     {
         return contains([](const TType* t) { return t->coopvecNV; } );
     }
+    bool containsCoopVecMatEXT() const
+    {
+        return contains([](const TType* t) { return t->basicType == EbtCoopvecmatEXT; });
+    }
     bool containsLongVector() const
     {
         return contains([](const TType* t) { return t->longVector; } );
@@ -2263,6 +2280,7 @@ public:
         case EbtTensorLayoutNV:    return "tensorLayoutNV";
         case EbtTensorViewNV:      return "tensorViewNV";
         case EbtCoopvecNV:         return "coopvecNV";
+        case EbtCoopvecmatEXT:     return "coopvecmatEXT";
         case EbtTensorARM:         return "tensorARM";
         case EbtLongVector:        return "vector";
         default:                   return "unknown type";
@@ -2466,6 +2484,15 @@ public:
         return false;
     }
 
+    // See if a cooperative-vector matrix type parameter with unspecified
+    // parameters is an OK function parameter.
+    bool coopVecMatParameterOK(const TType& right) const
+    {
+        return isCoopVecMatEXT() && right.isCoopVecMatEXT() && !isArray() && !right.isArray() &&
+               ((typeParameters == nullptr && right.typeParameters != nullptr) ||
+                (typeParameters != nullptr && right.typeParameters == nullptr));
+    }
+
     bool sameCoopMatBaseType(const TType &right) const {
         bool rv = false;
 
@@ -2555,6 +2582,16 @@ public:
     bool sameCoopMatShape(const TType &right) const
     {
         if (!isCoopMat() || !right.isCoopMat() || isCoopMatKHR() != right.isCoopMatKHR())
+            return false;
+
+        // coopmatNV type parameters are only validated where a variable is declared, so a matrix
+        // can get here carrying no type parameters, or fewer than the four a shape is made of.
+        // Compare the two parameter lists before indexing them, instead of sizing the loop from
+        // the left operand and reading past the end of the right one.
+        if (typeParameters == nullptr || typeParameters->arraySizes == nullptr ||
+            right.typeParameters == nullptr || right.typeParameters->arraySizes == nullptr)
+            return false;
+        if (typeParameters->arraySizes->getNumDims() != right.typeParameters->arraySizes->getNumDims())
             return false;
 
         // Skip bit width type parameter (first array size) for coopmatNV

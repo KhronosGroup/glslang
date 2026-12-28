@@ -707,6 +707,32 @@ Id Builder::makeCooperativeVectorTypeNV(Id componentType, Id components)
     return type->getResultId();
 }
 
+Id Builder::makeCooperativeVectorMatrixTypeEXT(Id componentType, Id rows, Id cols, Id use)
+{
+    for (Instruction* type : groupedTypes[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)]) {
+        if (type->getIdOperand(0) == componentType && type->getIdOperand(1) == rows && type->getIdOperand(2) == cols &&
+            type->getIdOperand(3) == use)
+            return type->getResultId();
+    }
+
+    Instruction* type = new Instruction(getUniqueId(), NoType, Op::OpTypeCooperativeVectorMatrixEXT);
+    type->reserveOperands(4);
+    type->addIdOperand(componentType);
+    type->addIdOperand(rows);
+    type->addIdOperand(cols);
+    type->addIdOperand(use);
+    groupedTypes[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].push_back(type);
+    constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
+    module.mapInstruction(type);
+
+    if (emitNonSemanticShaderDebugInfo) {
+        const Id debugType = makeOpaqueDebugType("coopvecmatEXT");
+        debugTypeIdLookup[type->getResultId()] = debugType;
+    }
+
+    return type->getResultId();
+}
+
 Id Builder::makeTensorTypeARM(Id elementType, Id rank)
 {
     // See if an OpTypeTensorARM with same element type and rank already exists.
@@ -729,7 +755,32 @@ Id Builder::makeTensorTypeARM(Id elementType, Id rank)
     return resultID;
 }
 
-Id Builder::makeGenericType(spv::Op opcode, std::vector<spv::IdImmediate>& operands)
+Id Builder::makeTensorLayoutNVType(Id dim, Id clampMode)
+{
+    const Id type = makeGenericType(Op::OpTypeTensorLayoutNV, {{true, dim}, {true, clampMode}});
+    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+        debugTypeIdLookup[type] = makeOpaqueDebugType("tensorLayoutNV");
+    }
+    return type;
+}
+
+Id Builder::makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>& permutation)
+{
+    std::vector<IdImmediate> operands;
+    operands.reserve(2 + permutation.size());
+    operands.emplace_back(true, dim);
+    operands.emplace_back(true, hasDimensions);
+    for (Id index : permutation) {
+        operands.emplace_back(true, index);
+    }
+    const Id type = makeGenericType(Op::OpTypeTensorViewNV, operands);
+    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+        debugTypeIdLookup[type] = makeOpaqueDebugType("tensorViewNV");
+    }
+    return type;
+}
+
+Id Builder::makeGenericType(spv::Op opcode, const std::vector<spv::IdImmediate>& operands)
 {
     // try to find it
     Instruction* type;
@@ -1318,7 +1369,8 @@ Id Builder::makeMemberDebugType(Id const memberDebugType, StructMemberDebugInfo 
     type->addIdOperand(getStringId(debugTypeLoc.name)); // name id
     type->addIdOperand(debugTypeLoc.debugTypeOverride != 0 ? debugTypeLoc.debugTypeOverride
                                                            : memberDebugType); // type id
-    type->addIdOperand(makeDebugSource(currentFileId));                            // source id
+    type->addIdOperand(makeDebugSource(debugTypeLoc.file.empty() ? mainFileId
+                                                                 : getStringId(debugTypeLoc.file))); // source id
     type->addIdOperand(makeUintConstant(debugTypeLoc.line));   // line id TODO: currentLine is always zero
     type->addIdOperand(makeUintConstant(debugTypeLoc.column)); // TODO: column id
     type->addIdOperand(makeUintConstant(0));                   // TODO: offset id
@@ -1833,10 +1885,17 @@ Id Builder::getContainedTypeId(Id typeId, int member) const
 Id Builder::getResultingAccessChainType() const
 {
     assert(accessChain.base != NoResult);
-    Id typeId = getTypeId(accessChain.base);
+    Id typeId;
 
-    assert(isPointerType(typeId));
-    typeId = getContainedTypeId(typeId);
+    // A descriptor heap base is an untyped pointer; the index chain walks the
+    // descriptor type, as in createDescHeapAccessChain().
+    if (accessChain.descHeapInfo.descTy != NoResult)
+        typeId = accessChain.descHeapInfo.descTy;
+    else {
+        typeId = getTypeId(accessChain.base);
+        assert(isPointerType(typeId));
+        typeId = getContainedTypeId(typeId);
+    }
 
     for (int i = 0; i < (int)accessChain.indexChain.size(); ++i) {
         if (isStructType(typeId)) {
@@ -2962,7 +3021,7 @@ Id Builder::makeDebugEntryPoint(Function* function, const char* compilerSignatur
     return entryPointId;
 }
 
-Id Builder::makeDebugLexicalBlock(uint32_t line, uint32_t column) {
+Id Builder::makeDebugLexicalBlock(const char* filename, uint32_t line, uint32_t column) {
     assert(!currentDebugScopeId.empty());
 
     Id lexId = getUniqueId();
@@ -2970,7 +3029,7 @@ Id Builder::makeDebugLexicalBlock(uint32_t line, uint32_t column) {
     lex->reserveOperands(6);
     lex->addIdOperand(nonSemanticShaderDebugInfo);
     lex->addImmediateOperand(NonSemanticShaderDebugInfoDebugLexicalBlock);
-    lex->addIdOperand(makeDebugSource(currentFileId));
+    lex->addIdOperand(makeDebugSource(filename ? getStringId(filename) : currentFileId));
     lex->addIdOperand(makeUintConstant(line));
     lex->addIdOperand(makeUintConstant(column)); // column
     lex->addIdOperand(currentDebugScopeId.top()); // scope
@@ -3005,14 +3064,14 @@ void Builder::makeReturn(bool implicit, Id retVal)
 }
 
 // Comments in header
-void Builder::enterLexicalBlock(uint32_t line, uint32_t column)
+void Builder::enterLexicalBlock(const char* filename, uint32_t line, uint32_t column)
 {
     if (!emitNonSemanticShaderDebugInfo) {
         return;
     }
 
     // Generate new lexical scope debug instruction
-    Id lexId = makeDebugLexicalBlock(line, column);
+    Id lexId = makeDebugLexicalBlock(filename, line, column);
     currentDebugScopeId.push(lexId);
     dirtyScopeTracker = true;
 }

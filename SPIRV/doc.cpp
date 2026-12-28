@@ -461,6 +461,8 @@ const char* BuiltInString(int builtIn)
     case (int)BuiltIn::HitLSSPositionsNV:           return "HitLSSPositionsNV";
     case (int)BuiltIn::HitLSSRadiiNV:               return "HitLLSSRadiiNV";
     case (int)BuiltIn::InstanceCustomIndexKHR:      return "InstanceCustomIndexKHR";
+    case (int)BuiltIn::HitInstanceLevelAMDX:
+        return "HitInstanceLevelAMDX";
     case (int)BuiltIn::RayGeometryIndexKHR:         return "RayGeometryIndexKHR";
     case (int)BuiltIn::ObjectToWorldKHR:            return "ObjectToWorldKHR";
     case (int)BuiltIn::WorldToObjectKHR:            return "WorldToObjectKHR";
@@ -1040,6 +1042,10 @@ const char* CapabilityString(int info)
     case (int)Capability::RayTracingKHR:                   return "RayTracingKHR";
     case (int)Capability::RayCullMaskKHR:                  return "RayCullMaskKHR";
     case (int)Capability::RayQueryKHR:                     return "RayQueryKHR";
+    case (int)Capability::RayTracingMultiLevelAccelerationStructureAMDX:
+        return "RayTracingMultiLevelAccelerationStructureAMDX";
+    case (int)Capability::RayQueryMultiLevelAccelerationStructureAMDX:
+        return "RayQueryMultiLevelAccelerationStructureAMDX";
     case (int)Capability::RayTracingProvisionalKHR:        return "RayTracingProvisionalKHR";
     case (int)Capability::RayTraversalPrimitiveCullingKHR: return "RayTraversalPrimitiveCullingKHR";
     case (int)Capability::RayTracingPositionFetchKHR:      return "RayTracingPositionFetchKHR";
@@ -1098,6 +1104,8 @@ const char* CapabilityString(int info)
 
     case (int)Capability::CooperativeVectorNV:                     return "CooperativeVectorNV";
     case (int)Capability::CooperativeVectorTrainingNV:             return "CooperativeVectorTrainingNV";
+    case (int)Capability::CooperativeVectorEXT:                    return "CooperativeVectorEXT";
+    case (int)Capability::CooperativeVectorTrainingEXT:            return "CooperativeVectorTrainingEXT";
 
     case (int)Capability::FragmentShaderSampleInterlockEXT:        return "FragmentShaderSampleInterlockEXT";
     case (int)Capability::FragmentShaderPixelInterlockEXT:         return "FragmentShaderPixelInterlockEXT";
@@ -1621,6 +1629,25 @@ const char* OpcodeString(int op)
 
     case (int)Op::OpGroupNonUniformRotateKHR:         return "OpGroupNonUniformRotateKHR";
 
+    case (int)Op::OpGetInstanceCustomIndexAtLevelAMDX:
+        return "OpGetInstanceCustomIndexAtLevelAMDX";
+    case (int)Op::OpGetInstanceIdAtLevelAMDX:
+        return "OpGetInstanceIdAtLevelAMDX";
+    case (int)Op::OpGetObjectToWorldAtLevelAMDX:
+        return "OpGetObjectToWorldAtLevelAMDX";
+    case (int)Op::OpGetWorldToObjectAtLevelAMDX:
+        return "OpGetWorldToObjectAtLevelAMDX";
+    case (int)Op::OpRayQueryGetIntersectionInstanceLevelAMDX:
+        return "OpRayQueryGetIntersectionInstanceLevelAMDX";
+    case (int)Op::OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX:
+        return "OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX";
+    case (int)Op::OpRayQueryGetIntersectionInstanceIdAtLevelAMDX:
+        return "OpRayQueryGetIntersectionInstanceIdAtLevelAMDX";
+    case (int)Op::OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX:
+        return "OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX";
+    case (int)Op::OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX:
+        return "OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX";
+
     case (int)Op::OpTypeRayQueryKHR:                                                   return "OpTypeRayQueryKHR";
     case (int)Op::OpRayQueryInitializeKHR:                                             return "OpRayQueryInitializeKHR";
     case (int)Op::OpRayQueryTerminateKHR:                                              return "OpRayQueryTerminateKHR";
@@ -1701,6 +1728,12 @@ const char* OpcodeString(int op)
     case (int)Op::OpCooperativeVectorStoreNV:        return "OpCooperativeVectorStoreNV";
     case (int)Op::OpCooperativeVectorOuterProductAccumulateNV:   return "OpCooperativeVectorOuterProductAccumulateNV";
     case (int)Op::OpCooperativeVectorReduceSumAccumulateNV:      return "OpCooperativeVectorReduceSumAccumulateNV";
+    case (int)Op::OpTypeCooperativeVectorMatrixEXT:         return "OpTypeCooperativeVectorMatrixEXT";
+    case (int)Op::OpCooperativeVectorMatrixLoadEXT:         return "OpCooperativeVectorMatrixLoadEXT";
+    case (int)Op::OpCooperativeVectorMatrixMulEXT:          return "OpCooperativeVectorMatrixMulEXT";
+    case (int)Op::OpCooperativeVectorMatrixMulAddEXT:       return "OpCooperativeVectorMatrixMulAddEXT";
+    case (int)Op::OpCooperativeVectorOuterProductEXT:       return "OpCooperativeVectorOuterProductEXT";
+    case (int)Op::OpCooperativeVectorMatrixAccumulateEXT:   return "OpCooperativeVectorMatrixAccumulateEXT";
 
     case (int)Op::OpBeginInvocationInterlockEXT:     return "OpBeginInvocationInterlockEXT";
     case (int)Op::OpEndInvocationInterlockEXT:       return "OpEndInvocationInterlockEXT";
@@ -1950,6 +1983,8 @@ void Parameterize()
         InstructionDesc[enumCast(Op::OpCooperativeVectorStoreNV)].setResultAndType(false, false);
         InstructionDesc[enumCast(Op::OpCooperativeVectorOuterProductAccumulateNV)].setResultAndType(false, false);
         InstructionDesc[enumCast(Op::OpCooperativeVectorReduceSumAccumulateNV)].setResultAndType(false, false);
+        InstructionDesc[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].setResultAndType(true, false);
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixAccumulateEXT)].setResultAndType(false, false);
         InstructionDesc[enumCast(Op::OpMemberDecorateIdEXT)].setResultAndType(false, false);
 
         InstructionDesc[enumCast(Op::OpTypeTensorARM)].setResultAndType(true, false);
@@ -3321,9 +3356,27 @@ void Parameterize()
         InstructionDesc[enumCast(Op::OpConvertUToAccelerationStructureKHR)].operands.push(OperandId, "Value");
         InstructionDesc[enumCast(Op::OpConvertUToAccelerationStructureKHR)].setResultAndType(true, true);
 
+        for (Op op : {Op::OpGetInstanceCustomIndexAtLevelAMDX, Op::OpGetInstanceIdAtLevelAMDX,
+                      Op::OpGetObjectToWorldAtLevelAMDX, Op::OpGetWorldToObjectAtLevelAMDX}) {
+            InstructionDesc[enumCast(op)].operands.push(OperandId, "'Level'");
+            InstructionDesc[enumCast(op)].setResultAndType(true, true);
+        }
+
         // Ray Query
         InstructionDesc[enumCast(Op::OpTypeAccelerationStructureKHR)].setResultAndType(true, false);
         InstructionDesc[enumCast(Op::OpTypeRayQueryKHR)].setResultAndType(true, false);
+
+        for (Op op :
+             {Op::OpRayQueryGetIntersectionInstanceLevelAMDX,
+              Op::OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX,
+              Op::OpRayQueryGetIntersectionInstanceIdAtLevelAMDX, Op::OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX,
+              Op::OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX}) {
+            InstructionDesc[enumCast(op)].operands.push(OperandId, "'RayQuery'");
+            InstructionDesc[enumCast(op)].operands.push(OperandId, "'Intersection'");
+            if (op != Op::OpRayQueryGetIntersectionInstanceLevelAMDX)
+                InstructionDesc[enumCast(op)].operands.push(OperandId, "'Level'");
+            InstructionDesc[enumCast(op)].setResultAndType(true, true);
+        }
 
         InstructionDesc[enumCast(Op::OpRayQueryInitializeKHR)].operands.push(OperandId, "'RayQuery'");
         InstructionDesc[enumCast(Op::OpRayQueryInitializeKHR)].operands.push(OperandId, "'AccelerationS'");
@@ -3579,6 +3632,35 @@ void Parameterize()
         InstructionDesc[enumCast(Op::OpCooperativeVectorReduceSumAccumulateNV)].operands.push(OperandId, "'Pointer'");
         InstructionDesc[enumCast(Op::OpCooperativeVectorReduceSumAccumulateNV)].operands.push(OperandId, "'Offset'");
         InstructionDesc[enumCast(Op::OpCooperativeVectorReduceSumAccumulateNV)].operands.push(OperandId, "'V'");
+
+        InstructionDesc[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].operands.push(OperandId, "'Component Type'");
+        InstructionDesc[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].operands.push(OperandId, "'Rows'");
+        InstructionDesc[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].operands.push(OperandId, "'Columns'");
+        InstructionDesc[enumCast(Op::OpTypeCooperativeVectorMatrixEXT)].operands.push(OperandId, "'Use'");
+
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixLoadEXT)].operands.push(OperandId, "'Pointer'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixLoadEXT)].operands.push(OperandId, "'Memory Layout'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixLoadEXT)].operands.push(OperandId, "'Transpose'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixLoadEXT)].operands.push(OperandId, "'Matrix Stride'");
+
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulEXT)].operands.push(OperandId, "'Matrix'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulEXT)].operands.push(OperandId, "'Input'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulEXT)].operands.push(OperandId, "'Input Interpretation'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulEXT)].operands.push(OperandCooperativeMatrixOperands, "'Cooperative Matrix Operands'", true);
+
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulAddEXT)].operands.push(OperandId, "'Matrix'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulAddEXT)].operands.push(OperandId, "'Input'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulAddEXT)].operands.push(OperandId, "'Input Interpretation'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulAddEXT)].operands.push(OperandId, "'Bias'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixMulAddEXT)].operands.push(OperandCooperativeMatrixOperands, "'Cooperative Matrix Operands'", true);
+
+        InstructionDesc[enumCast(Op::OpCooperativeVectorOuterProductEXT)].operands.push(OperandId, "'A'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorOuterProductEXT)].operands.push(OperandId, "'B'");
+
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixAccumulateEXT)].operands.push(OperandId, "'Pointer'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixAccumulateEXT)].operands.push(OperandId, "'Accumulator'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixAccumulateEXT)].operands.push(OperandId, "'Memory Layout'");
+        InstructionDesc[enumCast(Op::OpCooperativeVectorMatrixAccumulateEXT)].operands.push(OperandId, "'Matrix Stride'", true);
 
         InstructionDesc[enumCast(Op::OpDemoteToHelperInvocationEXT)].setResultAndType(false, false);
 

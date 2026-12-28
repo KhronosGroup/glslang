@@ -8,5 +8,9 @@ vec4 mainFileFunction(vec4 v) {
 }
 
 void main() {
-	headerOut = headerFunction(mainFileFunction(headerUboItem));
+	Struct s;
+	s.headerStructItem = headerFunction(mainFileFunction(headerUboItem));
+	headerOut = s.headerStructItem;
 }
+
+// DO NOT allow this file's line count to exceed the line count of spv.debuginfo.include.glsl.h or the test will no longer test what it's supposed to

@@ -222,27 +222,3 @@ void builtinVecRelFuncs()
     bv = equal(f64v1, f64v2);
     bv = notEqual(f64v1, f64v2);
 }
-
-in flat f64vec3 if64v;
-
-void builtinFragProcFuncs()
-{
-    f64vec3 f64v;
-
-    // Derivative
-    f64v.x  = dFdx(if64v.x);
-    f64v.y  = dFdy(if64v.y);
-    f64v.xy = dFdxFine(if64v.xy);
-    f64v.xy = dFdyFine(if64v.xy);
-    f64v    = dFdxCoarse(if64v);
-    f64v    = dFdxCoarse(if64v);
-
-    f64v.x  = fwidth(if64v.x);
-    f64v.xy = fwidthFine(if64v.xy);
-    f64v    = fwidthCoarse(if64v);
-
-    // Interpolation
-    f64v.x  = interpolateAtCentroid(if64v.x);
-    f64v.xy = interpolateAtSample(if64v.xy, 1);
-    f64v    = interpolateAtOffset(if64v, f64vec2(0.5f));
-}

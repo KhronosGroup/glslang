@@ -1,0 +1,33 @@
+#version 450
+
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference2 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+
+layout(local_size_x = 1) in;
+
+layout(buffer_reference, std430) buffer Node {
+    int value;
+};
+
+layout(push_constant) uniform Pass {
+    Node node;
+    int64_t offset;
+    uint64_t unsignedOffset;
+} pass;
+
+void main()
+{
+    // An offset that is an int64_t is not converted to one.
+    Node a = pass.node + pass.offset;
+    Node b = pass.node - pass.offset;
+    Node c = pass.offset + pass.node;
+    Node d = pass.node;
+    d += pass.offset;
+    d -= pass.offset;
+
+    // A uint64_t is, as before.
+    Node e = pass.node + pass.unsignedOffset;
+
+    a.value = b.value + c.value + d.value + e.value;
+}

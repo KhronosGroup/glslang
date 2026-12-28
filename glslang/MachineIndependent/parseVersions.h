@@ -132,6 +132,7 @@ public:
     virtual void coopmatConverisonCheckQCOM(const TSourceLoc& loc, const char* op, bool builtIn = false);
     virtual void tensorLayoutViewCheck(const TSourceLoc&, const char* op, bool builtIn = false);
     virtual void coopvecCheck(const TSourceLoc&, const char* op, bool builtIn = false);
+    virtual void coopvecmatCheck(const TSourceLoc&, const char* op, bool builtIn = false);
     virtual void longVectorCheck(const TSourceLoc&, const char* op, bool builtIn = false);
     virtual void intattachmentCheck(const TSourceLoc&, const char *op, bool builtIn = false);
     virtual void tensorCheckARM(const TSourceLoc&, const char *op, bool builtIn = false);

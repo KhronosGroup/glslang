@@ -96,6 +96,7 @@ void TType::buildMangledName(TString& mangledName) const
     case EbtHitObjectEXT:       mangledName += "ho";     break;
     case EbtTensorLayoutNV:     mangledName += "tl";     break;
     case EbtTensorViewNV:       mangledName += "tv";     break;
+    case EbtCoopvecmatEXT:      mangledName += "cvm";    break;
     case EbtSampler:
         switch (sampler.type) {
         case EbtFloat16: mangledName += "f16"; break;
@@ -575,6 +576,10 @@ TString TType::getCompleteString(bool syntactic, bool getQualifiers, bool getPre
             appendStr(" ");
             appendStr("coopvecNV");
           }
+          if (isCoopVecMatEXT()) {
+            appendStr(" ");
+            appendStr("coopvecmatEXT");
+          }
           if (isLongVector()) {
             appendStr(" ");
             appendStr("vector");
@@ -605,8 +610,10 @@ TString TType::getCompleteString(bool syntactic, bool getQualifiers, bool getPre
           appendStr("-component vector of");
         }
 
-        appendStr(" ");
-        typeString.append(getBasicTypeString());
+        if (!isCoopVecMatEXT() || isVector() || isMatrix()) {
+          appendStr(" ");
+          typeString.append(getBasicTypeString());
+        }
 
         if (qualifier.builtIn != EbvNone) {
           appendStr(" ");

@@ -47,10 +47,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 56(fsamp2d) DescriptorSet 0
                               Decorate 58 RelaxedPrecision
                               Decorate 60 RelaxedPrecision
-                              Decorate 61 RelaxedPrecision
                               Decorate 63 RelaxedPrecision
                               Decorate 66 RelaxedPrecision
-                              Decorate 67 RelaxedPrecision
                               Decorate 69 RelaxedPrecision
                               Decorate 73 RelaxedPrecision
                               Decorate 76 RelaxedPrecision
@@ -61,10 +59,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 91 RelaxedPrecision
                               Decorate 94 RelaxedPrecision
                               Decorate 96 RelaxedPrecision
-                              Decorate 97 RelaxedPrecision
                               Decorate 99 RelaxedPrecision
                               Decorate 101 RelaxedPrecision
-                              Decorate 102 RelaxedPrecision
                               Decorate 104 RelaxedPrecision
                               Decorate 107 RelaxedPrecision
                               Decorate 110 RelaxedPrecision
@@ -75,10 +71,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 125 RelaxedPrecision
                               Decorate 128 RelaxedPrecision
                               Decorate 130 RelaxedPrecision
-                              Decorate 131 RelaxedPrecision
                               Decorate 133 RelaxedPrecision
                               Decorate 135 RelaxedPrecision
-                              Decorate 136 RelaxedPrecision
                               Decorate 138 RelaxedPrecision
                               Decorate 141 RelaxedPrecision
                               Decorate 144 RelaxedPrecision
@@ -89,10 +83,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 159 RelaxedPrecision
                               Decorate 162 RelaxedPrecision
                               Decorate 164 RelaxedPrecision
-                              Decorate 165 RelaxedPrecision
                               Decorate 167 RelaxedPrecision
                               Decorate 169 RelaxedPrecision
-                              Decorate 170 RelaxedPrecision
                               Decorate 174(usamp2da) Binding 3
                               Decorate 174(usamp2da) DescriptorSet 0
                               Decorate 178(c3D) RelaxedPrecision
@@ -107,28 +99,24 @@ spv.qcom.es.textureGather.vert
                               Decorate 197(fsamp2da) DescriptorSet 0
                               Decorate 199 RelaxedPrecision
                               Decorate 201 RelaxedPrecision
-                              Decorate 202 RelaxedPrecision
                               Decorate 204 RelaxedPrecision
                               Decorate 207 RelaxedPrecision
                               Decorate 210 RelaxedPrecision
                               Decorate 213 RelaxedPrecision
                               Decorate 216 RelaxedPrecision
                               Decorate 218 RelaxedPrecision
-                              Decorate 219 RelaxedPrecision
                               Decorate 221 RelaxedPrecision
                               Decorate 224 RelaxedPrecision
                               Decorate 227 RelaxedPrecision
                               Decorate 230 RelaxedPrecision
                               Decorate 233 RelaxedPrecision
                               Decorate 235 RelaxedPrecision
-                              Decorate 236 RelaxedPrecision
                               Decorate 238 RelaxedPrecision
                               Decorate 241 RelaxedPrecision
                               Decorate 244 RelaxedPrecision
                               Decorate 247 RelaxedPrecision
                               Decorate 250 RelaxedPrecision
                               Decorate 252 RelaxedPrecision
-                              Decorate 253 RelaxedPrecision
                               Decorate 255 RelaxedPrecision
                               Decorate 258(offset) Location 2
                               Decorate 262 RelaxedPrecision
@@ -140,10 +128,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 283 RelaxedPrecision
                               Decorate 286 RelaxedPrecision
                               Decorate 289 RelaxedPrecision
-                              Decorate 290 RelaxedPrecision
                               Decorate 292 RelaxedPrecision
                               Decorate 295 RelaxedPrecision
-                              Decorate 296 RelaxedPrecision
                               Decorate 298 RelaxedPrecision
                               Decorate 302 RelaxedPrecision
                               Decorate 305 RelaxedPrecision
@@ -154,10 +140,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 323 RelaxedPrecision
                               Decorate 326 RelaxedPrecision
                               Decorate 329 RelaxedPrecision
-                              Decorate 330 RelaxedPrecision
                               Decorate 332 RelaxedPrecision
                               Decorate 335 RelaxedPrecision
-                              Decorate 336 RelaxedPrecision
                               Decorate 338 RelaxedPrecision
                               Decorate 342 RelaxedPrecision
                               Decorate 345 RelaxedPrecision
@@ -168,10 +152,8 @@ spv.qcom.es.textureGather.vert
                               Decorate 363 RelaxedPrecision
                               Decorate 366 RelaxedPrecision
                               Decorate 369 RelaxedPrecision
-                              Decorate 370 RelaxedPrecision
                               Decorate 372 RelaxedPrecision
                               Decorate 375 RelaxedPrecision
-                              Decorate 376 RelaxedPrecision
                               Decorate 378 RelaxedPrecision
                               Decorate 382 RelaxedPrecision
                               Decorate 385 RelaxedPrecision
@@ -182,38 +164,32 @@ spv.qcom.es.textureGather.vert
                               Decorate 403 RelaxedPrecision
                               Decorate 406 RelaxedPrecision
                               Decorate 409 RelaxedPrecision
-                              Decorate 410 RelaxedPrecision
                               Decorate 412 RelaxedPrecision
                               Decorate 415 RelaxedPrecision
-                              Decorate 416 RelaxedPrecision
                               Decorate 418 RelaxedPrecision
                               Decorate 422 RelaxedPrecision
                               Decorate 425 RelaxedPrecision
                               Decorate 429 RelaxedPrecision
                               Decorate 432 RelaxedPrecision
                               Decorate 435 RelaxedPrecision
-                              Decorate 436 RelaxedPrecision
                               Decorate 438 RelaxedPrecision
                               Decorate 442 RelaxedPrecision
                               Decorate 445 RelaxedPrecision
                               Decorate 449 RelaxedPrecision
                               Decorate 452 RelaxedPrecision
                               Decorate 455 RelaxedPrecision
-                              Decorate 456 RelaxedPrecision
                               Decorate 458 RelaxedPrecision
                               Decorate 462 RelaxedPrecision
                               Decorate 465 RelaxedPrecision
                               Decorate 469 RelaxedPrecision
                               Decorate 472 RelaxedPrecision
                               Decorate 475 RelaxedPrecision
-                              Decorate 476 RelaxedPrecision
                               Decorate 478 RelaxedPrecision
                               Decorate 482 RelaxedPrecision
                               Decorate 485 RelaxedPrecision
                               Decorate 489 RelaxedPrecision
                               Decorate 492 RelaxedPrecision
                               Decorate 495 RelaxedPrecision
-                              Decorate 496 RelaxedPrecision
                               Decorate 497(gl_PerVertex) Block
                               MemberDecorate 497(gl_PerVertex) 0 BuiltIn Position
                               MemberDecorate 497(gl_PerVertex) 1 BuiltIn PointSize

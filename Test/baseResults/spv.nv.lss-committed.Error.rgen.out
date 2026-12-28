@@ -1,0 +1,7 @@
+spv.nv.lss-committed.Error.rgen
+ERROR: 0:16: 'committed' : argument must be compile-time constant 
+ERROR: 0:17: 'committed' : argument must be compile-time constant 
+ERROR: 2 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
