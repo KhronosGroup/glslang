@@ -67,6 +67,7 @@ std::string FileNameAsCustomTestSuffixIoMap(
 
 using CompileVulkanToSpirvTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkanToSpirvRelaxSetBindingLimitsTest = GlslangTest<::testing::TestWithParam<std::string>>;
+using CompileVulkanToSpirvRelaxedErrorsTest = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkanToSpirvTestNoLink = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileToSpirv14TestNoLink = GlslangTest<::testing::TestWithParam<std::string>>;
 using CompileVulkanToSpirvDeadCodeElimTest = GlslangTest<::testing::TestWithParam<std::string>>;
@@ -124,6 +125,15 @@ TEST_P(CompileVulkanToSpirvRelaxSetBindingLimitsTest, FromFile)
                                        glslang::EShTargetVulkan_1_0, glslang::EShTargetSpv_1_0,
                                        Target::Spv, true, "", "/baseResults/",
                                        EShMsgRelaxSetBindingLimits);
+}
+
+TEST_P(CompileVulkanToSpirvRelaxedErrorsTest, FromFile)
+{
+    loadFileCompileAndCheckWithOptions(GlobalTestSettings.testRoot, GetParam(),
+                                       Source::GLSL, Semantics::Vulkan,
+                                       glslang::EShTargetVulkan_1_0, glslang::EShTargetSpv_1_0,
+                                       Target::Spv, true, "", "/baseResults/",
+                                       EShMsgRelaxedErrors);
 }
 
 // Compiling GLSL to SPIR-V under Vulkan semantics without linking. Expected to successfully generate SPIR-V.
@@ -705,6 +715,15 @@ INSTANTIATE_TEST_SUITE_P(
     ::testing::ValuesIn(std::vector<std::string>({
         "spv.relaxSetBindingLimits.frag",
         "spv.relaxSetBindingLimits.negative.error.frag",
+    })),
+    FileNameAsCustomTestSuffix
+);
+
+INSTANTIATE_TEST_SUITE_P(
+    Glsl, CompileVulkanToSpirvRelaxedErrorsTest,
+    ::testing::ValuesIn(std::vector<std::string>({
+        "spv.relaxedErrors.clipCullDistance.geom",
+        "spv.relaxedErrors.cullDistance.vert",
     })),
     FileNameAsCustomTestSuffix
 );
