@@ -528,6 +528,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.intrinsicsSpirvExecutionMode.frag",
         "spv.intrinsicsSpirvExecutionModeRepeatDecls.comp",
         "spv.intrinsicsSpirvInstruction.vert",
+        "spv.intrinsicsSpirvInstructionImageFormat.comp",
         "spv.intrinsicsSpirvInstructionOperands.frag",
         "spv.intrinsicsSpirvInstructionSetLiteral.comp",
         "spv.intrinsicsSpirvLiteral.vert",
