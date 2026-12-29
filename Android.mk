@@ -52,7 +52,8 @@ endef
 $(eval $(call gen_glslang_build_info_h))
 
 # AMD and NV extensions are turned on by default in upstream Glslang.
-GLSLANG_DEFINES:=-DGLSLANG_OSINCLUDE_UNIX
+# The SPIR-V back end is part of the glslang module below.
+GLSLANG_DEFINES:=-DGLSLANG_OSINCLUDE_UNIX -DENABLE_SPIRV
 ifneq ($(GLSLANG_ENABLE_HLSL),0)
 GLSLANG_DEFINES+=-DENABLE_HLSL
 endif
