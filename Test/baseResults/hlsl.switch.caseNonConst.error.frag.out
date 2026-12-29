@@ -1,0 +1,82 @@
+hlsl.switch.caseNonConst.error.frag
+ERROR: 0:4: 'case' : value must be known at compile time 
+ERROR: 1 compilation errors.  No code generated.
+
+
+Shader version: 500
+gl_FragCoord origin is upper left
+ERROR: node is still EOpNull!
+0:2  Function Definition: @main(i1; ( temp 4-component vector of float)
+0:2    Function Parameters: 
+0:2      'selector' ( in int)
+0:?     Sequence
+0:3      switch
+0:3      condition
+0:3        'selector' ( in int)
+0:3      body
+0:3        Sequence
+0:4          case:  with expression
+0:4            'selector' ( in int)
+0:?           Sequence
+0:5            Branch: Break
+0:8      Branch: Return with expression
+0:8        Constant:
+0:8          0.000000
+0:8          0.000000
+0:8          0.000000
+0:8          0.000000
+0:2  Function Definition: main( ( temp void)
+0:2    Function Parameters: 
+0:?     Sequence
+0:2      move second child to first child ( temp int)
+0:?         'selector' ( temp int)
+0:?         'selector' (layout( location=0) flat in int)
+0:2      move second child to first child ( temp 4-component vector of float)
+0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:2        Function Call: @main(i1; ( temp 4-component vector of float)
+0:?           'selector' ( temp int)
+0:?   Linker Objects
+0:?     '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:?     'selector' (layout( location=0) flat in int)
+
+
+Linked fragment stage:
+
+
+Shader version: 500
+gl_FragCoord origin is upper left
+ERROR: node is still EOpNull!
+0:2  Function Definition: @main(i1; ( temp 4-component vector of float)
+0:2    Function Parameters: 
+0:2      'selector' ( in int)
+0:?     Sequence
+0:3      switch
+0:3      condition
+0:3        'selector' ( in int)
+0:3      body
+0:3        Sequence
+0:4          case:  with expression
+0:4            'selector' ( in int)
+0:?           Sequence
+0:5            Branch: Break
+0:8      Branch: Return with expression
+0:8        Constant:
+0:8          0.000000
+0:8          0.000000
+0:8          0.000000
+0:8          0.000000
+0:2  Function Definition: main( ( temp void)
+0:2    Function Parameters: 
+0:?     Sequence
+0:2      move second child to first child ( temp int)
+0:?         'selector' ( temp int)
+0:?         'selector' (layout( location=0) flat in int)
+0:2      move second child to first child ( temp 4-component vector of float)
+0:?         '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:2        Function Call: @main(i1; ( temp 4-component vector of float)
+0:?           'selector' ( temp int)
+0:?   Linker Objects
+0:?     '@entryPointOutput' (layout( location=0) out 4-component vector of float)
+0:?     'selector' (layout( location=0) flat in int)
+
+SPIR-V is not generated for failed compile or link

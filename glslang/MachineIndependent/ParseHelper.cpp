@@ -13049,6 +13049,14 @@ void TParseContext::wrapupSwitchSubsequence(TIntermAggregate* statements, TInter
         switchSequence->push_back(statements);
     }
     if (branchNode) {
+        // A case value becomes a literal operand of OpSwitch, so the front end has to know it.
+        // The constantValueCheck() done by the grammar also accepts specialization constants,
+        // whose value is not known until pipeline creation.
+        TIntermTyped* caseExpression = branchNode->getAsBranchNode()->getExpression();
+        if (caseExpression != nullptr && caseExpression->getAsConstantUnion() == nullptr &&
+            caseExpression->getQualifier().isSpecConstant())
+            error(branchNode->getLoc(), "value cannot be a specialization constant", "case", "");
+
         // check all previous cases for the same label (or both are 'default')
         for (unsigned int s = 0; s < switchSequence->size(); ++s) {
             TIntermBranch* prevBranch = (*switchSequence)[s]->getAsBranchNode();

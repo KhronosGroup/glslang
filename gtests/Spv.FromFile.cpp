@@ -605,6 +605,7 @@ INSTANTIATE_TEST_SUITE_P(
         "spv.structDeref.frag",
         "spv.structure.frag",
         "spv.switch.frag",
+        "spv.switchSpecConstantCase.error.frag",
         "spv.swizzle.frag",
         "spv.swizzleInversion.frag",
         "spv.test.frag",
