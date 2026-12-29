@@ -9459,6 +9459,11 @@ void HlslParseContext::wrapupSwitchSubsequence(TIntermAggregate* statements, TIn
         switchSequence->push_back(statements);
     }
     if (branchNode) {
+        // A case value becomes a literal operand of OpSwitch, so the front end has to know it.
+        TIntermTyped* caseExpression = branchNode->getAsBranchNode()->getExpression();
+        if (caseExpression != nullptr && caseExpression->getAsConstantUnion() == nullptr)
+            error(branchNode->getLoc(), "value must be known at compile time", "case", "");
+
         // check all previous cases for the same label (or both are 'default')
         for (unsigned int s = 0; s < switchSequence->size(); ++s) {
             TIntermBranch* prevBranch = (*switchSequence)[s]->getAsBranchNode();

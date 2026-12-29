@@ -1,0 +1,7 @@
+spv.switchSpecConstantCase.error.frag
+ERROR: 0:13: 'case' : value cannot be a specialization constant 
+ERROR: 0:16: 'case' : value cannot be a specialization constant 
+ERROR: 2 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link

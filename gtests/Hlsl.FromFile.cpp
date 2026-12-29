@@ -479,6 +479,7 @@ INSTANTIATE_TEST_SUITE_P(
         {"hlsl.scope.frag", "PixelShaderFunction"},
         {"hlsl.sin.frag", "PixelShaderFunction"},
         {"hlsl.struct.frag", "PixelShaderFunction"},
+        {"hlsl.switch.caseNonConst.error.frag", "main"},
         {"hlsl.switch.caseOutside.error.frag", "main"},
         {"hlsl.switch.defaultOutside.error.frag", "main"},
         {"hlsl.switch.frag", "PixelShaderFunction"},
