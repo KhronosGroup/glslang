@@ -2944,7 +2944,7 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
             Id paramTypeId = paramTypes[p];
 
             // For pointer-typed parameters, they are actually passed by reference and we need unwrap the pointer to get the actual parameter type.
-            if (isPointerType(paramTypeId) || isArrayType(paramTypeId)) {
+            if (isPointerType(paramTypeId)) {
                 passByRef = true;
                 paramTypeId = getContainedTypeId(paramTypeId);
             }
