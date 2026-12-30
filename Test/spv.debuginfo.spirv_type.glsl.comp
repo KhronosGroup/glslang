@@ -1,0 +1,19 @@
+#version 450 core
+#extension GL_EXT_spirv_intrinsics : enable
+
+layout(local_size_x = 32) in;
+
+#define EmptyStruct spirv_type(id = 30)
+
+EmptyStruct globalStruct;
+
+void func(EmptyStruct param)
+{
+}
+
+void main()
+{
+    EmptyStruct localStruct;
+    func(localStruct);
+    func(globalStruct);
+}

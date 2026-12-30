@@ -666,6 +666,9 @@ Id Builder::makeCooperativeMatrixTypeNV(Id component, Id scope, Id rows, Id cols
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
 
+    if (emitNonSemanticShaderDebugInfo)
+        debugTypeIdLookup[type->getResultId()] = makeOpaqueDebugType("coopmatNV");
+
     return type->getResultId();
 }
 
@@ -758,7 +761,8 @@ Id Builder::makeTensorTypeARM(Id elementType, Id rank)
 Id Builder::makeTensorLayoutNVType(Id dim, Id clampMode)
 {
     const Id type = makeGenericType(Op::OpTypeTensorLayoutNV, {{true, dim}, {true, clampMode}});
-    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+    // Replace the DebugInfoNone that makeGenericType registers with a named opaque type.
+    if (emitNonSemanticShaderDebugInfo) {
         debugTypeIdLookup[type] = makeOpaqueDebugType("tensorLayoutNV");
     }
     return type;
@@ -774,7 +778,8 @@ Id Builder::makeTensorViewNVType(Id dim, Id hasDimensions, const std::vector<Id>
         operands.emplace_back(true, index);
     }
     const Id type = makeGenericType(Op::OpTypeTensorViewNV, operands);
-    if (emitNonSemanticShaderDebugInfo && getDebugType(type) == NoType) {
+    // Replace the DebugInfoNone that makeGenericType registers with a named opaque type.
+    if (emitNonSemanticShaderDebugInfo) {
         debugTypeIdLookup[type] = makeOpaqueDebugType("tensorViewNV");
     }
     return type;
@@ -809,6 +814,12 @@ Id Builder::makeGenericType(spv::Op opcode, const std::vector<spv::IdImmediate>&
     groupedTypes[enumCast(opcode)].push_back(type);
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
+
+    // A spirv_type from GL_EXT_spirv_intrinsics has no source-language counterpart, so there is no
+    // debug information to describe it, but variables and functions using it still need a valid
+    // debug type operand.
+    if (emitNonSemanticShaderDebugInfo)
+        debugTypeIdLookup[type->getResultId()] = makeDebugInfoNone();
 
     return type->getResultId();
 }
@@ -1742,6 +1753,10 @@ Id Builder::makeHitObjectEXTType()
         groupedTypes[enumCast(Op::OpTypeHitObjectEXT)].push_back(type);
         constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
         module.mapInstruction(type);
+        if (emitNonSemanticShaderDebugInfo) {
+            spv::Id debugType = makeOpaqueDebugType("hitObjectEXT");
+            debugTypeIdLookup[type->getResultId()] = debugType;
+        }
     } else {
         type = groupedTypes[enumCast(Op::OpTypeHitObjectEXT)].back();
     }
