@@ -921,7 +921,8 @@ Id Builder::makeFunctionType(Id returnType, const std::vector<Id>& paramTypes)
     return type->getResultId();
 }
 
-Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes)
+Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTypes,
+                                  const std::vector<ParameterDebugInfo>& debugParams)
 {
     assert(getDebugType(returnType) != NoType);
 
@@ -932,13 +933,14 @@ Id Builder::makeDebugFunctionType(Id returnType, const std::vector<Id>& paramTyp
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugTypeFunction);
     type->addIdOperand(makeUintConstant(NonSemanticShaderDebugInfoFlagIsPublic));
     type->addIdOperand(getDebugType(returnType));
-    for (auto const paramType : paramTypes) {
-        if (isPointerType(paramType) || isArrayType(paramType)) {
+    for (size_t p = 0; p < paramTypes.size(); ++p) {
+        const Id paramType = paramTypes[p];
+        if (p < debugParams.size() && debugParams[p].type != NoType)
+            type->addIdOperand(debugParams[p].type);
+        else if (isPointerType(paramType) || isArrayType(paramType))
             type->addIdOperand(getDebugType(getContainedTypeId(paramType)));
-        }
-        else {
+        else
             type->addIdOperand(getDebugType(paramType));
-        }
     }
     constantsTypesGlobals.push_back(std::unique_ptr<Instruction>(type));
     module.mapInstruction(type);
@@ -2916,21 +2918,23 @@ Function* Builder::makeFunctionEntry(Decoration precision, Id returnType, const 
 }
 
 void Builder::setupFunctionDebugInfo(Function* function, const char* name, const std::vector<Id>& paramTypes,
-                                     const std::vector<char const*>& paramNames)
+                                     const std::vector<char const*>& paramNames,
+                                     const std::vector<ParameterDebugInfo>& debugParams)
 {
 
     if (!emitNonSemanticShaderDebugInfo)
         return;
 
     Id nameId = getStringId(unmangleFunctionName(name));
-    Id funcTypeId = function->getFuncTypeId();
-    assert(getDebugType(funcTypeId) != NoType);
+    // Different source shapes can share the same physical function type.
+    const Id debugFuncType = debugParams.empty() ? getDebugType(function->getFuncTypeId())
+        : makeDebugFunctionType(function->getReturnType(), paramTypes, debugParams);
     Id funcId = function->getId();
 
     assert(funcId != 0);
 
     // Make the debug function instruction
-    Id debugFuncId = makeDebugFunction(function, nameId, funcTypeId);
+    Id debugFuncId = makeDebugFunction(function, nameId, debugFuncType);
     debugFuncIdLookup[funcId] = debugFuncId;
     currentDebugScopeId.push(debugFuncId);
 
@@ -2950,7 +2954,11 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
             }
 
             auto const& paramName = paramNames[p];
-            auto const debugLocalVariableId = createDebugLocalVariable(getDebugType(paramTypeId), paramName, p + 1);
+            const auto info = p < debugParams.size() ? debugParams[p] : ParameterDebugInfo{};
+            const Id debugType = info.type != NoType ? info.type : getDebugType(paramTypeId);
+            auto const debugLocalVariableId = createDebugLocalVariable(debugType, paramName, p + 1);
+            if (!info.hasLocation)
+                continue;
             auto const paramId = static_cast<Id>(firstParamId + p);
 
             if (passByRef) {
@@ -2966,12 +2974,11 @@ void Builder::setupFunctionDebugInfo(Function* function, const char* name, const
         currentDebugScopeId.pop();
 }
 
-Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id funcTypeId)
+Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id debugFuncType)
 {
     assert(function != nullptr);
     assert(nameId != 0);
-    assert(funcTypeId != 0);
-    assert(getDebugType(funcTypeId) != NoType);
+    assert(debugFuncType != NoType);
 
     Id funcId = getUniqueId();
     auto type = new Instruction(funcId, makeVoidType(), Op::OpExtInst);
@@ -2979,7 +2986,7 @@ Id Builder::makeDebugFunction([[maybe_unused]] Function* function, Id nameId, Id
     type->addIdOperand(nonSemanticShaderDebugInfo);
     type->addImmediateOperand(NonSemanticShaderDebugInfoDebugFunction);
     type->addIdOperand(nameId);
-    type->addIdOperand(getDebugType(funcTypeId));
+    type->addIdOperand(debugFuncType);
     type->addIdOperand(makeDebugSource(currentFileId)); // TODO: This points to file of definition instead of declaration
     type->addIdOperand(makeUintConstant(currentLine)); // TODO: This points to line of definition instead of declaration
     type->addIdOperand(makeUintConstant(0)); // column
@@ -3214,7 +3221,7 @@ Id Builder::createUntypedVariable(Decoration precision, StorageClass storageClas
 
 // Comments in header
 Id Builder::createVariable(Decoration precision, StorageClass storageClass, Id type, const char* name, Id initializer,
-    bool const compilerGenerated)
+    bool const compilerGenerated, Id debugTypeOverride)
 {
     Id pointerType = makePointer(storageClass, type);
     Instruction* inst = new Instruction(getUniqueId(), pointerType, Op::OpVariable);
@@ -3233,15 +3240,16 @@ Id Builder::createVariable(Decoration precision, StorageClass storageClass, Id t
 
     if (emitNonSemanticShaderDebugInfo && !compilerGenerated)
     {
+        const Id debugType = debugTypeOverride != NoType ? debugTypeOverride : getDebugType(type);
         // For debug info, we prefer respecting how the variable is declared in source code.
         // We may emulate some local variables as global variable with private storage in SPIR-V, but we still want to
         // treat them as local variables in debug info.
         if (storageClass == StorageClass::Function || (currentFunction && storageClass == StorageClass::Private)) {
-            auto const debugLocalVariableId = createDebugLocalVariable(getDebugType(type), name);
+            auto const debugLocalVariableId = createDebugLocalVariable(debugType, name);
             makeDebugDeclare(debugLocalVariableId, inst->getResultId());
         }
         else {
-            createDebugGlobalVariable(getDebugType(type), name, inst->getResultId());
+            createDebugGlobalVariable(debugType, name, inst->getResultId());
         }
     }
 
@@ -4886,6 +4894,7 @@ void Builder::clearAccessChain()
 {
     accessChain.base = NoResult;
     accessChain.indexChain.clear();
+    accessChain.descriptorArrayOffset = NoResult;
     accessChain.instr = NoResult;
     accessChain.swizzle.clear();
     accessChain.component = NoResult;

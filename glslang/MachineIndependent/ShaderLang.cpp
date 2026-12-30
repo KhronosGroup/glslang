@@ -43,6 +43,7 @@
 //
 #include <cstring>
 #include <iostream>
+#include <limits>
 #include <sstream>
 #include <memory>
 #include <mutex>
@@ -1247,6 +1248,57 @@ struct DoPreprocessing {
     std::string* outputString;
 };
 
+// Vulkan flattens a descriptor array to one 32-bit element count. Inspect
+// dimensions from the inside out so even a runtime array has a valid stride.
+bool descriptorArraySizeOverflow(const TType* type)
+{
+    if (!type->isArrayOfArrays() || !type->isVulkanDescriptorArray())
+        return false;
+
+    const auto& sizes = *type->getArraySizes();
+    uint64_t count = 1;
+    for (int dim = sizes.getNumDims() - 1; dim >= 0; --dim) {
+        count *= sizes.getDimSize(dim);
+        if (count > std::numeric_limits<uint32_t>::max())
+            return true;
+    }
+    return false;
+}
+
+// Check the product after merging implicit sizes across stages. Separate
+// compilation skips linking and must check the explicit sizes here as well.
+bool finalizeArraySizes(TIntermediate& stage, TInfoSink& sink, bool compileOnly = false)
+{
+    class TArraySizeTraverser : public TIntermTraverser {
+    public:
+        TArraySizeTraverser(bool vulkan, bool compileOnly) : vulkan(vulkan), compileOnly(compileOnly) {}
+
+        void visitSymbol(TIntermSymbol* symbol) override
+        {
+            TType& type = symbol->getWritableType();
+            if (!compileOnly)
+                type.adoptImplicitArraySizes(false);
+
+            if (vulkan && !overflow && (type.isArrayOfArrays() || type.isStruct()) &&
+                type.contains(descriptorArraySizeOverflow))
+                overflow = symbol;
+        }
+
+        const TIntermSymbol* overflow = nullptr;
+
+    private:
+        const bool vulkan;
+        const bool compileOnly;
+    } traverser(stage.getSource() == EShSourceGlsl && stage.getSpv().vulkan > 0, compileOnly);
+
+    stage.getTreeRoot()->traverse(&traverser);
+    if (traverser.overflow) {
+        sink.info.message(EPrefixError, "flattened descriptor array size exceeds 32 bits", traverser.overflow->getLoc());
+        return false;
+    }
+    return true;
+}
+
 // DoFullParse is a valid ProcessingConext template argument for fully
 // parsing the shader.  It populates the "intermediate" with the AST.
 struct DoFullParse{
@@ -1265,6 +1317,8 @@ struct DoFullParse{
                 parseContext.infoSink.info.message(EPrefixNone, "No errors.  No code generation or linking was requested.");
             else
                 success = intermediate.postProcess(intermediate.getTreeRoot(), parseContext.getLanguage());
+            if (success && parseContext.compileOnly && intermediate.getSpv().vulkan > 0)
+                success = finalizeArraySizes(intermediate, parseContext.infoSink, true);
         } else if (! success) {
             parseContext.infoSink.info.prefix(EPrefixError);
             parseContext.infoSink.info << parseContext.getNumErrors() << " compilation errors.  No code generated.\n\n";
@@ -2104,24 +2158,10 @@ bool TProgram::crossStageCheck(EShMessages messages) {
             activeStages.push_back(intermediate[s]);
     }
 
-    class TFinalLinkTraverser : public TIntermTraverser {
-    public:
-        TFinalLinkTraverser() { }
-        virtual ~TFinalLinkTraverser() { }
-
-        virtual void visitSymbol(TIntermSymbol* symbol)
-        {
-            // Implicitly size arrays.
-            // If an unsized array is left as unsized, it effectively
-            // becomes run-time sized.
-            symbol->getWritableType().adoptImplicitArraySizes(false);
-        }
-    } finalLinkTraverser;
-
     // no extra linking if there is only one stage
     if (! (activeStages.size() > 1)) {
         if (activeStages.size() == 1 && activeStages[0]->getTreeRoot()) {
-            activeStages[0]->getTreeRoot()->traverse(&finalLinkTraverser);
+            return finalizeArraySizes(*activeStages[0], *infoSink);
         }
         return true;
     }
@@ -2149,7 +2189,7 @@ bool TProgram::crossStageCheck(EShMessages messages) {
     // update implicit array sizes across shader stages
     for (unsigned int i = 0; i < activeStages.size(); ++i) {
         activeStages[i]->mergeImplicitArraySizes(*infoSink, uniforms);
-        activeStages[i]->getTreeRoot()->traverse(&finalLinkTraverser);
+        error |= !finalizeArraySizes(*activeStages[i], *infoSink);
     }
 
     // copy final definition of global block back into each stage
