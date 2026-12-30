@@ -631,6 +631,16 @@ public:
     // See if a resultId is valid for use as an initializer.
     bool isValidInitializer(Id resultId) const { return isConstant(resultId) || isGlobalVariable(resultId); }
 
+    // Return true if resultId is a non-specialization compile-time constant
+    // composite/null that can be safely hoisted to a module-scope Private
+    // variable with an Initializer for dynamic indexing.
+    bool isHoistableConstant(Id resultId) const;
+
+    // Globals created by accessChainLoad() to hoist constant indexable temps from
+    // Function to Private storage. The traverser needs these for the SPIR-V 1.4+
+    // OpEntryPoint interface list.
+    const std::unordered_map<Id, Id>& getHoistedConstantPrivateVars() const { return hoistedConstantPrivateVars; }
+
     int getScalarTypeWidth(Id typeId) const
     {
         Id scalarTypeId = getScalarTypeId(typeId);
@@ -1292,6 +1302,7 @@ protected:
     Id findCompositeConstant(Op typeClass, Op opcode, Id typeId, const std::vector<Id>& comps, size_t numMembers);
     Id findStructConstant(Id typeId, const std::vector<Id>& comps, size_t numMembers);
     Id collapseAccessChain();
+    Id getOrCreateHoistedConstantPrivateVar(Id constantId);
     Id getOrCreateDescHeapByteArrayType();
     void remapDynamicSwizzle();
     void transferAccessChainSwizzle(bool dynamic);
@@ -1456,6 +1467,11 @@ protected:
     std::unordered_map<ScalarConstantKey, Id, ScalarConstantKeyHash> groupedScalarConstantResultIDs;
     // map type ids to OpConstantSizeOfEXT result IDs
     std::unordered_map<Id, Id> constantSizeOfEXTIds;
+
+    // Map from a hoistable constant Id (OpConstantComposite / OpConstantNull /
+    // OpConstantCompositeReplicateEXT) to a module-scope Private OpVariable
+    // that uses that constant as its Initializer.
+    std::unordered_map<Id, Id> hoistedConstantPrivateVars;
 
     // Descriptor heap shifted base cache.
     std::map<std::pair<Id, Id>, Id> descHeapShiftedBaseCache;

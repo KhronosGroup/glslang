@@ -5029,6 +5029,30 @@ void Builder::accessChainStore(Id rvalue, Decoration nonUniform, spv::MemoryAcce
     }
 }
 
+bool Builder::isHoistableConstant(Id resultId) const
+{
+    // Only hoist compile-time constants (OpConstantComposite / OpConstantNull /
+    // OpConstantCompositeReplicateEXT). OpSpecConstant* is intentionally excluded:
+    // specialization constants can be overridden at pipeline creation time, so
+    // hoisting them changes their representation from per-invocation Function
+    // scope to module-shared Private scope.
+    const spv::Op baseOp = getOpCode(resultId);
+    return baseOp == Op::OpConstantComposite ||
+           baseOp == Op::OpConstantCompositeReplicateEXT ||
+           baseOp == Op::OpConstantNull;
+}
+
+Id Builder::getOrCreateHoistedConstantPrivateVar(Id constantId)
+{
+    auto it = hoistedConstantPrivateVars.find(constantId);
+    if (it != hoistedConstantPrivateVars.end())
+        return it->second;
+    Id varId = createVariable(NoPrecision, StorageClass::Private,
+        getTypeId(constantId), "indexable", constantId);
+    hoistedConstantPrivateVars[constantId] = varId;
+    return varId;
+}
+
 // Comments in header
 Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
     Decoration r_nonUniform, Id resultType, spv::MemoryAccessMask memoryAccess,
@@ -5062,7 +5086,12 @@ Id Builder::accessChainLoad(Decoration precision, Decoration l_nonUniform,
                 id = createVectorExtractDynamic(accessChain.base, resultType, accessChain.indexChain[0]);
             } else {
                 Id lValue = NoResult;
-                if (spvVersion >= Spv_1_4 && isValidInitializer(accessChain.base)) {
+                if (isHoistableConstant(accessChain.base)) {
+                    // Hoist compile-time constant composites to a memoized module-scope
+                    // Private variable with an Initializer instead of emitting a fresh
+                    // Function variable + OpStore per dynamic access site.
+                    lValue = getOrCreateHoistedConstantPrivateVar(accessChain.base);
+                } else if (spvVersion >= Spv_1_4 && isValidInitializer(accessChain.base)) {
                     // make a new function variable for this r-value, using an initializer,
                     // and mark it as NonWritable so that downstream it can be detected as a lookup
                     // table
