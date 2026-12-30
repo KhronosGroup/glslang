@@ -41,6 +41,10 @@
 #include "../Include/Types.h"
 #include "ParseHelper.h"
 
+#ifdef ENABLE_SPIRV
+#include "../../SPIRV/doc.h"
+#endif
+
 namespace glslang {
 
 bool TSpirvTypeParameter::operator==(const TSpirvTypeParameter& rhs) const
@@ -326,6 +330,100 @@ TSpirvTypeParameters* TParseContext::mergeSpirvTypeParameters(TSpirvTypeParamete
     for (const auto& spirvTypeParam : *spirvTypeParams2)
         spirvTypeParams1->push_back(spirvTypeParam);
     return spirvTypeParams1;
+}
+
+#ifdef ENABLE_SPIRV
+namespace {
+
+// What a spirv_type operand has to be, per the operand class doc.cpp gives it.
+enum TSpirvOperandKind {
+    EsoLiteral,  // a literal, including the enumerants encoded as one
+    EsoId,       // an <id>
+    EsoUnmodeled // a class this check doesn't model, e.g. a mix of literals and <id>s
+};
+
+TSpirvOperandKind getSpirvOperandKind(spv::OperandClass opClass)
+{
+    switch (opClass) {
+    case spv::OperandId:
+    case spv::OperandVariableIds:
+        return EsoId;
+    case spv::OperandNone:
+    case spv::OperandVariableIdLiteral:
+    case spv::OperandVariableLiteralId:
+    case spv::OperandVariableLiteralStrings:
+    case spv::OperandOpcode:
+        return EsoUnmodeled;
+    default:
+        return EsoLiteral;
+    }
+}
+
+bool isOptionalSpirvOperand(const spv::OperandParameters& operands, int operand)
+{
+    return operands.isOptional(operand) || operands.getClass(operand) == spv::OperandOptionalLiteral ||
+           operands.getClass(operand) == spv::OperandOptionalLiteralString;
+}
+
+} // anonymous namespace
+#endif
+
+//
+// Check a spirv_type's operands against the layout the SPIR-V specification gives its
+// opcode, as parameterized in SPIRV/doc.cpp. The SPIR-V builder creates many of the type
+// opcodes itself, and it looks them up and walks them by operand position, so operands
+// that don't match that layout are read past the end of the operand list, or a literal is
+// read where the layout has an <id>. Opcodes doc.cpp has no parameterization for, which is
+// what the extension is for in the first place, are left alone.
+//
+void TParseContext::spirvTypeCheck(const TSourceLoc& loc, const TPublicType& publicType)
+{
+#ifdef ENABLE_SPIRV
+    if (publicType.spirvType == nullptr)
+        return;
+
+    const TSpirvType& spirvType = *publicType.spirvType;
+    const int opcode = spirvType.spirvInst.id;
+    if (opcode < 0 || opcode > static_cast<int>(spv::OpCodeMask))
+        return;
+
+    spv::Parameterize();
+    const spv::InstructionParameters& desc = spv::InstructionDesc[opcode];
+
+    // A type instruction has a result <id> and no result type; an opcode doc.cpp doesn't
+    // know keeps the default of having both.
+    if (!desc.hasResult() || desc.hasType())
+        return;
+
+    const spv::OperandParameters& operands = desc.operands;
+    const int numOperands = operands.getNum();
+
+    // A trailing 'OperandVariableIds' stands for any number of <id>s, as in OpTypeStruct's
+    // members and OpTypeFunction's parameters.
+    const bool variadic = numOperands > 0 && operands.getClass(numOperands - 1) == spv::OperandVariableIds;
+    const int numFixed = variadic ? numOperands - 1 : numOperands;
+    int numRequired = numFixed;
+    while (numRequired > 0 && isOptionalSpirvOperand(operands, numRequired - 1))
+        --numRequired;
+
+    const TSpirvTypeParameters& typeParams = spirvType.typeParams;
+    const int numParams = static_cast<int>(typeParams.size());
+    bool valid = numParams >= numRequired && (variadic || numParams <= numFixed);
+    for (int i = 0; valid && i < numParams; ++i) {
+        const TSpirvOperandKind kind = getSpirvOperandKind(operands.getClass(i < numFixed ? i : numOperands - 1));
+        if (kind == EsoUnmodeled)
+            return;
+        const TIntermConstantUnion* constant = typeParams[i].getAsConstant();
+        const bool isLiteral = constant != nullptr && constant->isLiteral();
+        valid = isLiteral == (kind == EsoLiteral);
+    }
+
+    if (!valid)
+        error(loc, "operands do not match the layout of", "spirv_type", "%s", spv::OpcodeString(opcode));
+#else
+    static_cast<void>(loc);
+    static_cast<void>(publicType);
+#endif
 }
 
 //

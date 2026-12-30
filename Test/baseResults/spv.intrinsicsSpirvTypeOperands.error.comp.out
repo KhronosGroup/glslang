@@ -1,0 +1,17 @@
+spv.intrinsicsSpirvTypeOperands.error.comp
+ERROR: 0:10: 'spirv_type' : operands do not match the layout of OpTypeInt
+ERROR: 0:11: 'spirv_type' : operands do not match the layout of OpTypeVector
+ERROR: 0:12: 'spirv_type' : operands do not match the layout of OpTypeVector
+ERROR: 0:13: 'spirv_type' : operands do not match the layout of OpTypeMatrix
+ERROR: 0:14: 'spirv_type' : operands do not match the layout of OpTypeImage
+ERROR: 0:15: 'spirv_type' : operands do not match the layout of OpTypeSampledImage
+ERROR: 0:16: 'spirv_type' : operands do not match the layout of OpTypeArray
+ERROR: 0:17: 'spirv_type' : operands do not match the layout of OpTypeStruct
+ERROR: 0:18: 'spirv_type' : operands do not match the layout of OpTypePointer
+ERROR: 0:19: 'spirv_type' : operands do not match the layout of OpTypePointer
+ERROR: 0:20: 'spirv_type' : operands do not match the layout of OpTypeFunction
+ERROR: 0:21: 'spirv_type' : operands do not match the layout of OpTypeInt
+ERROR: 12 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
