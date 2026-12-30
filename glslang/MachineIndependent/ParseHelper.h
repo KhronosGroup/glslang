@@ -594,6 +594,7 @@ protected:
     TVector<TIntermTyped*> needsIndexLimitationChecking;
     TStructRecord matrixFixRecord;
     TStructRecord packingFixRecord;
+    std::map<const TTypeList*, TTypeList*> heapStructCopies;
 
     //
     // Geometry shader input arrays:

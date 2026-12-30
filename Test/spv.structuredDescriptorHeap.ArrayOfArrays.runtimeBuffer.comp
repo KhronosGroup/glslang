@@ -1,0 +1,31 @@
+#version 460
+#extension GL_EXT_descriptor_heap : require
+#extension GL_EXT_structured_descriptor_heap : require
+
+layout(local_size_x = 1) in;
+layout(buffer_type, std430) buffer Data { uint values[]; };
+layout(heap_offset = 0) resourceheap Resources { Data buffers[2][3]; } heap;
+layout(binding = 0) buffer Output { uint count; uint value; };
+
+uint readBuffer(Data item, inout uint size)
+{
+    size = uint(item.values.length());
+    return item.values[0];
+}
+
+uint readRow(Data row[3], const uint column, inout uint size)
+{
+    return readBuffer(row[column], size);
+}
+
+uint readMatrix(Data matrix[2][3], uint i, inout uint size)
+{
+    return readRow(matrix[i % 2], i % 3, size);
+}
+
+void main()
+{
+    // Constant member indexing must not turn the shared runtime array into values[1].
+    value = readMatrix(heap.buffers, gl_GlobalInvocationID.x, count);
+    count += uint(heap.buffers[1][2].values.length());
+}
