@@ -2902,10 +2902,7 @@ spv::Id TGlslangToSpvTraverser::convertLoadedBoolInUniformToUint(const glslang::
         spv::Id boolArrayTypeId = convertGlslangToSpvType(type);
         if (nominalTypeId != boolArrayTypeId)
         {
-            // Use OpCopyLogical from SPIR-V 1.4 if available.
-            if (glslangIntermediate->getSpv().spv >= glslang::EShTargetSpv_1_4)
-                return builder.createUnaryOp(spv::Op::OpCopyLogical, boolArrayTypeId, loadedId);
-
+            // The elements change from uint to bool, which OpCopyLogical cannot do.
             glslang::TType glslangElementType(type, 0);
             spv::Id elementNominalTypeId = builder.getContainedTypeId(nominalTypeId);
             std::vector<spv::Id> constituents;

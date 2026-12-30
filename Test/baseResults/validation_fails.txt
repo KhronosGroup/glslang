@@ -50,7 +50,6 @@ Test/baseResults/link.vk.differentPC.1.0.frag.out
 Test/baseResults/link.vk.missingCrossStageIO.0.vert.out
 Test/baseResults/link.vk.multiUnitLayout.2.comp.out
 Test/baseResults/link.vk.pcNamingInvalid.0.0.vert.out
-Test/baseResults/spv.1.4.load.bool.array.interface.block.frag.out
 Test/baseResults/spv.430.vert.out
 Test/baseResults/spv.450.tesc.out
 Test/baseResults/spv.AofA.frag.out
