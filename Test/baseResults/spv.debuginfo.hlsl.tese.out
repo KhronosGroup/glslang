@@ -327,7 +327,7 @@ DSOutput main(ConstantsHSOutput input, float2 TessCoord : SV_DomainLocation, con
              100:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 26(DebugLocalVariable) 101 34 27 37 16 99 18 36
              103:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 31(DebugExpression)
              106:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 26(DebugLocalVariable) 107 44 27 37 16 99 18 21
-             109:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 26(DebugLocalVariable) 110 63 27 37 16 99 18 17
+             109:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 26(DebugLocalVariable) 110 66 27 37 16 99 18 17
              113:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 21(DebugLexicalBlock) 27 16 16 99
              114:             TypePointer Function 67(DSOutput)
              115:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 3(DebugTypePointer) 89 41 16
@@ -594,7 +594,7 @@ DSOutput main(ConstantsHSOutput input, float2 TessCoord : SV_DomainLocation, con
              105:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 103(DebugLine) 27 37 37 16 16
              102:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 28(DebugDeclare) 100 93(input) 103
              108:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 28(DebugDeclare) 106 94(TessCoord) 103
-             111:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 28(DebugDeclare) 109 95(patch) 103
+             111:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 29(DebugValue) 109 95(patch) 103
              112:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 101(DebugFunctionDefinition) 99 96(@main(struct-ConstantsHSOutput-f1[4]-f1[2]1;vf2;struct-HSOutput-vf4-vf3-vf21[4];)
              121:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 23(DebugScope) 113
              122:           4 ExtInst 1(NonSemantic.Shader.DebugInfo.100) 103(DebugLine) 27 119 119 16 16
