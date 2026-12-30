@@ -294,6 +294,23 @@ function(glslang_pch target pch)
     endif()
 endfunction()
 
+# Exploit mitigations for Linux and macOS builds, which compile untrusted shaders.
+# This is set before adding External so that SPIRV-Tools is covered too.
+option(ENABLE_HARDENING "Enables exploit mitigations on Linux and macOS" ${PROJECT_IS_TOP_LEVEL})
+if(ENABLE_HARDENING AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-fstack-protector-strong)
+    add_link_options("-Wl,-z,relro,-z,now")
+    # Fortify needs an optimized build and does not work with sanitizers.
+    if(NOT "${CMAKE_CXX_FLAGS}" MATCHES "-fsanitize")
+        add_compile_options(
+            "$<$<CONFIG:Release,RelWithDebInfo,MinSizeRel>:-U_FORTIFY_SOURCE;-D_FORTIFY_SOURCE=3>")
+    endif()
+elseif(ENABLE_HARDENING AND APPLE AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    # PIE and a basic stack protector are already the default. The macOS headers
+    # do not support Fortify in C++.
+    add_compile_options(-fstack-protector-strong)
+endif()
+
 if(BUILD_EXTERNAL AND IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/External)
     # We depend on these for later projects, so they should come first.
     add_subdirectory(External)
