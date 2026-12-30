@@ -1,0 +1,53 @@
+#version 450 core
+
+layout(local_size_x = 1) in;
+
+struct Flags {
+    bool on;
+    float weight;
+};
+
+struct Wide {
+    bvec3 mask;
+    bool many[2];
+    Flags inner[2];
+};
+
+struct Plain {
+    float values[2];
+};
+
+struct Holder {
+    Flags flags;
+    Wide wide;
+    Plain plain;
+};
+
+layout(std140, set=0, binding=0) uniform ub {
+    Flags flags;
+    Wide wide;
+} u;
+
+layout(std430, set=0, binding=1) buffer ssbo {
+    Flags flags;
+    Wide wide;
+    Flags pair[2];
+    Plain plain;
+    float result;
+} b;
+
+void main()
+{
+    // A bool in a block is a uint. A block's struct as a constructor's
+    // argument has its bools converted, and one without a bool is copied,
+    Holder made = Holder(b.flags, u.wide, b.plain);
+    Flags pair[2] = Flags[2](u.flags, b.flags);
+
+    // and compared with a struct that holds bools, it is compared as bools.
+    Flags local = Flags(true, 1.0);
+    bool same = b.flags == local;
+    bool differs = made.wide != b.wide;
+    bool both = pair == b.pair;
+
+    b.result = same && differs && both ? made.flags.weight : made.plain.values[1];
+}

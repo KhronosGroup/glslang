@@ -3390,7 +3390,10 @@ spv::Id TGlslangToSpvTraverser::createCompositeConstruct(spv::Id resultTypeId, s
         spv::Id lType = builder.getContainedTypeId(resultTypeId, c);
         spv::Id rType = builder.getTypeId(constituent);
         if (lType != rType) {
-            if (glslangIntermediate->getSpv().spv >= glslang::EShTargetSpv_1_4) {
+            // A bool is a uint in a block, which OpCopyLogical cannot change.
+            const bool sameBools = builder.containsType(lType, spv::Op::OpTypeBool, 0) ==
+                                   builder.containsType(rType, spv::Op::OpTypeBool, 0);
+            if (glslangIntermediate->getSpv().spv >= glslang::EShTargetSpv_1_4 && sameBools) {
                 constituent = builder.createUnaryOp(spv::Op::OpCopyLogical, lType, constituent);
             } else if (builder.isStructType(rType)) {
                 std::vector<spv::Id> rTypeConstituents;
@@ -3400,8 +3403,7 @@ spv::Id TGlslangToSpvTraverser::createCompositeConstruct(spv::Id resultTypeId, s
                         builder.getContainedTypeId(rType, i), i));
                 }
                 constituents[c] = createCompositeConstruct(lType, rTypeConstituents);
-            } else {
-                assert(builder.isArrayType(rType));
+            } else if (builder.isArrayType(rType)) {
                 std::vector<spv::Id> rTypeConstituents;
                 int numrTypeConstituents = builder.getNumTypeConstituents(rType);
 
@@ -3410,6 +3412,12 @@ spv::Id TGlslangToSpvTraverser::createCompositeConstruct(spv::Id resultTypeId, s
                     rTypeConstituents.push_back(builder.createCompositeExtract(constituent, elementRType, i));
                 }
                 constituents[c] = createCompositeConstruct(lType, rTypeConstituents);
+            } else {
+                // A bool or bvec that a block keeps as a uint or uvec.
+                assert(builder.containsType(lType, spv::Op::OpTypeBool, 0));
+                const int vecSize = builder.isVectorType(rType) ? builder.getNumTypeComponents(rType) : 0;
+                constituent = builder.createBinOp(spv::Op::OpINotEqual, lType, constituent,
+                                                  makeSmearedConstant(builder.makeUintConstant(0), vecSize));
             }
         }
     }
