@@ -298,6 +298,20 @@ static bool extensionAddsMember(const char* extension)
            strcmp(extension, E_GL_ARB_cull_distance) == 0;
 }
 
+// Relaxed mode accepts a use of a disabled extension with a warning instead of an error and
+// records it as requested, which is also what the back end's own member filtering goes by.
+// A member such a use resolved to has to stay in the block.
+static bool extensionsRequested(const TIntermediate& intermediate, int numExtensions,
+                                const char* const extensions[])
+{
+    for (int e = 0; e < numExtensions; ++e) {
+        if (intermediate.IsRequestedExtension(extensions[e]))
+            return true;
+    }
+
+    return false;
+}
+
 // Hide block members added by an extension this compile did not turn on. Downstream reads
 // the type, not the symbol table's per-member extension lists, so the type has to lose them.
 void TParseContextBase::hideUnavailableMembers(TSymbol& symbol)
@@ -321,7 +335,8 @@ void TParseContextBase::hideUnavailableMembers(TSymbol& symbol)
         bool addsMember = true;
         for (int e = 0; e < numExtensions; ++e)
             addsMember = addsMember && extensionAddsMember(extensions[e]);
-        if (addsMember && ! extensionsTurnedOn(numExtensions, extensions))
+        if (addsMember && ! extensionsTurnedOn(numExtensions, extensions) &&
+            ! extensionsRequested(intermediate, numExtensions, extensions))
             members[member].type->hideMember();
     }
 }
