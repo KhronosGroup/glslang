@@ -4998,6 +4998,8 @@ void Builder::accessChainStore(Id rvalue, Decoration nonUniform, spv::MemoryAcce
                 getNumComponents(source) == numTargetComponents) {
                 inverseSwizzle.resize(numTargetComponents);
                 std::vector<bool> written(numTargetComponents, false);
+                // The sizes match, so if no component is written twice, every component is written.
+                // HLSL accepts duplicates (e.g. f.xxy = v), which leave some target components unwritten.
                 fullOverwrite = true;
                 for (unsigned int i = 0; i < numTargetComponents; ++i) {
                     if (accessChain.swizzle[i] >= numTargetComponents || written[accessChain.swizzle[i]]) {
