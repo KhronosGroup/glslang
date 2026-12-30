@@ -592,6 +592,14 @@ protected:
     bool khrDerivativeLayoutQualifierSpecified;
     TIdSetType inductiveLoopIds;
     TVector<TIntermTyped*> needsIndexLimitationChecking;
+    // Calls to user-defined functions that had no body yet when the call was seen, so
+    // that finish() can report the ones that never got one. Only filled in compile-only
+    // mode, where there is no link step to check the call graph.
+    struct TUnresolvedCall {
+        TSourceLoc loc;
+        const TFunction* function;
+    };
+    TVector<TUnresolvedCall> unresolvedCalls;
     TStructRecord matrixFixRecord;
     TStructRecord packingFixRecord;
 

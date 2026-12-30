@@ -322,12 +322,21 @@ public:
                         "",
                         ""};
             }
-        } else {
+        } else if (success) {
             options().disableOptimizer = !enableOptimizer;
             options().generateDebugInfo = enableDebug;
             options().emitNonSemanticShaderDebugInfo = enableNonSemanticShaderDebugInfo;
             options().emitNonSemanticShaderDebugSource = enableNonSemanticShaderDebugInfo;
             glslang::GlslangToSpv(*shader.getIntermediate(), spirv_binary, &logger, &options());
+        } else {
+            return {{
+                        {shaderName, shader.getInfoLog(), shader.getInfoDebugLog()},
+                    },
+                    program.getInfoLog(),
+                    program.getInfoDebugLog(),
+                    true,
+                    "",
+                    ""};
         }
 
         std::ostringstream disassembly_stream;
