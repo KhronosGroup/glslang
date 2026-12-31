@@ -207,6 +207,7 @@ INSTANTIATE_TEST_SUITE_P(
         "length.frag",
         "localAggregates.frag",
         "loops.frag",
+        "loopScopeLookahead.frag",
         "loopsArtificial.frag",
         "matrix.frag",
         "matrix2.frag",

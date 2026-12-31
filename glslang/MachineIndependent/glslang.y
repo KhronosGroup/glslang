@@ -370,7 +370,7 @@ extern int yylex(YYSTYPE*, TParseContext&);
 
 variable_identifier
     : IDENTIFIER {
-        $$ = parseContext.handleVariable($1.loc, $1.symbol, $1.string);
+        $$ = parseContext.handleVariable($1.loc, $1.string);
     }
     ;
 

@@ -5902,7 +5902,7 @@ yyreduce:
   case 2: /* variable_identifier: IDENTIFIER  */
 #line 372 "MachineIndependent/glslang.y"
                  {
-        (yyval.interm.intermTypedNode) = parseContext.handleVariable((yyvsp[0].lex).loc, (yyvsp[0].lex).symbol, (yyvsp[0].lex).string);
+        (yyval.interm.intermTypedNode) = parseContext.handleVariable((yyvsp[0].lex).loc, (yyvsp[0].lex).string);
     }
 #line 5908 "MachineIndependent/glslang_tab.cpp"
     break;
