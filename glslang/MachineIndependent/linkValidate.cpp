@@ -621,6 +621,7 @@ void TIntermediate::mergeModes(TInfoSink& infoSink, TIntermediate& unit)
     }
 
     MERGE_TRUE(earlyFragmentTests);
+    MERGE_TRUE(earlyAndLateFragmentTestsEXT);
     MERGE_TRUE(postDepthCoverage);
     MERGE_TRUE(nonCoherentColorAttachmentReadEXT);
     MERGE_TRUE(nonCoherentDepthAttachmentReadEXT);
@@ -1690,6 +1691,12 @@ void TIntermediate::finalCheck(TInfoSink& infoSink, bool keepUncalled)
         // requiring explicit early_fragment_tests
         if (getPostDepthCoverage() && !getEarlyFragmentTests())
             error(infoSink, "post_depth_coverage requires early_fragment_tests");
+        // Tests run before the shader need a bound on the replaced depth; depth_any
+        // declares no bound, so it does not satisfy the requirement.
+        if (getEarlyAndLateFragmentTestsEXT() && isDepthReplacing() &&
+            getDepth() != EldGreater && getDepth() != EldLess && getDepth() != EldUnchanged)
+            error(infoSink, "early_and_late_fragment_tests_ext that writes gl_FragDepth requires "
+                            "one of depth_greater, depth_less or depth_unchanged");
         break;
     case EShLangCompute:
         sharedBlockCheck(infoSink);

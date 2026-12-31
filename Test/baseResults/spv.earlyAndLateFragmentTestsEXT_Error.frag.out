@@ -1,0 +1,4 @@
+spv.earlyAndLateFragmentTestsEXT_Error.frag
+ERROR: Linking fragment stage: early_and_late_fragment_tests_ext that writes gl_FragDepth requires one of depth_greater, depth_less or depth_unchanged
+
+SPIR-V is not generated for failed compile or link

@@ -300,6 +300,7 @@ void TParseVersions::initializeExtensionBehavior()
     extensionBehavior[E_GL_AMD_shader_fragment_mask]                 = EBhDisable;
     extensionBehavior[E_GL_AMD_gpu_shader_half_float_fetch]          = EBhDisable;
     extensionBehavior[E_GL_AMD_shader_early_and_late_fragment_tests] = EBhDisable;
+    extensionBehavior[E_GL_EXT_shader_early_and_late_fragment_tests] = EBhDisable;
 
     extensionBehavior[E_GL_INTEL_shader_integer_functions2]          = EBhDisable;
 
@@ -523,6 +524,7 @@ void TParseVersions::getPreamble(std::string& preamble)
                 preamble += "#define GL_EXT_null_initializer 1\n";
                 preamble += "#define GL_EXT_subgroup_uniform_control_flow 1\n";
                 preamble += "#define GL_EXT_maximal_reconvergence 1\n";
+                preamble += "#define GL_EXT_shader_early_and_late_fragment_tests 1\n";
             }
 
     } else { // !isEsProfile()
@@ -572,6 +574,7 @@ void TParseVersions::getPreamble(std::string& preamble)
             "#define GL_EXT_shader_non_constant_global_initializers 1\n"
             "#define GL_EXT_shader_image_load_formatted 1\n"
             "#define GL_EXT_post_depth_coverage 1\n"
+            "#define GL_EXT_shader_early_and_late_fragment_tests 1\n"
             "#define GL_EXT_control_flow_attributes 1\n"
             "#define GL_EXT_nonuniform_qualifier 1\n"
             "#define GL_EXT_shader_16bit_storage 1\n"

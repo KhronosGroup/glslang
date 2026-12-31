@@ -330,6 +330,7 @@ public:
         pixelCenterInteger(false), originUpperLeft(false),texCoordBuiltinRedeclared(false),
         vertexSpacing(EvsNone), vertexOrder(EvoNone), interlockOrdering(EioNone), pointMode(false), earlyFragmentTests(false),
         postDepthCoverage(false), earlyAndLateFragmentTestsAMD(false),
+        earlyAndLateFragmentTestsEXT(false),
         nonCoherentColorAttachmentReadEXT(false),
         nonCoherentDepthAttachmentReadEXT(false),
         nonCoherentStencilAttachmentReadEXT(false),
@@ -988,8 +989,10 @@ public:
     bool getPostDepthCoverage() const { return postDepthCoverage; }
     void setEarlyFragmentTests() { earlyFragmentTests = true; }
     void setEarlyAndLateFragmentTestsAMD() { earlyAndLateFragmentTestsAMD = true; }
+    void setEarlyAndLateFragmentTestsEXT() { earlyAndLateFragmentTestsEXT = true; }
     bool getEarlyFragmentTests() const { return earlyFragmentTests; }
     bool getEarlyAndLateFragmentTestsAMD() const { return earlyAndLateFragmentTestsAMD; }
+    bool getEarlyAndLateFragmentTestsEXT() const { return earlyAndLateFragmentTestsEXT; }
     bool setDepth(TLayoutDepth d)
     {
         if (depthLayout != EldNone)
@@ -1341,6 +1344,7 @@ protected:
     bool earlyFragmentTests;
     bool postDepthCoverage;
     bool earlyAndLateFragmentTestsAMD;
+    bool earlyAndLateFragmentTestsEXT;
     bool nonCoherentColorAttachmentReadEXT;
     bool nonCoherentDepthAttachmentReadEXT;
     bool nonCoherentStencilAttachmentReadEXT;
