@@ -1,0 +1,333 @@
+loopScopeLookahead.frag
+Shader version: 450
+0:? Sequence
+0:9  Sequence
+0:9    move second child to first child ( temp int)
+0:9      'same' ( global int)
+0:9      Constant:
+0:9        1 (const int)
+0:12  Function Definition: main( ( global void)
+0:12    Function Parameters: 
+0:14    Sequence
+0:14      Sequence
+0:14        move second child to first child ( temp int)
+0:14          'count' ( temp int)
+0:14          Constant:
+0:14            0 (const int)
+0:16      Sequence
+0:16        Sequence
+0:16          move second child to first child ( temp int)
+0:16            'same' ( temp int)
+0:16            Constant:
+0:16              0 (const int)
+0:16        Loop with condition tested first
+0:16          Loop Condition
+0:16          Compare Less Than ( temp bool)
+0:16            'same' ( temp int)
+0:16            Constant:
+0:16              4 (const int)
+0:16          Loop Body
+0:17          Test condition and select ( temp void)
+0:17            Condition
+0:17            Compare Greater Than ( temp bool)
+0:17              'same' ( temp int)
+0:17              Constant:
+0:17                1 (const int)
+0:17            true case
+0:18            Post-Increment ( temp int)
+0:18              'count' ( temp int)
+0:16          Loop Terminal Expression
+0:16          Post-Increment ( temp int)
+0:16            'same' ( temp int)
+0:19      move second child to first child ( temp int)
+0:19        'same' ( global int)
+0:19        'count' ( temp int)
+0:21      Sequence
+0:21        Sequence
+0:21          move second child to first child ( temp int)
+0:21            'different' ( temp int)
+0:21            Constant:
+0:21              0 (const int)
+0:21        Loop with condition tested first
+0:21          Loop Condition
+0:21          Compare Less Than ( temp bool)
+0:21            'different' ( temp int)
+0:21            Constant:
+0:21              4 (const int)
+0:21          Loop Body
+0:22          Test condition and select ( temp void)
+0:22            Condition
+0:22            Compare Greater Than ( temp bool)
+0:22              'different' ( temp int)
+0:22              Constant:
+0:22                1 (const int)
+0:22            true case
+0:23            Post-Increment ( temp int)
+0:23              'count' ( temp int)
+0:21          Loop Terminal Expression
+0:21          Post-Increment ( temp int)
+0:21            'different' ( temp int)
+0:24      move second child to first child ( temp 3-component vector of float)
+0:24        'different' ( global 3-component vector of float)
+0:24        vector swizzle ( temp 3-component vector of float)
+0:24          'color' ( smooth in 4-component vector of float)
+0:24          Sequence
+0:24            Constant:
+0:24              0 (const int)
+0:24            Constant:
+0:24              1 (const int)
+0:24            Constant:
+0:24              2 (const int)
+0:26      Loop with condition tested first
+0:26        Loop Condition
+0:26        move second child to first child ( temp bool)
+0:26          'same' ( temp bool)
+0:26          Compare Greater Than ( temp bool)
+0:26            'count' ( temp int)
+0:26            Constant:
+0:26              8 (const int)
+0:26        Loop Body
+0:27        Test condition and select ( temp void)
+0:27          Condition
+0:27          'same' ( temp bool)
+0:27          true case
+0:28          Post-Decrement ( temp int)
+0:28            'count' ( temp int)
+0:29      add second child into first child ( temp int)
+0:29        'same' ( global int)
+0:29        Constant:
+0:29          2 (const int)
+0:31      Sequence
+0:31        Sequence
+0:31          move second child to first child ( temp int)
+0:31            'same' ( temp int)
+0:31            Constant:
+0:31              0 (const int)
+0:31        Loop with condition tested first
+0:31          Loop Condition
+0:31          Compare Less Than ( temp bool)
+0:31            'same' ( temp int)
+0:31            Constant:
+0:31              4 (const int)
+0:31          Loop Body
+0:32          Sequence
+0:32            Sequence
+0:32              move second child to first child ( temp int)
+0:32                'different' ( temp int)
+0:32                Constant:
+0:32                  0 (const int)
+0:32            Loop with condition tested first
+0:32              Loop Condition
+0:32              Compare Less Than ( temp bool)
+0:32                'different' ( temp int)
+0:32                Constant:
+0:32                  4 (const int)
+0:32              Loop Body
+0:33              Test condition and select ( temp void)
+0:33                Condition
+0:33                Compare Greater Than ( temp bool)
+0:33                  'different' ( temp int)
+0:33                  'same' ( temp int)
+0:33                true case
+0:34                Post-Increment ( temp int)
+0:34                  'count' ( temp int)
+0:33                false case
+0:35                Test condition and select ( temp void)
+0:35                  Condition
+0:35                  Compare Greater Than ( temp bool)
+0:35                    'same' ( temp int)
+0:35                    Constant:
+0:35                      2 (const int)
+0:35                  true case
+0:36                  Post-Decrement ( temp int)
+0:36                    'count' ( temp int)
+0:32              Loop Terminal Expression
+0:32              Post-Increment ( temp int)
+0:32                'different' ( temp int)
+0:31          Loop Terminal Expression
+0:31          Post-Increment ( temp int)
+0:31            'same' ( temp int)
+0:37      Post-Increment ( temp int)
+0:37        'same' ( global int)
+0:39      move second child to first child ( temp 4-component vector of float)
+0:39        'result' ( out 4-component vector of float)
+0:39        Construct vec4 ( temp 4-component vector of float)
+0:39          'different' ( global 3-component vector of float)
+0:39          Convert int to float ( temp float)
+0:39            add ( temp int)
+0:39              'same' ( global int)
+0:39              'count' ( temp int)
+0:?   Linker Objects
+0:?     'color' ( smooth in 4-component vector of float)
+0:?     'result' ( out 4-component vector of float)
+0:?     'same' ( global int)
+0:?     'different' ( global 3-component vector of float)
+
+
+Linked fragment stage:
+
+
+Shader version: 450
+0:? Sequence
+0:9  Sequence
+0:9    move second child to first child ( temp int)
+0:9      'same' ( global int)
+0:9      Constant:
+0:9        1 (const int)
+0:12  Function Definition: main( ( global void)
+0:12    Function Parameters: 
+0:14    Sequence
+0:14      Sequence
+0:14        move second child to first child ( temp int)
+0:14          'count' ( temp int)
+0:14          Constant:
+0:14            0 (const int)
+0:16      Sequence
+0:16        Sequence
+0:16          move second child to first child ( temp int)
+0:16            'same' ( temp int)
+0:16            Constant:
+0:16              0 (const int)
+0:16        Loop with condition tested first
+0:16          Loop Condition
+0:16          Compare Less Than ( temp bool)
+0:16            'same' ( temp int)
+0:16            Constant:
+0:16              4 (const int)
+0:16          Loop Body
+0:17          Test condition and select ( temp void)
+0:17            Condition
+0:17            Compare Greater Than ( temp bool)
+0:17              'same' ( temp int)
+0:17              Constant:
+0:17                1 (const int)
+0:17            true case
+0:18            Post-Increment ( temp int)
+0:18              'count' ( temp int)
+0:16          Loop Terminal Expression
+0:16          Post-Increment ( temp int)
+0:16            'same' ( temp int)
+0:19      move second child to first child ( temp int)
+0:19        'same' ( global int)
+0:19        'count' ( temp int)
+0:21      Sequence
+0:21        Sequence
+0:21          move second child to first child ( temp int)
+0:21            'different' ( temp int)
+0:21            Constant:
+0:21              0 (const int)
+0:21        Loop with condition tested first
+0:21          Loop Condition
+0:21          Compare Less Than ( temp bool)
+0:21            'different' ( temp int)
+0:21            Constant:
+0:21              4 (const int)
+0:21          Loop Body
+0:22          Test condition and select ( temp void)
+0:22            Condition
+0:22            Compare Greater Than ( temp bool)
+0:22              'different' ( temp int)
+0:22              Constant:
+0:22                1 (const int)
+0:22            true case
+0:23            Post-Increment ( temp int)
+0:23              'count' ( temp int)
+0:21          Loop Terminal Expression
+0:21          Post-Increment ( temp int)
+0:21            'different' ( temp int)
+0:24      move second child to first child ( temp 3-component vector of float)
+0:24        'different' ( global 3-component vector of float)
+0:24        vector swizzle ( temp 3-component vector of float)
+0:24          'color' ( smooth in 4-component vector of float)
+0:24          Sequence
+0:24            Constant:
+0:24              0 (const int)
+0:24            Constant:
+0:24              1 (const int)
+0:24            Constant:
+0:24              2 (const int)
+0:26      Loop with condition tested first
+0:26        Loop Condition
+0:26        move second child to first child ( temp bool)
+0:26          'same' ( temp bool)
+0:26          Compare Greater Than ( temp bool)
+0:26            'count' ( temp int)
+0:26            Constant:
+0:26              8 (const int)
+0:26        Loop Body
+0:27        Test condition and select ( temp void)
+0:27          Condition
+0:27          'same' ( temp bool)
+0:27          true case
+0:28          Post-Decrement ( temp int)
+0:28            'count' ( temp int)
+0:29      add second child into first child ( temp int)
+0:29        'same' ( global int)
+0:29        Constant:
+0:29          2 (const int)
+0:31      Sequence
+0:31        Sequence
+0:31          move second child to first child ( temp int)
+0:31            'same' ( temp int)
+0:31            Constant:
+0:31              0 (const int)
+0:31        Loop with condition tested first
+0:31          Loop Condition
+0:31          Compare Less Than ( temp bool)
+0:31            'same' ( temp int)
+0:31            Constant:
+0:31              4 (const int)
+0:31          Loop Body
+0:32          Sequence
+0:32            Sequence
+0:32              move second child to first child ( temp int)
+0:32                'different' ( temp int)
+0:32                Constant:
+0:32                  0 (const int)
+0:32            Loop with condition tested first
+0:32              Loop Condition
+0:32              Compare Less Than ( temp bool)
+0:32                'different' ( temp int)
+0:32                Constant:
+0:32                  4 (const int)
+0:32              Loop Body
+0:33              Test condition and select ( temp void)
+0:33                Condition
+0:33                Compare Greater Than ( temp bool)
+0:33                  'different' ( temp int)
+0:33                  'same' ( temp int)
+0:33                true case
+0:34                Post-Increment ( temp int)
+0:34                  'count' ( temp int)
+0:33                false case
+0:35                Test condition and select ( temp void)
+0:35                  Condition
+0:35                  Compare Greater Than ( temp bool)
+0:35                    'same' ( temp int)
+0:35                    Constant:
+0:35                      2 (const int)
+0:35                  true case
+0:36                  Post-Decrement ( temp int)
+0:36                    'count' ( temp int)
+0:32              Loop Terminal Expression
+0:32              Post-Increment ( temp int)
+0:32                'different' ( temp int)
+0:31          Loop Terminal Expression
+0:31          Post-Increment ( temp int)
+0:31            'same' ( temp int)
+0:37      Post-Increment ( temp int)
+0:37        'same' ( global int)
+0:39      move second child to first child ( temp 4-component vector of float)
+0:39        'result' ( out 4-component vector of float)
+0:39        Construct vec4 ( temp 4-component vector of float)
+0:39          'different' ( global 3-component vector of float)
+0:39          Convert int to float ( temp float)
+0:39            add ( temp int)
+0:39              'same' ( global int)
+0:39              'count' ( temp int)
+0:?   Linker Objects
+0:?     'color' ( smooth in 4-component vector of float)
+0:?     'result' ( out 4-component vector of float)
+0:?     'same' ( global int)
+0:?     'different' ( global 3-component vector of float)
+

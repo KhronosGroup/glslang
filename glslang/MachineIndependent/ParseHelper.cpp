@@ -469,9 +469,13 @@ void TParseContext::handlePragma(const TSourceLoc& loc, const TVector<TString>& 
 //
 // Handle seeing a variable identifier in the grammar.
 //
-TIntermTyped* TParseContext::handleVariable(const TSourceLoc& loc, TSymbol* symbol, const TString* string)
+TIntermTyped* TParseContext::handleVariable(const TSourceLoc& loc, const TString* string)
 {
     TIntermTyped* node = nullptr;
+
+    // Don't use the symbol found by the scanner: the parser reads one token ahead to look for an 'else',
+    // so that symbol can come from a loop scope that has been popped since.
+    TSymbol* symbol = symbolTable.find(*string);
 
     // Error check for requiring specific extensions present.
     if (symbol && symbol->getNumExtensions())
@@ -514,7 +518,6 @@ TIntermTyped* TParseContext::handleVariable(const TSourceLoc& loc, TSymbol* symb
     } else {
         // Not a member of an anonymous container.
 
-        // The symbol table search was done in the lexical phase.
         // See if it was a variable.
         variable = symbol ? symbol->getAsVariable() : nullptr;
         if (variable) {
