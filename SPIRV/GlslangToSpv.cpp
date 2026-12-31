@@ -332,7 +332,7 @@ protected:
     spv::Id createShortCircuit(glslang::TOperator, glslang::TIntermTyped& left, glslang::TIntermTyped& right);
     spv::Id getExtBuiltins(const char* name);
     std::pair<spv::Id, spv::Id> getForcedType(glslang::TBuiltInVariable builtIn, const glslang::TType&);
-    spv::Id translateForcedType(spv::Id object, const glslang::TType& type);
+    spv::Id translateForcedType(spv::Id object, const glslang::TIntermSymbol* symbol);
     spv::Id createCompositeConstruct(spv::Id typeId, std::vector<spv::Id> constituents);
     void recordDescHeapAccessChainInfo(glslang::TIntermBinary* node);
     void createAbortEXT(const glslang::TIntermSequence &glslangOperands);
@@ -382,8 +382,9 @@ protected:
     std::map<const glslang::TType *, spv::Id> forwardPointers;
     // Type forcing, for when SPIR-V wants a different type than the AST,
     // requiring local translation to and from SPIR-V type on every access.
-    // Maps <builtin-variable-id -> AST-required-type-id>
-    std::unordered_map<spv::Id, spv::Id> forceType;
+    // Maps <symbol-id -> AST-required-type-id>. The key is not the SPIR-V variable, because
+    // two symbols with different AST types can share one variable, see getSymbolId().
+    std::unordered_map<long long, spv::Id> forceType;
     // Used by Task shader while generating opearnds for OpEmitMeshTasksEXT
     spv::Id taskPayloadID;
     // Used later for generating OpTraceKHR/OpExecuteCallableKHR/OpHitObjectRecordHit*/OpHitObjectGetShaderBindingTableData
@@ -2431,7 +2432,7 @@ void TGlslangToSpvTraverser::visitSymbol(glslang::TIntermSymbol* symbol)
         // Note this turns it from an l-value to an r-value.
         // Currently, all symbols needing this are inputs; avoid the map lookup when non-input.
         if (symbol->getType().getQualifier().storage == glslang::EvqVaryingIn)
-            id = translateForcedType(id, symbol->getType());
+            id = translateForcedType(id, symbol);
     }
 
     // Only process non-linkage-only nodes for generating actual static uses
@@ -2962,12 +2963,12 @@ std::pair<spv::Id, spv::Id> TGlslangToSpvTraverser::getForcedType(glslang::TBuil
     return ret;
 }
 
-// For an object previously identified (see getForcedType() and forceType)
+// For the object of a symbol previously identified (see getForcedType() and forceType)
 // as needing type translations, do the translation needed for a load, turning
 // an L-value into in R-value.
-spv::Id TGlslangToSpvTraverser::translateForcedType(spv::Id object, const glslang::TType& type)
+spv::Id TGlslangToSpvTraverser::translateForcedType(spv::Id object, const glslang::TIntermSymbol* symbol)
 {
-    const auto forceIt = forceType.find(object);
+    const auto forceIt = forceType.find(symbol->getId());
     if (forceIt == forceType.end())
         return object;
 
@@ -2978,7 +2979,7 @@ spv::Id TGlslangToSpvTraverser::translateForcedType(spv::Id object, const glslan
 
     // The load performed below needs to preserve the same Volatile/Coherent memory access
     // that TGlslangToSpvTraverser::accessChainLoad() would apply
-    spv::Builder::AccessChain::CoherentFlags coherentFlags = TranslateCoherent(type);
+    spv::Builder::AccessChain::CoherentFlags coherentFlags = TranslateCoherent(symbol->getType());
     spv::MemoryAccessMask accessMask =
         spv::MemoryAccessMask(TranslateMemoryAccess(coherentFlags) & ~spv::MemoryAccessMask::MakePointerAvailableKHR);
     spv::Scope memoryScope = TranslateMemoryScope(coherentFlags);
@@ -12605,7 +12606,7 @@ spv::Id TGlslangToSpvTraverser::getSymbolId(const glslang::TIntermSymbol* symbol
                                                   builder.makeDebugInfoNone());
             }
             if (forcedType.second != spv::NoType)
-                forceType[id] = forcedType.second;
+                forceType[symbol->getId()] = forcedType.second;
             return id;
         }
     }
@@ -12622,7 +12623,7 @@ spv::Id TGlslangToSpvTraverser::getSymbolId(const glslang::TIntermSymbol* symbol
 
     symbolValues[symbol->getId()] = id;
     if (forcedType.second != spv::NoType)
-        forceType[id] = forcedType.second;
+        forceType[symbol->getId()] = forcedType.second;
 
     if (symbol->getBasicType() != glslang::EbtBlock) {
         builder.addDecoration(id, TranslatePrecisionDecoration(symbol->getType()));
