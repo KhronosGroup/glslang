@@ -615,7 +615,7 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
     }
 
     // check for constant folding
-    // Indexing a reference is address arithmetic, done below, not an array dereference.
+    // Indexing a reference is address arithmetic, not an array dereference.
     const bool indexesReference = base->isReference() && !base->isArray();
     if (base->getType().getQualifier().isFrontEndConstant() && index->getQualifier().isFrontEndConstant() &&
         !indexesReference) {
@@ -633,7 +633,6 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
             error(loc, "cannot index reference to buffer containing an unsized array", "", "");
             result = nullptr;
         } else {
-            // The sum has the reference's type, and is a constant only when folded.
             result = intermediate.addBinaryMath(EOpAdd, base, index, loc);
         }
         if (result == nullptr) {
@@ -1078,8 +1077,7 @@ TIntermTyped* TParseContext::handleDotDereference(const TSourceLoc& loc, TInterm
 
             if (result == base)
             {
-                // A member reached through a reference is read from memory, so it is
-                // not a constant, even when the reference is one.
+                // A member access through a reference reads memory, so it is not folded.
                 if (base->getType().getQualifier().isFrontEndConstant() && !base->isReference())
                     result = intermediate.foldDereference(base, member, loc);
                 else {

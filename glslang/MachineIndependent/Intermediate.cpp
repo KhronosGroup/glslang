@@ -505,9 +505,7 @@ TIntermTyped* TIntermediate::addBuiltInFunctionCall(const TSourceLoc& loc, TOper
                 return folded;
         }
 
-        // A constructor's returnType says constant when its argument is one, but
-        // what was not folded is not a front-end constant: those are all taken to
-        // be a TIntermConstantUnion.
+        // What was not folded is not a front-end constant.
         TIntermTyped* node = addUnaryNode(op, child, child->getLoc(), returnType);
         if (node->getType().getQualifier().isFrontEndConstant())
             node->getWritableType().getQualifier().storage = EvqTemporary;
