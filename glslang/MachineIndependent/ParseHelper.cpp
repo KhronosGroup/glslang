@@ -615,7 +615,10 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
     }
 
     // check for constant folding
-    if (base->getType().getQualifier().isFrontEndConstant() && index->getQualifier().isFrontEndConstant()) {
+    // Indexing a reference is address arithmetic, not an array dereference.
+    const bool indexesReference = base->isReference() && !base->isArray();
+    if (base->getType().getQualifier().isFrontEndConstant() && index->getQualifier().isFrontEndConstant() &&
+        !indexesReference) {
         // both base and index are front-end constants
         checkIndex(loc, base->getType(), indexValue);
         return intermediate.foldDereference(base, indexValue, loc);
@@ -631,8 +634,6 @@ TIntermTyped* TParseContext::handleBracketDereference(const TSourceLoc& loc, TIn
             result = nullptr;
         } else {
             result = intermediate.addBinaryMath(EOpAdd, base, index, loc);
-            if (result != nullptr)
-                result->setType(base->getType());
         }
         if (result == nullptr) {
             error(loc, "cannot index buffer reference", "", "");
@@ -1076,7 +1077,8 @@ TIntermTyped* TParseContext::handleDotDereference(const TSourceLoc& loc, TInterm
 
             if (result == base)
             {
-                if (base->getType().getQualifier().isFrontEndConstant())
+                // A member access through a reference reads memory, so it is not folded.
+                if (base->getType().getQualifier().isFrontEndConstant() && !base->isReference())
                     result = intermediate.foldDereference(base, member, loc);
                 else {
                     blockMemberExtensionCheck(loc, base, member, field);

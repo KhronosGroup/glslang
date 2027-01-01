@@ -508,7 +508,11 @@ TIntermTyped* TIntermediate::addBuiltInFunctionCall(const TSourceLoc& loc, TOper
                 return folded;
         }
 
-        return addUnaryNode(op, child, child->getLoc(), returnType);
+        // What was not folded is not a front-end constant.
+        TIntermTyped* node = addUnaryNode(op, child, child->getLoc(), returnType);
+        if (node->getType().getQualifier().isFrontEndConstant())
+            node->getWritableType().getQualifier().storage = EvqTemporary;
+        return node;
     } else {
         // setAggregateOperater() calls fold() for constant folding
         TIntermTyped* node = setAggregateOperator(childNode, op, returnType, loc);
