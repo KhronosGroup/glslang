@@ -302,10 +302,8 @@ TIntermTyped* TIntermediate::addAssign(TOperator op, TIntermTyped* left, TInterm
 
         TIntermSymbol* symbol = left->getAsSymbolNode();
         if (symbol == nullptr) {
-            // The l-value is an expression, as a member or an array element, which is
-            // not to be evaluated twice. So keep the compound assignment, and make its
-            // right side the offset in bytes, as addBinaryMath() does for
-            // "reference + int"; the back end does the address arithmetic.
+            // Not a symbol, so it must not be evaluated twice: keep the compound
+            // assignment and scale the right side to bytes for the back end.
             if (left->getType().getReferentType()->containsUnsizedArray())
                 return nullptr;
             TIntermConstantUnion* size =

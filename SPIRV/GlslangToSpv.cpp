@@ -2652,8 +2652,7 @@ bool TGlslangToSpvTraverser::visitBinary(glslang::TVisit /* visit */, glslang::T
                                               TranslateNoContractionDecoration(node->getType().getQualifier()),
                                               TranslateNonUniformDecoration(coherentFlags) };
                 if (node->getLeft()->getType().isReference()) {
-                    // "reference += int" or "reference -= int" whose l-value is not a
-                    // variable: the front end made the right side the offset in bytes.
+                    // The front end has scaled the right side to bytes.
                     const spv::Id addressType = builder.makeUintType(64);
                     spv::Id address = builder.createUnaryOp(spv::Op::OpConvertPtrToU, addressType, leftRValue);
                     address =
