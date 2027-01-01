@@ -1,0 +1,46 @@
+#version 450
+
+#extension GL_EXT_buffer_reference : require
+
+layout(local_size_x = 1) in;
+
+// Nothing sizes an unsized array of a buffer_reference block from its use, so
+// only the last member, which is run-time sized, can be one.
+layout(buffer_reference, std430) buffer Middle {
+    uint count;
+    uint values[];      // ERROR
+    uint extra;
+};
+
+layout(buffer_reference, std430) buffer First {
+    uint values[];      // ERROR
+    uint extra;
+};
+
+layout(buffer_reference, std430, set = 0, binding = 0) buffer Instanced {
+    uint values[];      // ERROR
+    uint extra;
+} instance;
+
+layout(buffer_reference, std430) buffer Last {
+    uint count;
+    uint sized[4];
+    uint values[];
+};
+
+// A plain block's is sized from its use, as before.
+layout(set = 0, binding = 1, std430) buffer Plain {
+    uint values[];
+    uint extra;
+} plain;
+
+layout(push_constant) uniform Pass {
+    Middle middle;
+    First first;
+    Last last;
+} pass;
+
+void main()
+{
+    pass.last.values[pass.last.count] = pass.last.sized[1] + pass.middle.count + pass.first.extra + plain.values[0] + instance.extra;
+}

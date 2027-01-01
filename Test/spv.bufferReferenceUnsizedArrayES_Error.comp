@@ -1,0 +1,28 @@
+#version 320 es
+
+#extension GL_EXT_buffer_reference : require
+
+layout(local_size_x = 1) in;
+
+// ES requires a size for every array but a buffer block's last member, and says
+// so once for a buffer_reference block too.
+layout(buffer_reference, std430) buffer Middle {
+    highp uint count;
+    highp uint values[];      // ERROR
+    highp uint extra;
+};
+
+layout(buffer_reference, std430) buffer Last {
+    highp uint count;
+    highp uint values[];
+};
+
+layout(binding = 0, std430) buffer Result {
+    Middle middle;
+    Last last;
+} result;
+
+void main()
+{
+    result.last.values[result.last.count] = result.middle.extra;
+}
