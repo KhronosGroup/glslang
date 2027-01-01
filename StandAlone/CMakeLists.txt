@@ -57,6 +57,21 @@ set_property(TARGET glslang-standalone PROPERTY FOLDER tools)
 set_property(TARGET glslang-standalone PROPERTY OUTPUT_NAME glslang)
 glslang_set_link_args(glslang-standalone)
 
+# The worker threads created for -t get the platform's default thread stack
+# size, which on musl is only 128 KiB: too small for some shaders.  musl
+# instead uses the stack size recorded in the executable's PT_GNU_STACK
+# header if it is larger, so ask the linker to record 512 KiB there (the
+# default on macOS, where the tests pass).  glibc ignores it.  Only do this
+# on Linux: FreeBSD would use it as the size of the main thread's stack,
+# which is much larger by default.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    include(CheckLinkerFlag)
+    check_linker_flag(CXX "LINKER:-z,stack-size=524288" GLSLANG_HAVE_LINKER_STACK_SIZE)
+    if(GLSLANG_HAVE_LINKER_STACK_SIZE)
+        target_link_options(glslang-standalone PRIVATE "LINKER:-z,stack-size=524288")
+    endif()
+endif()
+
 set(LIBRARIES
     glslang
     glslang-default-resource-limits
