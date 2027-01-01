@@ -303,11 +303,30 @@ TIntermTyped* TIntermediate::addAssign(TOperator op, TIntermTyped* left, TInterm
         if (!(right->getType().isScalar() && right->getType().isIntegerDomain()))
             return nullptr;
 
+        TIntermSymbol* symbol = left->getAsSymbolNode();
+        if (symbol == nullptr) {
+            // Not a symbol, so it must not be evaluated twice: keep the compound
+            // assignment and scale the right side to bytes for the back end.
+            if (left->getType().getReferentType()->containsUnsizedArray())
+                return nullptr;
+            TIntermConstantUnion* size =
+                addConstantUnion((unsigned long long)computeBufferReferenceTypeSize(left->getType()), loc, true);
+            if (right->getBasicType() != EbtInt64)
+                right = createConversion(EbtInt64, right);
+            right = addBinaryMath(EOpMul, right, size, loc);
+            if (right == nullptr)
+                return nullptr;
+
+            TIntermBinary* assign = addBinaryNode(op, left, right, loc);
+            assign->setType(left->getType());
+            assign->getWritableType().getQualifier().clear();
+            return assign;
+        }
+
         TIntermTyped* node = addBinaryMath(op == EOpAddAssign ? EOpAdd : EOpSub, left, right, loc);
         if (!node)
             return nullptr;
 
-        TIntermSymbol* symbol = left->getAsSymbolNode();
         left = addSymbol(*symbol);
 
         node = addAssign(EOpAssign, left, node, loc);

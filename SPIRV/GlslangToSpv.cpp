@@ -2651,9 +2651,19 @@ bool TGlslangToSpvTraverser::visitBinary(glslang::TVisit /* visit */, glslang::T
                 OpDecorations decorations = { TranslatePrecisionDecoration(node->getOperationPrecision()),
                                               TranslateNoContractionDecoration(node->getType().getQualifier()),
                                               TranslateNonUniformDecoration(coherentFlags) };
-                rValue = createBinaryOperation(node->getOp(), decorations,
-                                               convertGlslangToSpvType(node->getType()), leftRValue, rValue,
-                                               node->getType().getBasicType());
+                if (node->getLeft()->getType().isReference()) {
+                    // The front end has scaled the right side to bytes.
+                    const spv::Id addressType = builder.makeUintType(64);
+                    spv::Id address = builder.createUnaryOp(spv::Op::OpConvertPtrToU, addressType, leftRValue);
+                    address =
+                        builder.createBinOp(node->getOp() == glslang::EOpAddAssign ? spv::Op::OpIAdd : spv::Op::OpISub,
+                                            addressType, address, rValue);
+                    rValue = builder.createUnaryOp(spv::Op::OpConvertUToPtr, convertGlslangToSpvType(node->getType()),
+                                                   address);
+                } else {
+                    rValue = createBinaryOperation(node->getOp(), decorations, convertGlslangToSpvType(node->getType()),
+                                                   leftRValue, rValue, node->getType().getBasicType());
+                }
 
                 // these all need their counterparts in createBinaryOperation()
                 assert(rValue != spv::NoResult);
