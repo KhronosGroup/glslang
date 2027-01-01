@@ -11795,9 +11795,6 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
         if (memberType.isArray()) {
             const bool lastMember = member == typeList.size() - 1;
             arraySizesCheck(memberLoc, currentBlockQualifier, memberType.getArraySizes(), nullptr, lastMember);
-            // Desktop sizes an unsized array from its use, but nothing does so for the
-            // type a buffer_reference block declares: there it stays run-time sized,
-            // which only the last member can be.
             if (currentBlockQualifier.hasBufferReference() && !lastMember && memberType.isUnsizedArray() &&
                 !isEsProfile())
                 error(memberLoc, "only the last member of a buffer_reference block can be an unsized array",
