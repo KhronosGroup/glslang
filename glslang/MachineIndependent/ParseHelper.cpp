@@ -6465,7 +6465,7 @@ void TParseContext::structArrayCheck(const TSourceLoc& /*loc*/, const TType& typ
 }
 
 void TParseContext::arraySizesCheck(const TSourceLoc& loc, const TQualifier& qualifier, TArraySizes* arraySizes,
-    const TIntermTyped* initializer, bool lastMember)
+    const TIntermTyped* initializer, bool lastMember, bool blockMember)
 {
     assert(arraySizes);
 
@@ -6487,8 +6487,11 @@ void TParseContext::arraySizesCheck(const TSourceLoc& loc, const TQualifier& qua
         arraySizes->clearInnerUnsized();
     }
 
+    // Shared block members have an explicit layout, unlike standalone shared
+    // variables. Their inner dimensions must be known when ArrayStride is set.
     if (arraySizes->isInnerSpecialization() &&
-        (qualifier.storage != EvqTemporary && qualifier.storage != EvqGlobal && qualifier.storage != EvqShared && qualifier.storage != EvqConst))
+        (qualifier.storage != EvqTemporary && qualifier.storage != EvqGlobal &&
+         (qualifier.storage != EvqShared || blockMember) && qualifier.storage != EvqConst))
         error(loc, "only outermost dimension of an array of arrays can be a specialization constant", "[]", "");
 
     // desktop always allows outer-dimension-unsized variable arrays,
@@ -11798,7 +11801,7 @@ TIntermNode* TParseContext::declareBlock(const TSourceLoc& loc, TTypeList& typeL
         if ((currentBlockQualifier.storage == EvqUniform || currentBlockQualifier.storage == EvqBuffer) && (memberQualifier.isInterpolation() || memberQualifier.isAuxiliary()))
             error(memberLoc, "member of uniform or buffer block cannot have an auxiliary or interpolation qualifier", memberType.getFieldName().c_str(), "");
         if (memberType.isArray())
-            arraySizesCheck(memberLoc, currentBlockQualifier, memberType.getArraySizes(), nullptr, member == typeList.size() - 1);
+            arraySizesCheck(memberLoc, currentBlockQualifier, memberType.getArraySizes(), nullptr, member == typeList.size() - 1, true);
         if (memberQualifier.hasOffset()) {
             if (spvVersion.spv == 0) {
                 profileRequires(memberLoc, ~EEsProfile, 440, E_GL_ARB_enhanced_layouts, "\"offset\" on block member");

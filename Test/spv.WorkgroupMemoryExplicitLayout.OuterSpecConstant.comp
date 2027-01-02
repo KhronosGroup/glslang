@@ -1,0 +1,16 @@
+#version 460 core
+#extension GL_EXT_shared_memory_block : require
+
+layout(local_size_x = 32) in;
+layout(constant_id = 0) const uint rows = 2u;
+const uint columns = 8u;
+
+layout(std430) shared Block
+{
+    float values[rows][columns];
+};
+
+void main()
+{
+    values[0][0] = 1.0;
+}

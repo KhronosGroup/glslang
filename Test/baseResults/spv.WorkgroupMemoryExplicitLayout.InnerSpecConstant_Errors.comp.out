@@ -1,0 +1,7 @@
+spv.WorkgroupMemoryExplicitLayout.InnerSpecConstant_Errors.comp
+ERROR: 0:10: '[]' : only outermost dimension of an array of arrays can be a specialization constant 
+ERROR: 0:15: '[]' : only outermost dimension of an array of arrays can be a specialization constant 
+ERROR: 2 compilation errors.  No code generated.
+
+
+SPIR-V is not generated for failed compile or link
