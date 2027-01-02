@@ -1,0 +1,20 @@
+#version 460 core
+#extension GL_EXT_shared_memory_block : require
+
+layout(local_size_x = 32) in;
+layout(constant_id = 0) const uint rows = 2u;
+layout(constant_id = 1) const uint columns = 8u;
+
+layout(std430) shared VectorBlock
+{
+    layout(offset = 0) uvec4 vecs[rows][columns / 4u];
+};
+
+layout(std430) shared ScalarBlock
+{
+    layout(offset = 0) float values[rows][columns];
+};
+
+void main()
+{
+}

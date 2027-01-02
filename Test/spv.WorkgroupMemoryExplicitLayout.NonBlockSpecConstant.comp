@@ -1,0 +1,6 @@
+#version 460 core
+layout(local_size_x = 32) in;
+layout(constant_id = 0) const uint rows = 2u;
+layout(constant_id = 1) const uint columns = 8u;
+shared float values[rows][columns];
+void main() { values[0][0] = 1.0; }
